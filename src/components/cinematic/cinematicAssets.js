@@ -7,7 +7,7 @@ export const CINEMATIC_ASSETS = {
   gemstoneEmerald: 'https://gems.b-cdn.net/gemstones/Emerald%20Stone.png',
   yantra: '/image/yantra/Golden Sri Yantra on Red Velvet-1.png',
   yantraMeru: 'https://gems.b-cdn.net/siddh%20meru%20yantras/Siddh%20Meru%20Shiva%20Yantra.png',
-  yantraSilver: 'https://gems.b-cdn.net/silver%20yantras/01_Shri_Navgraha_Yantra_in_Pure_Silver.png',
+  yantraSilver: '/image/yantra/Silver Sri Yantra Plaque on Red Velvet-3.png',
   idol: 'https://gems.b-cdn.net/idols/01_Brass_Idols.jpg',
   idolBronze: 'https://gems.b-cdn.net/idols/02_Bronze_Idols.jpg',
   puja: 'https://gems.b-cdn.net/pujas/06_Navagraha_Shanti_Puja.jpg',
@@ -29,16 +29,16 @@ export const FINAL_COLLECTIONS = [
     to: CINEMATIC_ROUTES.rudraksha,
   },
   {
+    key: 'pujas',
+    label: 'Pujas',
+    img: CINEMATIC_ASSETS.puja,
+    to: CINEMATIC_ROUTES.pujas,
+  },
+  {
     key: 'gemstones',
     label: 'Gemstones',
     img: CINEMATIC_ASSETS.gemstone,
     to: CINEMATIC_ROUTES.gemstones,
-  },
-  {
-    key: 'yantras',
-    label: 'Yantras',
-    img: CINEMATIC_ASSETS.yantra,
-    to: CINEMATIC_ROUTES.yantras,
   },
   {
     key: 'idols',
@@ -47,9 +47,9 @@ export const FINAL_COLLECTIONS = [
     to: CINEMATIC_ROUTES.idols,
   },
   {
-    key: 'pujas',
-    label: 'Pujas',
-    img: CINEMATIC_ASSETS.puja,
-    to: CINEMATIC_ROUTES.pujas,
+    key: 'yantras',
+    label: 'Yantras',
+    img: CINEMATIC_ASSETS.yantra,
+    to: CINEMATIC_ROUTES.yantras,
   },
 ]

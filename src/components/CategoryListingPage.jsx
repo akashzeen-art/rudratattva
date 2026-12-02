@@ -421,11 +421,6 @@ export default function CategoryListingPage({
                       {!hideProductNames && (
                         <ProductTag className="rc-product-name" {...linkProps}>{p.name}</ProductTag>
                       )}
-                      {isPujaPage && (p.priceLabel || p.price) ? (
-                        <p className="rc-product-price">
-                          ₹{String(p.priceLabel || Number(p.price).toLocaleString('en-IN'))}
-                        </p>
-                      ) : null}
                     </div>
                   )
                 })}

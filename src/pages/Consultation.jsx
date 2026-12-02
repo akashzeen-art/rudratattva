@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadPandits } from '../api/pandits'
+import { startPanditStatusSocket } from '../api/panditStatusSocket'
+import CallFlowModal from '../components/CallFlowModal'
 import '../App.css'
 
 export default function Consultation() {
   const [pandits, setPandits] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [activePandit, setActivePandit] = useState(null)
 
   useEffect(() => {
     let active = true
@@ -24,6 +27,25 @@ export default function Consultation() {
         setLoading(false)
       })
     return () => { active = false }
+  }, [])
+
+  // Live pandit availability over STOMP.
+  useEffect(() => {
+    const stop = startPanditStatusSocket({
+      onPanditStatus: ({ mobile, status }) => {
+        if (!mobile) return
+        setPandits(prev => prev.map(p => {
+          if (p.phone !== mobile) return p
+          const available = status === 'AVAILABLE'
+          return {
+            ...p,
+            status,
+            available,
+          }
+        }))
+      },
+    })
+    return stop
   }, [])
 
   return (
@@ -70,7 +92,7 @@ export default function Consultation() {
                       onError={e => { e.target.src = '/images/gems-and-jewels-logo.png' }}
                     />
                     <span className={`consult-status-pill${p.available ? ' available' : ''}`}>
-                      {p.available ? 'Available' : 'Offline'}
+                      {p.available ? 'Available' : (p.status === 'BUSY' ? 'Busy' : p.status === 'BREAK' ? 'On break' : 'Offline')}
                     </span>
                   </div>
 
@@ -89,16 +111,18 @@ export default function Consultation() {
                       {callModes.length > 0 && (
                         <li><span>Sessions</span> {callModes.join(', ')}</li>
                       )}
-                      {p.sessionFee && (
-                        <li><span>Fee</span> INR {Number(p.sessionFee).toLocaleString('en-IN')}</li>
-                      )}
                     </ul>
 
                     <div className="consult-actions">
                       {p.phone && (
-                        <a className="consult-click-call" href={`tel:+91${p.phone}`}>
+                        <button
+                          type="button"
+                          className="consult-click-call"
+                          disabled={!p.available}
+                          onClick={() => setActivePandit(p)}
+                        >
                           Click to call
-                        </a>
+                        </button>
                       )}
                     </div>
                   </div>
@@ -108,6 +132,12 @@ export default function Consultation() {
           </div>
         )}
       </section>
+
+      <CallFlowModal
+        open={Boolean(activePandit)}
+        pandit={activePandit}
+        onClose={() => setActivePandit(null)}
+      />
     </div>
   )
 }

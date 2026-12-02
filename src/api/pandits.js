@@ -1,7 +1,7 @@
-// Always hit the live astrology API (Vercel has no /astro-api proxy).
-const ASTRO_BASE =
-  import.meta.env.VITE_ASTRO_API_BASE
-  || 'https://myastrosutra.online/api/'
+import { PANDIT_API_BASE } from './astroConfig'
+
+// Pandit directory API (Vercel has no /astro-api proxy).
+const ASTRO_BASE = PANDIT_API_BASE
 
 function splitList(value = '') {
   return String(value)
@@ -21,15 +21,27 @@ function normalizeSessions(raw = '') {
   return { modes: modes.length ? modes : ['Call'], fee: '' }
 }
 
+function normalizeRosterStatus(raw = '') {
+  const key = String(raw || '').trim().toLowerCase()
+  if (['available', 'online', 'free'].includes(key)) return 'AVAILABLE'
+  if (key === 'busy') return 'BUSY'
+  if (key === 'break') return 'BREAK'
+  if (key === 'offline') return 'OFFLINE'
+  return String(raw || '').toUpperCase() || 'OFFLINE'
+}
+
 function mapPandit(item) {
   const { modes, fee } = normalizeSessions(item.sessions)
-  const status = String(item.status || '').toUpperCase() || 'OFFLINE'
+  const status = normalizeRosterStatus(item.status)
   return {
     id: item.id,
-    name: item.fullName || 'Panditji',
+    name: item.fullName || item.name || 'Panditji',
     title: String(item.title || 'Panditji')
+      .replace(/Rudraksha\s*Ratna\s*Chakra\s*Therapy\s*(?:\(\s*RRCT\s*\))?/gi, 'Gems & Jewels')
+      .replace(/Rudraksha\s*Ratna\s*Chakra(?:\s*Therapy)?/gi, 'Gems & Jewels')
       .replace(/\bRRCT\s*experts?\b/gi, 'Panditji')
       .replace(/\bRRCT\s*specialists?\b/gi, 'Panditji')
+      .replace(/\bRRCT\b/gi, 'Gems & Jewels')
       || 'Panditji',
     specialty: item.specialty || '',
     image: item.imageUrl || '/images/gems-and-jewels-logo.png',
@@ -37,7 +49,8 @@ function mapPandit(item) {
     sessionModes: modes,
     sessionFee: fee,
     experienceYears: item.experienceYears || '',
-    phone: String(item.phoneNumber || '').replace(/\D/g, ''),
+    // Knowlarity agent number only — never shown in UI.
+    phone: String(item.phoneNumber || '').replace(/\D/g, '').slice(-10),
     gender: item.gender || '',
     status,
     available: status === 'AVAILABLE',

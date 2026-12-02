@@ -29,6 +29,7 @@ export default function Footer() {
             <ul>
               <li><Link to="/consultation">Speak with Panditji</Link></li>
               <li><Link to="/contact-us">Contact Us</Link></li>
+              <li><Link to="/terms-of-sale">Terms of Sale</Link></li>
               <li><Link to="/cart">Cart</Link></li>
             </ul>
           </div>

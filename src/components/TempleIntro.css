@@ -107,7 +107,7 @@
 
 .ti-mantra {
   position: absolute;
-  font-family: serif;
+  font-family: var(--rt-font-display, 'Cormorant Garamond', Georgia, serif);
   font-size: clamp(0.7rem, 1.4vw, 1.1rem);
   color: rgba(212,175,55,0.22);
   animation: tiMantraFloat calc(5s + var(--mi) * 0.8s) ease-in-out infinite alternate;
@@ -204,7 +204,7 @@
 
 .ti-shubh,
 .ti-labh {
-  font-family: serif;
+  font-family: var(--rt-font-display, 'Cormorant Garamond', Georgia, serif);
   font-size: clamp(1.4rem, 3.5vw, 2.4rem);
   font-weight: 700;
   color: #f0d060;

@@ -5,7 +5,7 @@ const SIDDH_CDN = 'https://gems.b-cdn.net/siddh%20meru%20yantras/'
 export const YANTRA_SECTION_IMAGES = {
   'p/yantras': '/image/yantra/yantra-sheets-banner.png',
   'p/siddh-meru-yantras': `${SIDDH_CDN}Siddh%20Meru%20Shiva%20Yantra.png`,
-  'k/silver-yantra': `${SILVER_CDN}01_Shri_Navgraha_Yantra_in_Pure_Silver.png`,
+  'k/silver-yantra': '/image/yantra/Silver Sri Yantra Plaque on Red Velvet-3.png',
 }
 
 /** Force Yantra Sheets / Siddh Meru / Silver cards onto mapped heading images. */

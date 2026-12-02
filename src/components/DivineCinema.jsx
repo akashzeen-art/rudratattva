@@ -122,20 +122,20 @@ const ROLL_BEADS = [
   { src: 'https://gems.b-cdn.net/nepal_rudraksh/02_2_Mukhi_Nepal_Rudraksha.jpg',  label: '2 Mukhi',  fromX:  '100vw', fromY:  '50vh', rot:  480 },
 ]
 
-// Final resting positions (left cluster)
+// Final resting positions (left cluster) — compact so nothing clips the section edges
 const BEAD_REST = [
-  { x: '-32vw', y: '-18vh' },
-  { x: '-18vw', y: '-8vh'  },
-  { x: '-30vw', y:  '10vh' },
-  { x: '-16vw', y:  '20vh' },
+  { x: '-30vw', y: '-16vh' },
+  { x: '-14vw', y: '-4vh' },
+  { x: '-30vw', y: '10vh' },
+  { x: '-14vw', y: '22vh' },
 ]
 
-// Phones: a 2×2 cluster in the upper area so the beads don't cover the copy below
+// Phones: compact 2×2 in the upper area
 const BEAD_REST_PHONE = [
-  { x: '-52px', y: '-50px' },
-  { x: '52px',  y: '-50px' },
-  { x: '-52px', y: '50px' },
-  { x: '52px',  y: '50px' },
+  { x: '-56px', y: '-62px' },
+  { x: '56px',  y: '-62px' },
+  { x: '-56px', y: '42px' },
+  { x: '56px',  y: '42px' },
 ]
 const beadRest = (i) => (isPhone() ? BEAD_REST_PHONE[i] : BEAD_REST[i])
 
@@ -193,12 +193,15 @@ function WorldRudraksha() {
         <div
           key={b.label}
           ref={el => { beadRefs.current[i] = el }}
-          className="dc-roll-bead"
+          className={`dc-roll-bead${i % 2 === 0 ? ' is-left' : ' is-right'}`}
+          style={{ zIndex: 10 - i }}
           aria-hidden="true"
         >
-          <div className="dc-bead-glow" />
-          <div className="dc-bead-ring" />
-          <img src={b.src} alt="" />
+          <div className="dc-roll-bead-media">
+            <div className="dc-bead-glow" />
+            <div className="dc-bead-ring" />
+            <img src={b.src} alt="" />
+          </div>
           <span className="dc-roll-bead-label">{b.label}</span>
         </div>
       ))}

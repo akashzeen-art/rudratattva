@@ -7,7 +7,7 @@ export const CATEGORY_BANNER_OVERRIDES = {
   'c/yantras-and-mahayantras': '/image/yantra/yantra-sheets-banner.png',
   'p/yantras': '/image/yantra/yantra-sheets-banner.png',
   'p/siddh-meru-yantras': 'https://gems.b-cdn.net/siddh%20meru%20yantras/Siddh%20Meru%20Shiva%20Yantra.png',
-  'k/silver-yantra': 'https://gems.b-cdn.net/silver%20yantras/01_Shri_Navgraha_Yantra_in_Pure_Silver.png',
+  'k/silver-yantra': '/image/yantra/Silver Sri Yantra Plaque on Red Velvet-3.png',
   'c/online-puja-services': 'https://gems.b-cdn.net/pujas/06_Navagraha_Shanti_Puja.jpg',
   'p/god-statues-and-idols': 'https://gems.b-cdn.net/idols/01_Brass_Idols.jpg',
   'p/bronze-idols-of-gods-and-goddesses': 'https://gems.b-cdn.net/idols/02_Bronze_Idols.jpg',

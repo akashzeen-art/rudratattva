@@ -177,7 +177,7 @@ export const yantraDropdown = {
       links: [
         { label: 'Yantra Sheets', to: '/p/yantras', img: '/image/yantra/yantra-sheets-banner.png' },
         { label: 'Siddh Meru Yantras', to: '/p/siddh-meru-yantras', img: 'https://gems.b-cdn.net/siddh%20meru%20yantras/Siddh%20Meru%20Shiva%20Yantra.png' },
-        { label: 'Silver Yantras', to: '/k/silver-yantra', img: 'https://gems.b-cdn.net/silver%20yantras/01_Shri_Navgraha_Yantra_in_Pure_Silver.png' },
+        { label: 'Silver Yantras', to: '/k/silver-yantra', img: '/image/yantra/Silver Sri Yantra Plaque on Red Velvet-3.png' },
       ],
     },
   ],
@@ -208,11 +208,11 @@ export const pujasDropdown = {
 
 export const navLinks = [
   { to: '/rudraksha', label: 'Rudraksha', dropdown: rudrakshaDropdown },
-  { to: '/idols', label: 'Idols', dropdown: idolsDropdown },
-  { to: '/consultation', label: 'Live Panditji', blink: true },
   { to: '/pujas', label: "PUJA's", dropdown: pujasDropdown },
-  { to: '/yantra', label: 'Yantras', dropdown: yantraDropdown },
   { to: '/p/natural-jyotish-gemstones', label: 'Gemstones', dropdown: gemstonesDropdown },
+  { to: '/idols', label: 'Idols', dropdown: idolsDropdown },
+  { to: '/yantra', label: 'Yantras', dropdown: yantraDropdown },
+  { to: '/consultation', label: 'Live Panditji', blink: true },
 ]
 
 export function getAllSubcategoryRoutes() {

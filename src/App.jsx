@@ -13,6 +13,7 @@ import CatalogPage, { MainCategoryPage } from './pages/CatalogPage'
 import ProductPage from './pages/ProductPage'
 import Consultation from './pages/Consultation'
 import ContactUs from './pages/ContactUs'
+import TermsOfSale from './pages/TermsOfSale'
 
 export default function App() {
   return (
@@ -27,6 +28,8 @@ export default function App() {
           <Route path="/cart" element={<CartPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/terms-of-sale" element={<TermsOfSale />} />
+          <Route path="/privacy-policy" element={<Navigate to="/terms-of-sale" replace />} />
 
           <Route path="/rudraksha" element={<MainCategoryPage type="rudraksha" />} />
           <Route path="/gemstones" element={<Navigate to="/p/natural-jyotish-gemstones" replace />} />

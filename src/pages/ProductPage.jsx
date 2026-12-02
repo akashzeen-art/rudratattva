@@ -5,6 +5,10 @@ import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import BuyNowModal from '../components/BuyNowModal'
 import { CURATED_PUJA_BY_SLUG, PUJA_PRICE_OVERRIDES } from '../data/curatedPujas'
+import { getRudrakshaFixedPrice } from '../data/rudrakshaRegular'
+import { getIdolFixedPrice } from '../data/idolFixedPrices'
+import { getYantraFixedPrice } from '../data/yantraFixedPrices'
+import { getGemstoneFixedPrice } from '../data/gemstoneFixedPrices'
 
 function isBlessedOption(opt) {
   return /blessed|abhimantrit/i.test(String(opt?.name || ''))
@@ -107,11 +111,20 @@ export default function ProductPage() {
   const productBasePrice = useMemo(() => {
     if (!product) return 0
     if (isPujaProduct) return pujaFixedPrice
+    // Fixed catalogue prices (Rudraksha / Idols / Yantras / Gemstones) — product page only
+    const fixedRudraksha = getRudrakshaFixedPrice(slugValue)
+    if (fixedRudraksha != null) return fixedRudraksha
+    const fixedIdol = getIdolFixedPrice(slugValue)
+    if (fixedIdol != null) return fixedIdol
+    const fixedYantra = getYantraFixedPrice(slugValue)
+    if (fixedYantra != null) return fixedYantra
+    const fixedGemstone = getGemstoneFixedPrice(slugValue)
+    if (fixedGemstone != null) return fixedGemstone
     const base = selectedVariant
       ? Number(selectedVariant.price)
       : Number(product.price)
     return Number.isFinite(base) ? base : 0
-  }, [product, selectedVariant, isPujaProduct, pujaFixedPrice])
+  }, [product, selectedVariant, isPujaProduct, pujaFixedPrice, slugValue])
 
   const unitPrice = useMemo(() => {
     if (!product) return 0
@@ -311,9 +324,11 @@ export default function ProductPage() {
 
             {product.onDemand ? <p className="pd-on-demand">On Demand</p> : null}
 
-            {isPujaProduct && (
-              <p className="pd-fixed-price">₹{pujaFixedPrice.toLocaleString('en-IN')}</p>
-            )}
+            {(isPujaProduct ? pujaFixedPrice : productBasePrice) > 0 ? (
+              <p className="pd-fixed-price">
+                ₹{(isPujaProduct ? pujaFixedPrice : productBasePrice).toLocaleString('en-IN')}
+              </p>
+            ) : null}
 
             {product.rating > 0 && (
               <div className="pd-rating-row">
@@ -455,10 +470,17 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {product.longDescription && (
+      {(product.longDescription || product.isIdolProduct) && (
         <section className="pd-long-desc">
           <h2>Description</h2>
-          <div className="rc-tab-html" dangerouslySetInnerHTML={{ __html: product.longDescription }} />
+          {product.longDescription && (
+            <div className="rc-tab-html" dangerouslySetInnerHTML={{ __html: product.longDescription }} />
+          )}
+          {product.isIdolProduct && (
+            <p className="pd-idol-disclaimer">
+              <strong>Disclaimer:</strong> Please note, the weight and height of the item may vary a bit as per availability.
+            </p>
+          )}
         </section>
       )}
 
