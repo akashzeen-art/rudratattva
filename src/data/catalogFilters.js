@@ -7,7 +7,7 @@ import {
   KEPT_RUDRAKSHA_PRODUCT_SLUGS,
   RUDRAKSHA_HOME_SECTION_SLUGS,
   RUDRAKSHA_REGULAR_PARENT_SLUGS,
-} from './rudrakshaRegular'
+} from './rudrakshaRegular.js'
 
 /** Idols home — keep only these top-level material categories. */
 export const KEPT_IDOL_CATEGORY_SLUGS = new Set([
