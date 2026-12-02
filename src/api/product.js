@@ -1,6 +1,10 @@
 import { brandify } from './catalog'
 import { fetchProductBundle } from './localStore'
-import { getRegularParentForProduct, isCatalogImageSrc } from '../data/rudrakshaRegular'
+import {
+  getRegularParentForProduct,
+  isCatalogImageSrc,
+  isKeptRudrakshaProduct,
+} from '../data/rudrakshaRegular'
 import { JAVA_RUDRAKSHA_CHILD_IMAGES } from '../data/javaRudrakshaImages'
 import {
   getGemstoneDisplayForProduct,
@@ -310,6 +314,14 @@ export async function loadProductPage(slugValue) {
     throw err
   }
   const regularParent = getRegularParentForProduct(productSlug)
+  // Rudraksha: only Nepal/Java/Malas/Bracelets Regular SKUs
+  const isRudrakshaProduct = Number(info.mainprodtype || d.mainprodtype) === 3
+    || /rudraksha|mukhi|mala|kantha|bracelet/i.test(productSlug)
+  if (isRudrakshaProduct && !isKeptRudrakshaProduct(productSlug)) {
+    const err = new Error('This product is no longer available')
+    err.code = 'RUDRAKSHA_REMOVED'
+    throw err
+  }
   const gemDisplay = getGemstoneDisplayForProduct(productSlug)
   const crumbs = []
   const main = firstLevelNav({ ...d, mainprodtype: d.mainprodtype || info.mainprodtype })

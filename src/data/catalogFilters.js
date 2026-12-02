@@ -2,6 +2,12 @@ import {
   filterPujaChildren,
   filterPujaProducts,
 } from './pujaFilters.js'
+import {
+  KEPT_RUDRAKSHA_CATEGORY_SLUGS,
+  KEPT_RUDRAKSHA_PRODUCT_SLUGS,
+  RUDRAKSHA_HOME_SECTION_SLUGS,
+  RUDRAKSHA_REGULAR_PARENT_SLUGS,
+} from './rudrakshaRegular'
 
 /** Idols home — keep only these top-level material categories. */
 export const KEPT_IDOL_CATEGORY_SLUGS = new Set([
@@ -502,7 +508,29 @@ export function filterGemstoneProducts(products = [], pageSlug = '', mainprodtyp
 
 export function filterRudrakshaChildren(children = [], pageSlug = '', mainprodtype) {
   if (!isRudrakshaContext(pageSlug, mainprodtype)) return children || []
-  return (children || []).filter(c => !HIDDEN_RUDRAKSHA_CATEGORY_SLUGS.has(itemSlug(c)))
+  const slug = String(pageSlug || '').replace(/^\//, '')
+  let list = (children || []).filter(c => !HIDDEN_RUDRAKSHA_CATEGORY_SLUGS.has(itemSlug(c)))
+
+  // Rudraksha home: only the 4 section cards
+  if (slug === 'c/rudraksha' || slug === 'rudraksha') {
+    return list.filter(c => RUDRAKSHA_HOME_SECTION_SLUGS.has(itemSlug(c)))
+  }
+
+  // Nepal / Java / Malas / Bracelets: only curated Regular category cards
+  if (RUDRAKSHA_REGULAR_PARENT_SLUGS.has(slug)) {
+    return list.filter(c => KEPT_RUDRAKSHA_CATEGORY_SLUGS.has(itemSlug(c)))
+  }
+
+  // Any other rudraksha listing: only cards that map to Regular products
+  return list.filter(c => {
+    const s = itemSlug(c)
+    return KEPT_RUDRAKSHA_CATEGORY_SLUGS.has(s) || KEPT_RUDRAKSHA_PRODUCT_SLUGS.has(s)
+  })
+}
+
+export function filterRudrakshaProducts(products = [], pageSlug = '', mainprodtype) {
+  if (!isRudrakshaContext(pageSlug, mainprodtype)) return products || []
+  return (products || []).filter(p => KEPT_RUDRAKSHA_PRODUCT_SLUGS.has(itemSlug(p)))
 }
 
 /** Apply section-specific catalogue filters. */
@@ -527,6 +555,7 @@ export function filterCatalogProducts(products = [], pageSlug = '', mainprodtype
   list = filterIdolProducts(list, slug, mainprodtype)
   list = filterYantraProducts(list, slug, mainprodtype)
   list = filterGemstoneProducts(list, slug, mainprodtype)
+  list = filterRudrakshaProducts(list, slug, mainprodtype)
   return list
 }
 

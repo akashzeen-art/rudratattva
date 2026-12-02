@@ -10,6 +10,48 @@ export const RUDRAKSHA_REGULAR_PARENT_SLUGS = new Set([
   'p/rudraksha-kantha-rudraksha-mala',
 ])
 
+/** Only these Regular buy/ products are offered on the live Rudraksha catalogue. */
+export const KEPT_RUDRAKSHA_PRODUCT_SLUGS = new Set(
+  Object.values(RUDRAKSHA_REGULAR_BY_CATEGORY)
+    .map((v) => String(v.productSlug || '').replace(/^\//, ''))
+    .filter(Boolean),
+)
+
+/** Category cards (k/…) that map to a Regular product for each parent section. */
+export const KEPT_RUDRAKSHA_CATEGORY_SLUGS = new Set(
+  Object.keys(RUDRAKSHA_REGULAR_BY_CATEGORY),
+)
+
+export const RUDRAKSHA_HOME_SECTION_SLUGS = new Set([
+  'p/rudraksha-1-mukhi---21-mukhi',
+  'p/rudraksha-1-mukhi-21-mukhi-java-indonesia',
+  'p/rudraksha-bracelets',
+  'p/rudraksha-kantha-rudraksha-mala',
+])
+
+/** Nav mega-menu links grouped by parent (Nepal / Java / Malas / Bracelets). */
+export function getRudrakshaNavGroups() {
+  const groups = new Map()
+  for (const [categorySlug, v] of Object.entries(RUDRAKSHA_REGULAR_BY_CATEGORY)) {
+    const parent = String(v.parentSlug || '')
+    if (!groups.has(parent)) groups.set(parent, [])
+    const list = groups.get(parent)
+    const productSlug = String(v.productSlug || '').replace(/^\//, '')
+    if (list.some((x) => x.to === `/${productSlug}`)) continue
+    list.push({
+      label: v.productLabel || v.productName || categorySlug,
+      to: `/${productSlug}`,
+      img: v.img || '',
+      categorySlug,
+    })
+  }
+  return groups
+}
+
+export function isKeptRudrakshaProduct(slug = '') {
+  return KEPT_RUDRAKSHA_PRODUCT_SLUGS.has(String(slug || '').replace(/^\//, ''))
+}
+
 /** Top-level Rudraksha section cards (Nepal / Java / Bracelets / Malas). */
 export const RUDRAKSHA_SECTION_IMAGES = {
   'c/rudraksha': '/image/rudraksh/01-nepal-rudraksha.jpg',

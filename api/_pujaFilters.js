@@ -1,3 +1,10 @@
+import {
+  KEPT_RUDRAKSHA_CATEGORY_SLUGS,
+  KEPT_RUDRAKSHA_PRODUCT_SLUGS,
+  RUDRAKSHA_HOME_SECTION_SLUGS,
+  RUDRAKSHA_REGULAR_PARENT_SLUGS,
+} from '../src/data/rudrakshaRegular.js'
+
 const HIDDEN_PUJA_CATEGORY_SLUGS = new Set([
   'p/pujas-in-hindu-temples',
   'k/pujas-at-prayagraj',
@@ -308,6 +315,16 @@ export function filterCatalogChildren(children = [], pageSlug = '', mainprodtype
 
   if (isRudrakshaContext(slug, mainprodtype)) {
     list = list.filter(c => !HIDDEN_RUDRAKSHA_CATEGORY_SLUGS.has(itemSlug(c)))
+    if (slug === 'c/rudraksha' || slug === 'rudraksha') {
+      list = list.filter(c => RUDRAKSHA_HOME_SECTION_SLUGS.has(itemSlug(c)))
+    } else if (RUDRAKSHA_REGULAR_PARENT_SLUGS.has(slug)) {
+      list = list.filter(c => KEPT_RUDRAKSHA_CATEGORY_SLUGS.has(itemSlug(c)))
+    } else {
+      list = list.filter(c => {
+        const s = itemSlug(c)
+        return KEPT_RUDRAKSHA_CATEGORY_SLUGS.has(s) || KEPT_RUDRAKSHA_PRODUCT_SLUGS.has(s)
+      })
+    }
   }
 
   return list
@@ -384,6 +401,11 @@ export function filterCatalogProducts(products = [], pageSlug = '', mainprodtype
   // Yantra sections: show only the first 16 products.
   if (LIMITED_YANTRA_SECTION_SLUGS.has(slug)) {
     list = list.slice(0, YANTRA_SECTION_PRODUCT_LIMIT)
+  }
+
+  // Rudraksha: Regular SKUs only (Nepal / Java / Malas / Bracelets).
+  if (isRudrakshaContext(slug, mainprodtype)) {
+    list = list.filter(p => KEPT_RUDRAKSHA_PRODUCT_SLUGS.has(itemSlug(p)))
   }
 
   return list
