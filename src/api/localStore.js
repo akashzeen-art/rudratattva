@@ -16,6 +16,7 @@ import { mapPujaSectionImages } from '../data/pujaImages'
 import { mapBrassIdolSectionImages } from '../data/brassIdolImages'
 import { mapJavaRudrakshaChildImages } from '../data/javaRudrakshaImages'
 import { mapIdolsHomeSectionImages } from '../data/idolsHomeImages'
+import { getCategoryBannerOverride } from '../data/categoryBannerImages'
 import { CURATED_PUJA_BY_SLUG, PUJA_PRICE_OVERRIDES } from '../data/curatedPujas'
 
 function safeSlug(slug = '') {
@@ -134,9 +135,17 @@ async function fetchStaticPageBundle(slugValue = '', pageNo = 1, filters = {}) {
   const size = 12
   const page = Math.max(1, Number(pageNo) || 1)
   const start = (page - 1) * size
+  const bannerOverride = getCategoryBannerOverride(slug)
+  const intro = bundle.page?.intro
+    ? {
+        ...bundle.page.intro,
+        ...(bannerOverride ? { bannerImage: bannerOverride, image: bannerOverride } : {}),
+      }
+    : bundle.page?.intro
   return {
     page: {
       ...bundle.page,
+      intro,
       mode: FLATTEN_IDOL_TO_PRODUCTS_SLUGS.has(slug) ? 'products' : bundle.page?.mode,
       children,
       products: all.slice(start, start + size),

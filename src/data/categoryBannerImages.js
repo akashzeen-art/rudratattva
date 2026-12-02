@@ -1,3 +1,5 @@
+import { BRASS_IDOL_CATEGORY_IMAGES } from './brassIdolImages.js'
+
 /** Header banner overrides for category pages (keyed by slug, no leading slash). */
 export const CATEGORY_BANNER_OVERRIDES = {
   'p/rudraksha-kantha-rudraksha-mala': '/image/Malasndkanthas.png',
@@ -10,6 +12,8 @@ export const CATEGORY_BANNER_OVERRIDES = {
   'p/god-statues-and-idols': 'https://gems.b-cdn.net/idols/01_Brass_Idols.jpg',
   'p/bronze-idols-of-gods-and-goddesses': 'https://gems.b-cdn.net/idols/02_Bronze_Idols.jpg',
   'p/silver-idols-gods-goddesses': 'https://gems.b-cdn.net/idols/03_Silver_Idols.jpg',
+  // Brass deity subcategory pages — use brassidolsnew CDN (not old local /image/idol/*)
+  ...BRASS_IDOL_CATEGORY_IMAGES,
 }
 
 export function getCategoryBannerOverride(slug = '') {
