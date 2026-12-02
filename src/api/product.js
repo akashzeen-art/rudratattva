@@ -80,6 +80,17 @@ function sanitizeProductHtml(html = '') {
     'Ordering\\s*Price',
     'MRP',
     'Offer\\s*Price',
+    'Quality',
+    'Colors?',
+    'Colours?',
+    'Shape',
+    'Cut',
+    'Luster',
+    'Lusture',
+    'Origin',
+    'Treatment',
+    'Clarity',
+    'Design',
   ]
   for (const label of blockLabels) {
     // Label may be wrapped in strong/b/span; value often sits in a following sibling span.
@@ -134,6 +145,25 @@ function sanitizeProductHtml(html = '') {
   out = out.replace(/\bPrice\s*(?:per|\/)?\s*Carats?\s*:?\s*[^\n<]*/gi, '')
   out = out.replace(/\b(?:Selling|Display|Ordering|Offer)\s*Price\s*:?\s*[^\n<]*/gi, '')
   out = out.replace(/\bMRP\s*:?\s*[^\n<]*/gi, '')
+  // Plain-text gemstone / yantra meta rows (colon required so prose "quality" is kept)
+  out = out.replace(/\bQuality\s*:\s*[^\n<]*/gi, '')
+  out = out.replace(/\bColou?rs?\s*:\s*[^\n<]*/gi, '')
+  out = out.replace(/\bShape\s*:\s*[^\n<]*/gi, '')
+  out = out.replace(/\bCut\s*:\s*[^\n<]*/gi, '')
+  out = out.replace(/\bLust(?:er|re)\s*:\s*[^\n<]*/gi, '')
+  out = out.replace(/\bOrigin\s*:\s*[^\n<]*/gi, '')
+  out = out.replace(/\bTreatment\s*:\s*[^\n<]*/gi, '')
+  out = out.replace(/\bClarity\s*:\s*[^\n<]*/gi, '')
+  out = out.replace(/\bDesign\s*:\s*[^\n<]*/gi, '')
+  out = out.replace(/\bPrice\s*per\s*\.?\s*/gi, '')
+  out = out.replace(/\bPrice\s*Per\s*\.?\s*/gi, '')
+  out = out.replace(/\bapprox\.?\s*\d+(?:\.\d+)?\s*[x×]\s*\d+(?:\.\d+)?(?:\s*[x×]\s*\d+(?:\.\d+)?)?\s*(?:mm|cm|inches?)?/gi, '')
+  out = out.replace(/You may also wear this as a bracelet\.?/gi, '')
+  out = out.replace(
+    /(?:<br\s*\/?>|\s)*[^<]{0,80}set in ring\/bracelet\/pendant according to\s*(?:<\/p>)?/gi,
+    '',
+  )
+  out = out.replace(/<(?:strong|b)[^>]*>\s*\.\s*<\/(?:strong|b)>/gi, '')
   // Bare leftover box-dimension fragments like "6.4 (H) x"
   out = out.replace(/\b\d+(?:\.\d+)?\s*\(\s*[HWDLhwdl]\s*\)\s*[x×]\s*/gi, '')
   out = out.replace(/\b\d+(?:\.\d+)?\s*\(\s*[HWDLhwdl]\s*\)\b/gi, '')
@@ -167,6 +197,19 @@ function sanitizeProductHtml(html = '') {
     '',
   )
   out = out.replace(/(?:<br\s*\/?>|\s|&nbsp;)*click\s+to\s+see\s+video(?:\s+of)?(?:\s*<br\s*\/?>)?/gi, '')
+  // Gemstone meta leftovers
+  out = out.replace(/<p[^>]*>\s*(?:<(?:strong|b)[^>]*>\s*)?Certificate will be provided\.?\s*(?:<\/(?:strong|b)>\s*)?(?:<br\s*\/?>|\s)*<\/p>/gi, '')
+  out = out.replace(/(?:<br\s*\/?>|\s)*<strong>\s*Certificate will be provided\.?\s*<\/strong>/gi, '')
+  out = out.replace(/\bCertificate will be provided\.?\b/gi, '')
+  out = out.replace(/Wear on (?:middle finger|thumb|little finger|index finger|ring finger)[^\n<]*/gi, '')
+  out = out.replace(/Alternatively wear this as a bracelet\.?/gi, '')
+  out = out.replace(/You may also wear this as a bracelet\.?/gi, '')
+  out = out.replace(/Ring would be sent adjustable\.?/gi, '')
+  out = out.replace(/[^<.]{0,120}set in ring(?:\/(?:bracelet|pendant)){1,2} according to\s*/gi, '')
+  out = out.replace(/\baccording to\s*(?=<|The stone|$)/gi, '')
+  out = out.replace(/\s+\.\s*(?=<)/g, ' ')
+  out = out.replace(/<a\b[^>]*>[\s\S]*?rudraksha-ratna\.com\/articles[\s\S]*?<\/a>/gi, '')
+  out = out.replace(/<p[^>]*>\s*(?:&nbsp;|\s|<br\s*\/?>|\.)*\s*<\/p>/gi, '')
   out = stripGemstoneCaratCopy(out)
   return out
 }
@@ -316,8 +359,12 @@ export async function loadProductPage(slugValue) {
   }
   const regularParent = getRegularParentForProduct(productSlug)
   // Rudraksha: only Nepal/Java/Malas/Bracelets Regular SKUs
+  // Word-bound mala/bracelet so "maha…" / Punchmukhi idols are not treated as Rudraksha.
   const isRudrakshaProduct = Number(info.mainprodtype || d.mainprodtype) === 3
-    || /rudraksha|mukhi|mala|kantha|bracelet/i.test(productSlug)
+    || (
+      /rudraksha|(?:^|\/|-)\d+-mukhi(?:-|$)|trijuti|savar|(?<![a-z])(?:mala|kantha|bracelet)(?![a-z])/i.test(productSlug)
+      && !/yantra|puja|yajna|yagna|idol|statue|murti|homam/i.test(productSlug)
+    )
   if (isRudrakshaProduct && !isKeptRudrakshaProduct(productSlug)) {
     const err = new Error('This product is no longer available')
     err.code = 'RUDRAKSHA_REMOVED'
@@ -573,8 +620,57 @@ export async function loadProductPage(slugValue) {
         ? 'Package'
         : 'Variation')
 
-  const shortRaw = sanitizeProductHtml(d.short_description || '')
-  const longRaw = sanitizeProductHtml(d.long_description || '')
+  let shortRaw = sanitizeProductHtml(d.short_description || '')
+  let longRaw = sanitizeProductHtml(d.long_description || '')
+  // Rudraksha / catalogue: keep Description content-only — drop certificate /
+  // illustration notes that are not part of the editorial description.
+  const shortPlain = shortRaw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  if (
+    /x-?ray certificate|illustration only|personally select a healthy|wear as bracelet on wrist/i.test(
+      shortPlain,
+    )
+  ) {
+    shortRaw = ''
+  }
+
+  const mainTypeNum = Number(d.mainprodtype || info.mainprodtype)
+  const isGemDesc = mainTypeNum === 2 || Boolean(gemstoneLocalImg)
+  const isYantraDesc = mainTypeNum === 4 || Boolean(yantraLocalImg) || /yantra/i.test(productSlug)
+  const isPujaDesc = mainTypeNum === 1 || Boolean(pujaLocalImg) || /puja|yajna|yagna|jaap|homam/i.test(productSlug)
+
+  const stripDispatchAndNepal = (html) => String(html || '')
+    .replace(
+      /<p>\s*(?:<strong>\s*)?The (?:bead|stone|yantra|item) depicted in the above image will be dispatched to you\.?\s*(?:<\/strong>\s*)?<\/p>/gi,
+      '',
+    )
+    .replace(/<h([1-6])[^>]*>\s*Nepal\s*vs\.?\s*Java\s*<\/h\1>[\s\S]*$/i, '')
+    .replace(/<p[^>]*>\s*(?:&nbsp;|\s|<br\s*\/?>)*<\/p>/gi, '')
+    .trim()
+
+  if (longRaw) {
+    // Category wins over slug heuristics so gems / pujas / yantras never get Nepal-vs-Java.
+    if (isGemDesc) {
+      longRaw = stripDispatchAndNepal(longRaw)
+      longRaw +=
+        '<p><strong>The stone depicted in the above image will be dispatched to you.</strong></p>'
+    } else if (isYantraDesc) {
+      longRaw = stripDispatchAndNepal(longRaw)
+      longRaw +=
+        '<p><strong>The yantra depicted in the above image will be dispatched to you.</strong></p>'
+    } else if (isPujaDesc) {
+      // Pujas: editorial content only — no dispatch / Nepal-vs-Java footer.
+      longRaw = stripDispatchAndNepal(longRaw)
+    } else if (isRudrakshaProduct) {
+      longRaw = stripDispatchAndNepal(longRaw)
+      longRaw +=
+        '<p><strong>The bead depicted in the above image will be dispatched to you.</strong></p>' +
+        '<h3>Nepal vs. Java</h3>' +
+        '<p>Nepal beads are larger, with deeply etched mukhi lines and pronounced thorns, giving them a textured surface and a higher intensity of healing frequency. Java beads are smaller, with softer thorns and a smoother surface, and their mukhi lines are less deeply etched. As a result, they may take slightly longer to show results. However, both types of Rudraksha provide nearly identical benefits over time when worn the right way.</p>' +
+        '<p><strong>Nepal Rudraksha</strong> may be a better choice for those seeking faster effects, while <strong>Java beads</strong> appeal to those who prefer a smaller, more fashionable option for daily wear, such as in bracelets, pendants, or rings. Due to their convenience, many people choose Java beads for therapeutic purposes. Ultimately, the choice depends on personal preference and lifestyle.</p>'
+    } else {
+      longRaw = stripDispatchAndNepal(longRaw)
+    }
+  }
 
   return {
     id: d.id || d.product_id,
