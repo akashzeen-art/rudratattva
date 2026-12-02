@@ -10,6 +10,7 @@
     { "source": "/image/(.*)", "destination": "/image/$1" },
     { "source": "/images/(.*)", "destination": "/images/$1" },
     { "source": "/assets/(.*)", "destination": "/assets/$1" },
-    { "source": "/((?!api/|data/|image/|images/|assets/).*)", "destination": "/index.html" }
+    { "source": "/audio/(.*)", "destination": "/audio/$1" },
+    { "source": "/((?!api/|data/|image/|images/|assets/|audio/).*)", "destination": "/index.html" }
   ]
 }

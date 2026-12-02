@@ -112,8 +112,10 @@ export default function TempleIntro({ onComplete }) {
 
   // Own the Audio element for the whole TempleIntro lifetime (not tied to `visible`).
   useEffect(() => {
-    const bell = new Audio(BELL_SRC)
+    const bell = new Audio()
     bell.preload = 'auto'
+    // Cache-bust so a previously broken SPA HTML response for /audio/* is not reused.
+    bell.src = `${BELL_SRC}?v=2`
     bell.playsInline = true
     bell.muted = false
     bell.volume = 1
@@ -123,6 +125,24 @@ export default function TempleIntro({ onComplete }) {
     } catch {
       /* ignore */
     }
+
+    // Warm muted autoplay (allowed) so the later unmuted ring is more likely after a gesture.
+    const warm = async () => {
+      try {
+        bell.muted = true
+        await bell.play()
+        bell.pause()
+        bell.currentTime = 0
+        bell.muted = false
+      } catch {
+        try {
+          bell.muted = false
+        } catch {
+          /* ignore */
+        }
+      }
+    }
+    void warm()
 
     const onGesture = () => {
       void unlockRef.current()
