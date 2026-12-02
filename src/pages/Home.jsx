@@ -3,7 +3,7 @@ import DivineCinema from '../components/DivineCinema'
 import TempleIntro from '../components/TempleIntro'
 import './Home.css'
 
-const BG_AUDIO_SRC = 'https://vz-14f80ac3-42d.b-cdn.net/0152fd99-3a6a-4b91-89ec-42c79ee4cfc2/play_720p.mp4'
+const BG_AUDIO_SRC = 'https://vz-14f80ac3-42d.b-cdn.net/3a21d632-f976-422c-b91d-000c3278872e/play_720p.mp4'
 
 export default function Home() {
   const [introDone, setIntroDone] = useState(false)
