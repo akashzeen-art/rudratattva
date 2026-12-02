@@ -1,21 +1,9 @@
 /** Client-side product name search against a compact static index. */
 
-import { isKeptRudrakshaProduct } from '../data/rudrakshaRegular.js'
-import { CURATED_PUJA_BY_SLUG } from '../data/curatedPujas.js'
+import { isLiveSearchProduct } from '../data/liveSearchAllowlist.js'
 
 let indexPromise = null
 let indexCache = null
-
-function isLiveSearchSlug(slug = '') {
-  const s = String(slug || '').replace(/^\//, '')
-  if (!s.startsWith('buy/')) return false
-  // Old / removed catalogue must never appear in search.
-  if (/puja|yajna|yagna|jaap|homam|stotra/i.test(s)) return Boolean(CURATED_PUJA_BY_SLUG[s])
-  if (/rudraksha|mukhi|mala|kantha|bracelet|indrakshi|gauri-shankar|savar|garbh-gauri|trijuti/i.test(s)) {
-    return isKeptRudrakshaProduct(s)
-  }
-  return true
-}
 
 async function loadIndex() {
   if (indexCache) return indexCache
@@ -30,7 +18,7 @@ async function loadIndex() {
         const data = JSON.parse(text)
         const rows = Array.isArray(data) ? data : []
         // Drop legacy rows still present in an old deployed index.
-        indexCache = rows.filter((row) => isLiveSearchSlug(row?.s))
+        indexCache = rows.filter((row) => isLiveSearchProduct(row?.s))
         return indexCache
       })
       .catch((err) => {

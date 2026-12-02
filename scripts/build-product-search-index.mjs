@@ -1,8 +1,7 @@
 /**
- * Builds public/data/product-search-index.json from LIVE catalogue only:
- *  - product-details shards that still exist (pruned deploy set)
- *  - Rudraksha Regular allowlist
- *  - Curated pujas only
+ * Builds public/data/product-search-index.json from LIVE catalogue only
+ * (same filters as the website listings). Also writes
+ * src/data/liveSearchAllowlist.js for client-side search filtering.
  *
  * Run: node scripts/build-product-search-index.mjs
  */
@@ -11,77 +10,157 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const root = process.cwd()
+const pagesDir = path.join(root, 'public/data/pages')
 const detailsDir = path.join(root, 'public/data/product-details')
 const outPath = path.join(root, 'public/data/product-search-index.json')
+const allowlistPath = path.join(root, 'src/data/liveSearchAllowlist.js')
 
-const { KEPT_RUDRAKSHA_PRODUCT_SLUGS, isKeptRudrakshaProduct } = await import(
+const { KEPT_RUDRAKSHA_PRODUCT_SLUGS } = await import(
   pathToFileURL(path.join(root, 'src/data/rudrakshaRegular.js')).href
 )
 const { CURATED_PUJA_BY_SLUG } = await import(
   pathToFileURL(path.join(root, 'src/data/curatedPujas.js')).href
 )
+const { filterCatalogProducts, filterCatalogChildren } = await import(
+  pathToFileURL(path.join(root, 'src/data/catalogFilters.js')).href
+)
 
-function isAllowed(slug, mainprodtype) {
+/** Mirrors gemstonesDropdown stone links in src/data/categories.js */
+const GEMSTONE_STONE_SLUGS = [
+  'k/yellow-sapphire-stone',
+  'k/blue-sapphire-stone',
+  'k/diamond-stone',
+  'k/emerald-stone',
+  'k/manik-ruby-stone',
+  'k/red-coral-italy-stone',
+  'k/hessonite-gomed-garnet-stone',
+  'k/natural-basra-pearl-stone',
+  'k/cats-eye-kanak-kheth-stone',
+  'k/amethyst-stone',
+  'k/opal-stone',
+  'k/yellow-citrine-stone',
+  'k/moon-stone',
+  'k/tiger-eye-stone',
+  'k/red-garnet-stone',
+  'k/amber-stone',
+  'k/blue-jade-stone',
+  'k/green-jade-stone',
+  'k/red-carnelian-stone',
+  'k/serpentine-stone',
+  'k/white-coral-stone',
+  'k/white-topaz-stone',
+  'k/red-coral-japan-stone',
+  'k/black-cats-eye-ceylon-stone',
+  'k/cats-eye-india-stone',
+  'k/pink-sapphire-stone',
+  'k/purple-sapphire-khooni-neelam',
+]
+
+function loadPage(slug) {
+  const file = path.join(pagesDir, `${String(slug).replace(/[\\/]+/g, '__')}.json`)
+  if (!fs.existsSync(file)) return null
+  return JSON.parse(fs.readFileSync(file, 'utf8'))
+}
+
+function liveProducts(slug, fallbackType = 0) {
+  const j = loadPage(slug)
+  if (!j) return []
+  const mt = Number(j.page?.mainprodtype || j.category?.mainprodtype || fallbackType)
+  return filterCatalogProducts(j.page?.products || [], slug, mt)
+}
+
+function liveChildren(slug, fallbackType = 0) {
+  const j = loadPage(slug)
+  if (!j) return []
+  const mt = Number(j.page?.mainprodtype || j.category?.mainprodtype || fallbackType)
+  return filterCatalogChildren(
+    (j.page?.children || j.category?.children || []).map((c) => ({
+      ...c,
+      slug: String(c.slug || c.to || '').replace(/^\//, ''),
+      label: c.label || c.name,
+    })),
+    slug,
+    mt,
+  )
+}
+
+function addSlug(set, slug) {
   const s = String(slug || '').replace(/^\//, '')
-  if (!s.startsWith('buy/')) return false
-  const mt = Number(mainprodtype)
-  if (mt === 1 || /puja|yajna|yagna|jaap|homam/i.test(s)) {
-    return Boolean(CURATED_PUJA_BY_SLUG[s])
-  }
-  if (mt === 3 || /rudraksha|mukhi|mala|kantha|bracelet/i.test(s)) {
-    return isKeptRudrakshaProduct(s)
-  }
-  return true
+  if (s.startsWith('buy/')) set.add(s)
+}
+
+function addProducts(set, products) {
+  for (const p of products || []) addSlug(set, p.slug || p.to)
+}
+
+const liveSlugs = new Set()
+
+// Rudraksha Regular
+for (const slug of KEPT_RUDRAKSHA_PRODUCT_SLUGS) addSlug(liveSlugs, slug)
+
+// Curated pujas
+for (const slug of Object.keys(CURATED_PUJA_BY_SLUG)) addSlug(liveSlugs, slug)
+
+// Yantras — 3 hubs × 16
+for (const slug of ['p/yantras', 'p/siddh-meru-yantras', 'k/silver-yantra']) {
+  addProducts(liveSlugs, liveProducts(slug, 4))
+}
+
+// Idols — brass deity pages + bronze + silver
+for (const c of liveChildren('p/god-statues-and-idols', 5)) {
+  addProducts(liveSlugs, liveProducts(c.slug, 5))
+}
+addProducts(liveSlugs, liveProducts('p/bronze-idols-of-gods-and-goddesses', 5))
+addProducts(liveSlugs, liveProducts('p/silver-idols-gods-goddesses', 5))
+
+// Gemstones — each stone type in nav
+for (const slug of GEMSTONE_STONE_SLUGS) {
+  addProducts(liveSlugs, liveProducts(slug, 2))
 }
 
 const out = []
 const seen = new Set()
 
-if (!fs.existsSync(detailsDir)) {
-  console.error('Missing product-details. Run ensure/prune first.')
-  process.exit(1)
-}
-
-for (const file of fs.readdirSync(detailsDir)) {
-  if (!file.endsWith('.json')) continue
-  const slug = file.replace(/\.json$/, '').replace(/__/g, '/')
-  let data
-  try {
-    data = JSON.parse(fs.readFileSync(path.join(detailsDir, file), 'utf8'))
-  } catch {
-    continue
-  }
-  const raw = data.raw || {}
-  const mt = Number(data.info?.mainprodtype || raw.mainprodtype || 0)
-  if (!isAllowed(slug, mt)) continue
-  const name = String(raw.product_name || raw.name || raw.mainheadingtext || '').trim()
-  if (!name || seen.has(slug)) continue
+function pushNamed(slug, name) {
+  if (!slug || seen.has(slug)) return
+  const n = String(name || '').trim()
+  if (!n) return
   seen.add(slug)
-  out.push({ n: name, s: slug })
+  out.push({ n, s: slug })
 }
 
-// Ensure every curated puja is searchable even if a detail shard is missing a name.
-for (const [slug, p] of Object.entries(CURATED_PUJA_BY_SLUG)) {
-  if (seen.has(slug)) continue
-  out.push({ n: p.name, s: slug })
-  seen.add(slug)
-}
-
-// Ensure every Regular rudraksha SKU is present.
-for (const slug of KEPT_RUDRAKSHA_PRODUCT_SLUGS) {
-  if (seen.has(slug)) continue
+function nameFromDetail(slug) {
   const file = path.join(detailsDir, `${slug.replace(/[\\/]+/g, '__')}.json`)
-  if (!fs.existsSync(file)) continue
+  if (!fs.existsSync(file)) return ''
   try {
     const data = JSON.parse(fs.readFileSync(file, 'utf8'))
     const raw = data.raw || {}
-    const name = String(raw.product_name || raw.name || raw.mainheadingtext || slug).trim()
-    out.push({ n: name, s: slug })
-    seen.add(slug)
-  } catch { /* ignore */ }
+    return String(raw.product_name || raw.name || raw.mainheadingtext || '').trim()
+  } catch {
+    return ''
+  }
+}
+
+for (const slug of liveSlugs) {
+  let name = nameFromDetail(slug)
+  if (!name && CURATED_PUJA_BY_SLUG[slug]) name = CURATED_PUJA_BY_SLUG[slug].name
+  if (!name) name = slug.split('/').pop().replace(/-/g, ' ')
+  pushNamed(slug, name)
 }
 
 out.sort((a, b) => a.n.localeCompare(b.n))
 fs.writeFileSync(outPath, JSON.stringify(out))
+
+const sorted = [...liveSlugs].sort()
+const allowlistJs = `/** Auto-generated by scripts/build-product-search-index.mjs — do not edit. */
+export const LIVE_SEARCH_SLUGS = new Set(${JSON.stringify(sorted, null, 2)})
+
+export function isLiveSearchProduct(slug = '') {
+  const s = String(slug || '').replace(/^\\//, '')
+  return LIVE_SEARCH_SLUGS.has(s)
+}
+`
+fs.writeFileSync(allowlistPath, allowlistJs)
+
 console.log(`Wrote ${out.length} live products → ${path.relative(root, outPath)}`)
-console.log(`(was full dump; now pruned to live catalogue)`)
+console.log(`Wrote allowlist (${sorted.length} slugs) → ${path.relative(root, allowlistPath)}`)
