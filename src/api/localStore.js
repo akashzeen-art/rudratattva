@@ -16,7 +16,7 @@ import { mapPujaSectionImages } from '../data/pujaImages'
 import { mapBrassIdolSectionImages } from '../data/brassIdolImages'
 import { mapJavaRudrakshaChildImages } from '../data/javaRudrakshaImages'
 import { mapIdolsHomeSectionImages } from '../data/idolsHomeImages'
-import { CURATED_PUJA_BY_SLUG } from '../data/curatedPujas'
+import { CURATED_PUJA_BY_SLUG, PUJA_PRICE_OVERRIDES } from '../data/curatedPujas'
 
 function safeSlug(slug = '') {
   return String(slug || '').replace(/^\//, '').replace(/[\\/]+/g, '__')
@@ -180,15 +180,86 @@ async function fetchStaticProduct(slug) {
   }
 }
 
+/** Always-available PDP payload for the curated puja catalogue. */
+function curatedPujaFallbackBundle(slug) {
+  const p = CURATED_PUJA_BY_SLUG[slug]
+  if (!p) return null
+  const price = PUJA_PRICE_OVERRIDES[slug] ?? 5100
+  const code = `PUJA${String(p.n).padStart(2, '0')}`
+  return {
+    info: { level: 4, mainprodtype: 1, slug_value: slug, product_list: false },
+    raw: {
+      slug_value: slug,
+      mainprodtype: 1,
+      level: 4,
+      name: p.name,
+      product_name: p.name,
+      mainheadingtext: p.name,
+      product_code: code,
+      display_price: String(price),
+      selling_price: String(price),
+      image_url: [{ path: p.img, img_alt_text: p.name, alt_text: p.name }],
+      short_description: `<p>${p.name} is performed by our experienced Vedic pandits with complete rituals, as per shastra.</p>`,
+      long_description:
+        `<p><strong>${p.name}</strong> is performed by our experienced Vedic pandits with complete ` +
+        `rituals and mantra recitation, on your behalf, with your name and gotra in the sankalp.</p>` +
+        `<p>After you place the order our team will contact you to confirm the date, muhurat and sankalp details.</p>`,
+      meta_title: `${p.name} | Gems & Jewels`,
+      meta_description: `Book ${p.name} online with Gems & Jewels. Performed by experienced Vedic pandits.`,
+      variant_status: false,
+      product_variant_data: [],
+      related_products: [],
+      out_of_stock: false,
+      infinite_stock_status: true,
+      main_category_name: 'Pujas',
+      main_category_slug: 'pujas',
+    },
+    synthesized: true,
+  }
+}
+
+function overlayCuratedPuja(base, slug) {
+  const p = CURATED_PUJA_BY_SLUG[slug]
+  if (!p || !base?.raw) return curatedPujaFallbackBundle(slug)
+  const price = PUJA_PRICE_OVERRIDES[slug]
+  const raw = { ...base.raw }
+  raw.slug_value = slug
+  raw.mainprodtype = 1
+  raw.level = 4
+  raw.name = p.name
+  raw.product_name = p.name
+  raw.mainheadingtext = p.name
+  raw.product_code = `PUJA${String(p.n).padStart(2, '0')}`
+  raw.image_url = [{ path: p.img, img_alt_text: p.name, alt_text: p.name }]
+  raw.meta_title = `${p.name} | Gems & Jewels`
+  raw.meta_description = `Book ${p.name} online with Gems & Jewels.`
+  raw.related_products = []
+  if (price != null) {
+    raw.display_price = String(price)
+    raw.selling_price = String(price)
+  }
+  return {
+    info: { level: 4, mainprodtype: 1, slug_value: slug, product_list: false },
+    raw,
+    synthesized: true,
+  }
+}
+
 export async function fetchProductBundle(slugValue = '') {
   const slug = String(slugValue || '').replace(/^\//, '')
   // Prefer static shards first (deployed with the site / Vite public folder).
   const staticHit = await fetchStaticProduct(slug)
   if (staticHit) return staticHit
 
-  // Curated pujas always need their generated static file.
-  if (CURATED_PUJA_BY_SLUG[slug]) {
-    throw new Error('Product not found')
+  // Curated pujas must never 404 — reuse donor shard or in-app fallback.
+  const curated = CURATED_PUJA_BY_SLUG[slug]
+  if (curated) {
+    const donor = curated.source || curated.fallback
+    if (donor && donor !== slug) {
+      const donorHit = await fetchStaticProduct(donor)
+      if (donorHit) return overlayCuratedPuja(donorHit, slug)
+    }
+    return curatedPujaFallbackBundle(slug)
   }
 
   try {

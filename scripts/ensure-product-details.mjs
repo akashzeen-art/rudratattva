@@ -1,10 +1,8 @@
 /**
  * Ensure public/data/product-details exists for production builds.
  *
- * Priority:
- *  1. Existing folder with JSON shards (local dev)
- *  2. Local archive public/data/product-details.tar.gz (committed for Vercel)
- *  3. Optional PRODUCT_DETAILS_URL download
+ * Always refresh from public/data/product-details.tar.gz when present so
+ * CI/Vercel never keeps a stale pruned/incomplete folder.
  *
  *   node scripts/ensure-product-details.mjs
  */
@@ -25,20 +23,44 @@ function countJson(dir) {
   return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).length
 }
 
+function wipeDetails() {
+  if (!fs.existsSync(detailsDir)) return
+  for (const name of fs.readdirSync(detailsDir)) {
+    fs.unlinkSync(path.join(detailsDir, name))
+  }
+}
+
 function extractArchive(archivePath) {
   fs.mkdirSync(detailsDir, { recursive: true })
+  // Fresh extract — never merge with a stale pruned folder.
+  wipeDetails()
   execFileSync('tar', ['-xzf', archivePath, '-C', dataDir], { stdio: 'inherit' })
 }
 
-const existing = countJson(detailsDir)
-if (existing > 100) {
-  console.log(`product-details ready (${existing} files)`)
-  process.exit(0)
+function archiveEntryCount(archivePath) {
+  try {
+    const out = execFileSync('tar', ['-tzf', archivePath], { encoding: 'utf8' })
+    return out.split(/\r?\n/).filter((l) => l.endsWith('.json')).length
+  } catch {
+    return 0
+  }
 }
 
+const archiveCount = fs.existsSync(localArchive) ? archiveEntryCount(localArchive) : 0
+const existing = countJson(detailsDir)
+
 if (fs.existsSync(localArchive)) {
-  console.log('Extracting local product-details.tar.gz…')
-  extractArchive(localArchive)
+  // Refresh when missing, thin, or out of sync with the committed archive.
+  if (existing !== archiveCount || existing < 100) {
+    console.log(
+      `Extracting product-details.tar.gz (disk=${existing}, archive=${archiveCount})…`,
+    )
+    extractArchive(localArchive)
+  } else {
+    console.log(`product-details ready (${existing} files, matches archive)`)
+  }
+} else if (existing > 100) {
+  console.log(`product-details ready (${existing} files, no archive)`)
 } else if (process.env.PRODUCT_DETAILS_URL) {
   fs.mkdirSync(tmpDir, { recursive: true })
   const archivePath = path.join(tmpDir, 'product-details.tar.gz')
