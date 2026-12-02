@@ -1,6 +1,7 @@
 /**
- * Delete product-details JSON that are not reachable in the live filtered catalogue.
- * Then rebuild public/data/product-details.tar.gz
+ * Delete product-details JSON that are NOT in the live website catalogue.
+ * Uses the same allowlist as search (rebuilds it first).
+ * Then rebuilds public/data/product-details.tar.gz
  *
  *   node scripts/prune-unused-product-details.mjs
  *   node scripts/prune-unused-product-details.mjs --dry-run
@@ -12,50 +13,21 @@ import { execFileSync } from 'node:child_process'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, '..')
-const pagesDir = path.join(root, 'public/data/pages')
 const detailsDir = path.join(root, 'public/data/product-details')
 const archivePath = path.join(root, 'public/data/product-details.tar.gz')
 const dryRun = process.argv.includes('--dry-run')
 
-const { filterCatalogProducts, filterCatalogChildren } = await import(
-  pathToFileURL(path.join(root, 'src/data/catalogFilters.js')).href
+// Rebuild live allowlist from catalogue filters first.
+execFileSync(process.execPath, [path.join(root, 'scripts/build-product-search-index.mjs')], {
+  cwd: root,
+  stdio: 'inherit',
+})
+
+const { LIVE_SEARCH_SLUGS } = await import(
+  pathToFileURL(path.join(root, 'src/data/liveSearchAllowlist.js')).href + `?t=${Date.now()}`
 )
-const { CURATED_PUJAS, isLegacyPujaCategorySlug } = await import(
-  pathToFileURL(path.join(root, 'src/data/curatedPujas.js')).href
-)
 
-function norm(s) {
-  return String(s || '').replace(/^\//, '').replace(/\/$/, '')
-}
-function addBuy(set, raw) {
-  const s = norm(raw)
-  if (s.startsWith('buy/')) set.add(s)
-}
-
-const keep = new Set()
-for (const p of CURATED_PUJAS) addBuy(keep, p.slug)
-
-const catText = fs.readFileSync(path.join(root, 'src/data/categories.js'), 'utf8')
-for (const m of catText.matchAll(/to:\s*['`](\/buy\/[^'`]+)['`]/g)) addBuy(keep, m[1])
-
-for (const f of fs.readdirSync(pagesDir)) {
-  if (!f.endsWith('.json')) continue
-  const slug = f.replace(/\.json$/, '').replace(/__/g, '/')
-  if (isLegacyPujaCategorySlug(slug)) continue
-  const j = JSON.parse(fs.readFileSync(path.join(pagesDir, f), 'utf8'))
-  const mainprodtype = Number(j.page?.mainprodtype || j.category?.mainprodtype || 5)
-  for (const p of filterCatalogProducts(j.page?.products || [], slug, mainprodtype)) {
-    addBuy(keep, p.slug || p.slug_value || p.to)
-  }
-  for (const c of filterCatalogChildren(
-    [...(j.page?.children || []), ...(j.category?.children || [])],
-    slug,
-    mainprodtype,
-  )) {
-    addBuy(keep, c.slug || c.slug_value || c.to)
-  }
-}
-
+const keep = LIVE_SEARCH_SLUGS
 const files = fs.readdirSync(detailsDir).filter((f) => f.endsWith('.json'))
 const toDelete = []
 let keepCount = 0
@@ -79,6 +51,7 @@ console.log(JSON.stringify({
   dryRun,
   keep: keepCount,
   delete: toDelete.length,
+  allowlist: keep.size,
   keepMb: Number((keepBytes / 1048576).toFixed(1)),
   deleteMb: Number((deleteBytes / 1048576).toFixed(1)),
 }, null, 2))
