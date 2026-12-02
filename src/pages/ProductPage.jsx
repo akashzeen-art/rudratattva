@@ -309,6 +309,8 @@ export default function ProductPage() {
               </button>
             </div>
 
+            {product.onDemand ? <p className="pd-on-demand">On Demand</p> : null}
+
             {isPujaProduct && (
               <p className="pd-fixed-price">₹{pujaFixedPrice.toLocaleString('en-IN')}</p>
             )}

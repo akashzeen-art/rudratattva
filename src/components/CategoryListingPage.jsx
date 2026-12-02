@@ -390,8 +390,9 @@ export default function CategoryListingPage({
                     ? { to: p.to }
                     : { href: '#' }
                   return (
-                    <div className="rc-product" key={p.sku || p.id || p.name}>
+                    <div className={`rc-product${p.onDemand ? ' is-on-demand' : ''}`} key={p.sku || p.id || p.name}>
                       <ProductTag className="rc-product-img-wrap" {...linkProps}>
+                        {p.onDemand ? <span className="prod-badge prod-badge--on-demand">On Demand</span> : null}
                         <img
                           src={p.img}
                           alt={p.name}

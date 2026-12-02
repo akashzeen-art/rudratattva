@@ -21,6 +21,7 @@ import { PUJAS_PAGE_SLUG, curatedPujaProducts } from '../data/curatedPujas'
 import curatedPujaPricing from '../data/curatedPujasPricing.json'
 import { getYantraProductImage } from '../data/yantraProductImages'
 import { getGemstoneProductImage } from '../data/gemstoneProductImages'
+import { isGemstoneOnDemand, markHighestCaratOnDemand } from '../data/gemstoneOnDemand'
 import { getIdolProductImage } from '../data/idolProductImages'
 import {
   getGemstoneBuyRedirect,
@@ -399,6 +400,7 @@ function mapProduct(item) {
     beadSize: '',
     grade: '',
     inStock: !(item.out_of_stock === true),
+    onDemand: isGemstoneOnDemand(item.slug_value || slug),
     to: slug,
   }
 }
@@ -549,12 +551,14 @@ function normalizeLocalProduct(item) {
       getYantraProductImage(slug) ||
       getPujaProductImage(slug) ||
       getIdolProductImage(slug)
+    const to = item.to?.startsWith('/') ? item.to : item.slug ? `/${item.slug}` : item.to || '#'
     return {
       ...item,
       name: brandify(item.name || 'Product'),
-      to: item.to?.startsWith('/') ? item.to : item.slug ? `/${item.slug}` : item.to || '#',
+      to,
       img: localImg || item.img || item.image || '/images/shared/logo.jpg',
       image: localImg || item.image || item.img || '/images/shared/logo.jpg',
+      onDemand: item.onDemand === true || isGemstoneOnDemand(slug || to),
     }
   }
   const mapped = mapProduct(item)
@@ -568,6 +572,7 @@ function normalizeLocalProduct(item) {
     mapped.img = localImg
     mapped.image = localImg
   }
+  mapped.onDemand = mapped.onDemand === true || isGemstoneOnDemand(slug)
   return mapped
 }
 
@@ -718,6 +723,9 @@ export async function loadCatalogPage(slugValue, pageNo = 1, filters = {}) {
   children = mapJavaRudrakshaChildImages(children, slug)
   children = mapGemstoneChildrenToBuy(children, slug)
   products = filterCatalogProducts(products, slug, mainprodtype)
+  if (mainType === 'gemstone' || mainprodtype === 2 || /^k\/.+-stone/.test(slug)) {
+    products = markHighestCaratOnDemand(products)
+  }
 
   return {
     mode,

@@ -12,6 +12,7 @@ import {
 } from '../data/gemstoneBuy'
 import { getYantraProductImage } from '../data/yantraProductImages'
 import { getGemstoneProductImage } from '../data/gemstoneProductImages'
+import { isGemstoneOnDemand } from '../data/gemstoneOnDemand'
 import { getPujaProductImage } from '../data/pujaImages'
 import { CURATED_PUJA_BY_SLUG } from '../data/curatedPujas'
 import { getIdolProductImage } from '../data/idolProductImages'
@@ -603,6 +604,7 @@ export async function loadProductPage(slugValue) {
     images,
     breadcrumbs: crumbs.map(c => ({ ...c, label: brandify(c.label) })),
     inStock: !d.out_of_stock,
+    onDemand: isGemstoneOnDemand(slugValue),
     rating: Number(d.overall_rating) || 0,
     reviewCount: Number(d.review_count) || 0,
     energization,

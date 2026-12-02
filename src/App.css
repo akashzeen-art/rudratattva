@@ -2287,6 +2287,7 @@ html { scroll-padding-top: 96px; }
   position: absolute;
   top: 10px;
   left: 10px;
+  z-index: 2;
   background: #e53935;
   color: #fff;
   font-size: 11px;
@@ -2294,7 +2295,24 @@ html { scroll-padding-top: 96px; }
   padding: 3px 8px;
   border-radius: 3px;
 }
+.prod-badge--on-demand {
+  background: #8b6914;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 .product-card { position: relative; }
+.pd-on-demand {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  background: #8b6914;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 3px;
+}
 
 /* ── Detail Section ── */
 .detail-section {
