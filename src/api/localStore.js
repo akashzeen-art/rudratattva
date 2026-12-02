@@ -166,32 +166,36 @@ export async function fetchPageBundle(slugValue = '', pageNo = 1, filters = {}) 
   }
 }
 
+async function fetchStaticProduct(slug) {
+  const res = await fetch(`/data/product-details/${safeSlug(slug)}.json`, {
+    headers: { Accept: 'application/json' },
+  })
+  if (!res.ok) return null
+  try {
+    const data = await readJsonResponse(res, 'Product')
+    if (!data?.raw) return null
+    return { info: data.info, raw: data.raw, synthesized: false }
+  } catch {
+    return null
+  }
+}
+
 export async function fetchProductBundle(slugValue = '') {
   const slug = String(slugValue || '').replace(/^\//, '')
-  // Curated pujas are served from their generated static files (clean names / no legacy links).
+  // Prefer static shards first (deployed with the site / Vite public folder).
+  const staticHit = await fetchStaticProduct(slug)
+  if (staticHit) return staticHit
+
+  // Curated pujas always need their generated static file.
   if (CURATED_PUJA_BY_SLUG[slug]) {
-    const res = await fetch(`/data/product-details/${safeSlug(slug)}.json`, {
-      headers: { Accept: 'application/json' },
-    })
-    if (res.ok) {
-      const data = await readJsonResponse(res, 'Product')
-      return { info: data.info, raw: data.raw, synthesized: false }
-    }
+    throw new Error('Product not found')
   }
+
   try {
     const json = await apiGet(`/api/product?slug=${encodeURIComponent(slug)}`)
     return json.data
   } catch {
-    const res = await fetch(`/data/product-details/${safeSlug(slug)}.json`, {
-      headers: { Accept: 'application/json' },
-    })
-    if (!res.ok) throw new Error('Product not found')
-    const data = await readJsonResponse(res, 'Product')
-    return {
-      info: data.info,
-      raw: data.raw,
-      synthesized: false,
-    }
+    throw new Error('Product not found')
   }
 }
 
