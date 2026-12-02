@@ -11,7 +11,9 @@ async function loadIndex() {
     })
       .then(async (res) => {
         if (!res.ok) throw new Error('Search index unavailable')
-        const data = await res.json()
+        const text = await res.text()
+        if (!text || text.trim().startsWith('<')) throw new Error('Search index unavailable')
+        const data = JSON.parse(text)
         indexCache = Array.isArray(data) ? data : []
         return indexCache
       })

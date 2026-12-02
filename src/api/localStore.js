@@ -22,12 +22,30 @@ function safeSlug(slug = '') {
   return String(slug || '').replace(/^\//, '').replace(/[\\/]+/g, '__')
 }
 
+async function readJsonResponse(res, label = 'Response') {
+  const text = await res.text()
+  const trimmed = String(text || '').trim()
+  // SPA fallback HTML (Vercel rewrite) must never be treated as catalogue JSON
+  if (!trimmed || trimmed.startsWith('<')) {
+    const err = new Error(`${label} not found`)
+    err.status = res.status || 404
+    throw err
+  }
+  try {
+    return JSON.parse(trimmed)
+  } catch {
+    const err = new Error(`${label} not found`)
+    err.status = res.status || 404
+    throw err
+  }
+}
+
 async function apiGet(path) {
   const res = await fetch(path, { headers: { Accept: 'application/json' } })
-  const json = await res.json().catch(() => ({}))
-  if (!res.ok) {
-    const err = new Error(json.msg || `API ${res.status}`)
-    err.status = res.status
+  const json = await readJsonResponse(res, path).catch(() => ({}))
+  if (!res.ok || json.status === 'error' || !json.data) {
+    const err = new Error(json.msg || `API ${res.status || 404}`)
+    err.status = res.status || 404
     err.payload = json
     throw err
   }
@@ -84,7 +102,7 @@ async function fetchStaticPageBundle(slugValue = '', pageNo = 1, filters = {}) {
     headers: { Accept: 'application/json' },
   })
   if (!res.ok) throw new Error('Page not found')
-  const bundle = await res.json()
+  const bundle = await readJsonResponse(res, 'Page')
   const mainprodtype = Number(bundle.page?.mainprodtype || bundle.category?.mainprodtype || 5)
   let children = mapPujaSectionImages(
     mapGemstoneSectionImages(
@@ -156,7 +174,7 @@ export async function fetchProductBundle(slugValue = '') {
       headers: { Accept: 'application/json' },
     })
     if (res.ok) {
-      const data = await res.json()
+      const data = await readJsonResponse(res, 'Product')
       return { info: data.info, raw: data.raw, synthesized: false }
     }
   }
@@ -168,7 +186,7 @@ export async function fetchProductBundle(slugValue = '') {
       headers: { Accept: 'application/json' },
     })
     if (!res.ok) throw new Error('Product not found')
-    const data = await res.json()
+    const data = await readJsonResponse(res, 'Product')
     return {
       info: data.info,
       raw: data.raw,
