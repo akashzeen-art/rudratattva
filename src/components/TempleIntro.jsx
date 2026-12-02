@@ -22,6 +22,8 @@ export default function TempleIntro({ onComplete }) {
   const shubhRef = useRef(null)
   const bellRef = useRef(null)
   const tlRef = useRef(null)
+  const audioUnlockedRef = useRef(false)
+  const bellDueRef = useRef(false)
   const [visible, setVisible] = useState(true)
 
   useEffect(() => {
@@ -32,13 +34,23 @@ export default function TempleIntro({ onComplete }) {
     bell.volume = 1
     bellRef.current = bell
     try { bell.load() } catch { /* ignore */ }
+
+    const onGesture = () => { void unlockAudioFromGesture() }
+    window.addEventListener('pointerdown', onGesture, { capture: true })
+    window.addEventListener('keydown', onGesture, { capture: true })
+    window.addEventListener('touchstart', onGesture, { capture: true })
+
     return () => {
+      window.removeEventListener('pointerdown', onGesture, { capture: true })
+      window.removeEventListener('keydown', onGesture, { capture: true })
+      window.removeEventListener('touchstart', onGesture, { capture: true })
       try {
         bell.pause()
         bell.currentTime = 0
       } catch { /* ignore */ }
       bellRef.current = null
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible])
 
   const stopBell = () => {
@@ -50,32 +62,47 @@ export default function TempleIntro({ onComplete }) {
     } catch { /* ignore */ }
   }
 
-  const playBell = () => {
+  const playBell = async () => {
     const bell = bellRef.current
-    if (!bell) return
+    if (!bell) return false
+    bellDueRef.current = true
     try {
       bell.muted = false
       bell.volume = 1
       bell.currentTime = 0
-    } catch { /* ignore */ }
-    const p = bell.play()
-    if (p?.catch) {
-      p.catch(() => {
-        // Autoplay may block unmuted audio — retry muted then unmute.
-        try {
-          bell.muted = true
-          bell.play().then(() => {
-            bell.muted = false
-          }).catch(() => {})
-        } catch { /* ignore */ }
-      })
+      await bell.play()
+      bellDueRef.current = false
+      audioUnlockedRef.current = true
+      return true
+    } catch {
+      // Autoplay policy: unmuted sound needs a user gesture. Keep due until unlock.
+      return false
     }
   }
 
+  const unlockAudioFromGesture = async () => {
+    const bell = bellRef.current
+    if (!bell) return
+    audioUnlockedRef.current = true
+    if (!bellDueRef.current) {
+      // Prime the element so the scheduled door-bell can play.
+      try {
+        bell.muted = true
+        await bell.play()
+        bell.pause()
+        bell.currentTime = 0
+        bell.muted = false
+      } catch { /* ignore */ }
+      return
+    }
+    await playBell()
+  }
+
   const finish = () => {
-    stopBell()
     setVisible(false)
     onComplete?.()
+    // Let the ring finish instead of cutting it off with the overlay.
+    window.setTimeout(stopBell, 1800)
   }
 
   useEffect(() => {
@@ -101,7 +128,7 @@ export default function TempleIntro({ onComplete }) {
       .to(skipRef.current, { opacity: 1, duration: 0.3 }, 0.4)
       .to(progressRef.current, { scaleX: 1, duration: 5, ease: 'none' }, 0)
 
-      .call(playBell, null, 2)
+      .call(() => { void playBell() }, null, 2)
       .to(doorLRef.current, { rotateY: -108, duration: 0.9, ease: 'power2.inOut' }, 2)
       .to(doorRRef.current, { rotateY: 108, duration: 0.9, ease: 'power2.inOut' }, 2)
       .to(shubhRef.current, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 2.2)
@@ -136,7 +163,12 @@ export default function TempleIntro({ onComplete }) {
   const skip = (event) => {
     event?.stopPropagation?.()
     tlRef.current?.kill()
-    stopBell()
+    // Skip counts as a gesture — unlock + ring.
+    void (async () => {
+      await unlockAudioFromGesture()
+      bellDueRef.current = true
+      await playBell()
+    })()
     gsap.to(overlayRef.current, {
       opacity: 0, duration: 0.35, ease: 'power2.in',
       onComplete: finish,
@@ -151,6 +183,9 @@ export default function TempleIntro({ onComplete }) {
       className="ti-overlay"
       aria-label="Intro"
       role="presentation"
+      onPointerDown={() => { void unlockAudioFromGesture() }}
+      onTouchStart={() => { void unlockAudioFromGesture() }}
+      onKeyDown={() => { void unlockAudioFromGesture() }}
     >
       <div ref={glowRef} className="ti-glow" aria-hidden="true" />
 

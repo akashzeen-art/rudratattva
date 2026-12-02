@@ -331,6 +331,8 @@ export function brandify(text = '') {
             .replace(/Rudra\s*Centre/gi, 'Gems & Jewels')
             .replace(/Rudra\s*Center/gi, 'Gems & Jewels')
             .replace(/Rudraksha\s*Ratna(?!\s*Chakra)/gi, 'Gems & Jewels')
+            .replace(/\bRRCT\s*experts?\b/gi, 'Panditji')
+            .replace(/\bRRCT\s*specialists?\b/gi, 'Panditji')
         )
       )
     )

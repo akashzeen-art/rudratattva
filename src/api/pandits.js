@@ -27,7 +27,10 @@ function mapPandit(item) {
   return {
     id: item.id,
     name: item.fullName || 'Panditji',
-    title: item.title || 'Vedic Astrologer',
+    title: String(item.title || 'Panditji')
+      .replace(/\bRRCT\s*experts?\b/gi, 'Panditji')
+      .replace(/\bRRCT\s*specialists?\b/gi, 'Panditji')
+      || 'Panditji',
     specialty: item.specialty || '',
     image: item.imageUrl || '/images/gems-and-jewels-logo.png',
     languages: splitList(item.languages),
