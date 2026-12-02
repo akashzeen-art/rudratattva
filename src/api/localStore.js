@@ -1,7 +1,8 @@
 /**
- * Catalogue client.
- * Production (Vercel): /api/* serverless + /data/pages static shards.
- * Local dev: Vite proxies /api → Node server on :4000.
+ * Catalogue client — static-only.
+ * Pages and products load from /data/pages and /data/product-details.
+ * Curated pujas can synthesize from in-app data when a shard is missing.
+ * (Live Panditji + payments still use their own remote APIs.)
  */
 
 import {
@@ -39,30 +40,6 @@ async function readJsonResponse(res, label = 'Response') {
     err.status = res.status || 404
     throw err
   }
-}
-
-async function apiGet(path) {
-  const res = await fetch(path, { headers: { Accept: 'application/json' } })
-  const json = await readJsonResponse(res, path).catch(() => ({}))
-  if (!res.ok || json.status === 'error' || !json.data) {
-    const err = new Error(json.msg || `API ${res.status || 404}`)
-    err.status = res.status || 404
-    err.payload = json
-    throw err
-  }
-  return json
-}
-
-function buildPageQuery(slugValue, pageNo = 1, filters = {}) {
-  const slug = String(slugValue || '').replace(/^\//, '')
-  const params = new URLSearchParams()
-  params.set('slug', slug)
-  params.set('page', String(pageNo || 1))
-  params.set('pageSize', '12')
-  for (const key of ['minPrice', 'maxPrice', 'beadMin', 'beadMax', 'sizeGrade', 'sortBy']) {
-    if (filters[key] != null && filters[key] !== '') params.set(key, String(filters[key]))
-  }
-  return params.toString()
 }
 
 function applyFilters(products = [], filters = {}) {
@@ -166,13 +143,7 @@ async function fetchStaticPageBundle(slugValue = '', pageNo = 1, filters = {}) {
 }
 
 export async function fetchPageBundle(slugValue = '', pageNo = 1, filters = {}) {
-  try {
-    const json = await apiGet(`/api/page?${buildPageQuery(slugValue, pageNo, filters)}`)
-    return json.data
-  } catch {
-    // Vercel / offline API → static shards
-    return fetchStaticPageBundle(slugValue, pageNo, filters)
-  }
+  return fetchStaticPageBundle(slugValue, pageNo, filters)
 }
 
 async function fetchStaticProduct(slug) {
@@ -256,7 +227,6 @@ function overlayCuratedPuja(base, slug) {
 
 export async function fetchProductBundle(slugValue = '') {
   const slug = String(slugValue || '').replace(/^\//, '')
-  // Prefer static shards first (deployed with the site / Vite public folder).
   const staticHit = await fetchStaticProduct(slug)
   if (staticHit) return staticHit
 
@@ -271,31 +241,20 @@ export async function fetchProductBundle(slugValue = '') {
     return curatedPujaFallbackBundle(slug)
   }
 
-  try {
-    const json = await apiGet(`/api/product?slug=${encodeURIComponent(slug)}`)
-    return json.data
-  } catch {
-    throw new Error('Product not found')
-  }
+  throw new Error('Product not found')
 }
 
 export async function fetchSlugInfo(slugValue = '') {
   const slug = String(slugValue || '').replace(/^\//, '')
-  try {
-    const json = await apiGet(`/api/slug-search?slug=${encodeURIComponent(slug)}`)
-    const data = Array.isArray(json.data) ? json.data[0] : json.data
-    return data || null
-  } catch {
-    if (slug.startsWith('buy/')) {
-      const product = await fetchProductBundle(slug)
-      return product?.info || null
-    }
-    const bundle = await fetchStaticPageBundle(slug, 1, {})
-    return {
-      mainprodtype: bundle.page?.mainprodtype || 5,
-      level: bundle.page?.level || 2,
-      product_list: bundle.page?.mode === 'products',
-      slug_value: slug,
-    }
+  if (slug.startsWith('buy/')) {
+    const product = await fetchProductBundle(slug)
+    return product?.info || null
+  }
+  const bundle = await fetchStaticPageBundle(slug, 1, {})
+  return {
+    mainprodtype: bundle.page?.mainprodtype || 5,
+    level: bundle.page?.level || 2,
+    product_list: bundle.page?.mode === 'products',
+    slug_value: slug,
   }
 }

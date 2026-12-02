@@ -176,8 +176,8 @@ export const yantraDropdown = {
       headerOnly: true,
       links: [
         { label: 'Yantra Sheets', to: '/p/yantras', img: '/image/yantra/yantra-sheets-banner.png' },
-        { label: 'Siddh Meru Yantras', to: '/p/siddh-meru-yantras', img: '/image/yantra/siddh-meru-banner.png' },
-        { label: 'Silver Yantras', to: '/k/silver-yantra', img: '/image/yantra/silver-yantra-banner.png' },
+        { label: 'Siddh Meru Yantras', to: '/p/siddh-meru-yantras', img: 'https://gems.b-cdn.net/siddh%20meru%20yantras/Siddh%20Meru%20Shiva%20Yantra.png' },
+        { label: 'Silver Yantras', to: '/k/silver-yantra', img: 'https://gems.b-cdn.net/silver%20yantras/01_Shri_Navgraha_Yantra_in_Pure_Silver.png' },
       ],
     },
   ],

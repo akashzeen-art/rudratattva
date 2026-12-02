@@ -1,11 +1,14 @@
-/** Local category heading images for Yantras home. */
+/** Category heading images for Yantras home (CDN for silver + siddh meru). */
+const SILVER_CDN = 'https://gems.b-cdn.net/silver%20yantras/'
+const SIDDH_CDN = 'https://gems.b-cdn.net/siddh%20meru%20yantras/'
+
 export const YANTRA_SECTION_IMAGES = {
   'p/yantras': '/image/yantra/yantra-sheets-banner.png',
-  'p/siddh-meru-yantras': '/image/yantra/siddh-meru-banner.png',
-  'k/silver-yantra': '/image/yantra/silver-yantra-banner.png',
+  'p/siddh-meru-yantras': `${SIDDH_CDN}Siddh%20Meru%20Shiva%20Yantra.png`,
+  'k/silver-yantra': `${SILVER_CDN}01_Shri_Navgraha_Yantra_in_Pure_Silver.png`,
 }
 
-/** Force Yantra Sheets / Siddh Meru cards onto local heading images. */
+/** Force Yantra Sheets / Siddh Meru / Silver cards onto mapped heading images. */
 export function mapYantraSectionImages(children = [], pageSlug = '') {
   const parent = String(pageSlug || '').replace(/^\//, '')
   if (parent !== 'c/yantras-and-mahayantras' && parent !== 'yantra') return children || []
