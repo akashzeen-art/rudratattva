@@ -8,9 +8,9 @@ export const CINEMATIC_ASSETS = {
   yantra: '/image/yantra/Golden Sri Yantra on Red Velvet-1.png',
   yantraMeru: '/image/yantra/siddh-meru-banner.png',
   yantraSilver: '/image/yantra/Silver Sri Yantra Plaque on Red Velvet-3.png',
-  idol: '/image/idol/01-brass-idols.jpg',
-  idolBronze: '/image/idol/02-bronze-idols.jpg',
-  puja: '/image/pujas/Navgraha Puja and Dosh Nivaran Altar-1.png',
+  idol: 'https://gems.b-cdn.net/idols/01_Brass_Idols.jpg',
+  idolBronze: 'https://gems.b-cdn.net/idols/02_Bronze_Idols.jpg',
+  puja: 'https://gems.b-cdn.net/pujas/06_Navagraha_Shanti_Puja.jpg',
 }
 
 export const CINEMATIC_ROUTES = {

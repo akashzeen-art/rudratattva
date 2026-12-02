@@ -188,9 +188,9 @@ export const idolsDropdown = {
     {
       headerOnly: true,
       links: [
-        { label: 'Brass Idols', to: '/p/god-statues-and-idols', img: '/image/idol/01-brass-idols.jpg' },
-        { label: 'Bronze Idols', to: '/p/bronze-idols-of-gods-and-goddesses', img: '/image/idol/02-bronze-idols.jpg' },
-        { label: 'Silver Idols', to: '/p/silver-idols-gods-goddesses', img: '/image/idol/03-silver-idols.jpg' },
+        { label: 'Brass Idols', to: '/p/god-statues-and-idols', img: 'https://gems.b-cdn.net/idols/01_Brass_Idols.jpg' },
+        { label: 'Bronze Idols', to: '/p/bronze-idols-of-gods-and-goddesses', img: 'https://gems.b-cdn.net/idols/02_Bronze_Idols.jpg' },
+        { label: 'Silver Idols', to: '/p/silver-idols-gods-goddesses', img: 'https://gems.b-cdn.net/idols/03_Silver_Idols.jpg' },
       ],
     },
   ],

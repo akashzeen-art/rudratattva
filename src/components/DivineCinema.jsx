@@ -550,7 +550,7 @@ const FINAL_WORLDS = [
   { label: 'Gemstones', sub: 'Jyotish certified', img: 'https://gems.b-cdn.net/gemstones/Purple%20Sapphire%20(Khooni%20Neelam).jpg', to: '/p/natural-jyotish-gemstones', color: '#1a6bff' },
   { label: 'Yantras', sub: 'Sacred geometry', img: '/image/yantra/Golden Sri Yantra on Red Velvet-1.png', to: '/yantra', color: '#d4af37' },
   { label: 'Idols', sub: 'Brass & bronze', img: 'https://gems.b-cdn.net/idols/03_Silver_Idols.jpg', to: '/idols', color: '#b8860b' },
-  { label: 'Pujas', sub: 'Vedic rituals', img: '/image/pujas/online-puja-services-banner.jpg', to: '/pujas', color: '#ff6b35' },
+  { label: 'Pujas', sub: 'Vedic rituals', img: 'https://gems.b-cdn.net/pujas/06_Navagraha_Shanti_Puja.jpg', to: '/pujas', color: '#ff6b35' },
 ]
 
 function WorldFinal() {

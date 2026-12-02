@@ -593,7 +593,7 @@ export async function loadCatalogPage(slugValue, pageNo = 1, filters = {}) {
         tabs: null,
         faqs: [],
         breadcrumbs: [{ label: 'Online Puja Services' }],
-        bannerImage: '/image/pujas/online-puja-services-banner.jpg',
+        bannerImage: 'https://gems.b-cdn.net/pujas/06_Navagraha_Shanti_Puja.jpg',
       },
       products: all,
       children: [],
