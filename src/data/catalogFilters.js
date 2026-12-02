@@ -516,9 +516,13 @@ export function filterRudrakshaChildren(children = [], pageSlug = '', mainprodty
     return list.filter(c => RUDRAKSHA_HOME_SECTION_SLUGS.has(itemSlug(c)))
   }
 
-  // Nepal / Java / Malas / Bracelets: only curated Regular category cards
+  // Nepal / Java / Malas / Bracelets: keep Regular category cards (k/…)
+  // or already-remapped Regular product cards (buy/…).
   if (RUDRAKSHA_REGULAR_PARENT_SLUGS.has(slug)) {
-    return list.filter(c => KEPT_RUDRAKSHA_CATEGORY_SLUGS.has(itemSlug(c)))
+    return list.filter((c) => {
+      const s = itemSlug(c)
+      return KEPT_RUDRAKSHA_CATEGORY_SLUGS.has(s) || KEPT_RUDRAKSHA_PRODUCT_SLUGS.has(s)
+    })
   }
 
   // Any other rudraksha listing: only cards that map to Regular products

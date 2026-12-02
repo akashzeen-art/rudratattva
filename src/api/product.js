@@ -426,8 +426,6 @@ export async function loadProductPage(slugValue) {
 
   // Yantras: always 6" x 6" only. Hide size picker. Prefer Only Yantra over framed options.
   const isYantraProduct = Boolean(yantraLocalImg) || Number(d.mainprodtype || info.mainprodtype) === 4
-  const isRudrakshaProduct = Number(d.mainprodtype || info.mainprodtype) === 3
-    || /rudraksha|rudraksh/i.test(String(productSlug || productName || ''))
   let variants = collapsedVariants
   let autoSelectVariant = false
   let hideVariantPicker = false

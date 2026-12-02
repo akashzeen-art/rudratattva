@@ -318,7 +318,10 @@ export function filterCatalogChildren(children = [], pageSlug = '', mainprodtype
     if (slug === 'c/rudraksha' || slug === 'rudraksha') {
       list = list.filter(c => RUDRAKSHA_HOME_SECTION_SLUGS.has(itemSlug(c)))
     } else if (RUDRAKSHA_REGULAR_PARENT_SLUGS.has(slug)) {
-      list = list.filter(c => KEPT_RUDRAKSHA_CATEGORY_SLUGS.has(itemSlug(c)))
+      list = list.filter((c) => {
+        const s = itemSlug(c)
+        return KEPT_RUDRAKSHA_CATEGORY_SLUGS.has(s) || KEPT_RUDRAKSHA_PRODUCT_SLUGS.has(s)
+      })
     } else {
       list = list.filter(c => {
         const s = itemSlug(c)
