@@ -1,4 +1,4 @@
-/** CDN card images for Natural Loose Gemstones (gems.b-cdn.net/gemstones/). Stones not listed here keep their local image. */
+/** CDN card / banner images for Natural Loose Gemstones (gems.b-cdn.net/gemstones/). */
 export const GEMSTONE_SECTION_IMAGES = {
   'k/yellow-sapphire-stone': 'https://gems.b-cdn.net/gemstones/Yellow%20Sapphire%20Stone%20.png',
   'k/blue-sapphire-stone': 'https://gems.b-cdn.net/gemstones/Blue%20Sapphire%20Stone.png',
@@ -8,22 +8,17 @@ export const GEMSTONE_SECTION_IMAGES = {
   'k/red-coral-italy-stone': 'https://gems.b-cdn.net/gemstones/Red%20Coral%20(Italy).png',
   'k/hessonite-gomed-garnet-stone': 'https://gems.b-cdn.net/gemstones/Gomed%20Stone.jpg',
   'k/natural-basra-pearl-stone': 'https://gems.b-cdn.net/gemstones/Natural%20Basra%20Pearl%20Stone.jpg',
-  'k/south-sea-pearl-stone': '/image/gemstone/natural/09_south_sea_pearl_stone.jpg',
   'k/cats-eye-kanak-kheth-stone': 'https://gems.b-cdn.net/gemstones/Kanak%20Kheth%20Cats%20Eye%20Stone.jpg',
   'k/amethyst-stone': 'https://gems.b-cdn.net/gemstones/Amethyst%20Stone.jpg',
-  'k/crystal-stone': '/image/gemstone/natural/12_sphatik_crystal_quartz_stone.jpg',
   'k/opal-stone': 'https://gems.b-cdn.net/gemstones/Opal%20Stone.jpg',
   'k/yellow-citrine-stone': 'https://gems.b-cdn.net/gemstones/Yellow%20Citrine%20Stone.jpg',
   'k/imperial-yellow-topaz-stone': 'https://gems.b-cdn.net/gemstones/Imperial%20Golden%20Yellow%20Topaz%20Stone.jpg',
-  'k/white-sapphire-gemstone': '/image/gemstone/natural/16_white_sapphire_stone.jpg',
   'k/moon-stone': 'https://gems.b-cdn.net/gemstones/Moonstone.jpg',
   'k/tiger-eye-stone': 'https://gems.b-cdn.net/gemstones/Tiger%20Eye%20Stone.jpg',
-  'k/turquoise-stone': '/image/gemstone/natural/19_turquoise_stone.jpg',
   'k/red-garnet-stone': 'https://gems.b-cdn.net/gemstones/Red%20Garnet%20Stone.jpg',
   'k/amber-stone': 'https://gems.b-cdn.net/gemstones/Amber%20Stone.jpg',
   'k/blue-jade-stone': 'https://gems.b-cdn.net/gemstones/Blue%20Jade%20Stone.jpg',
   'k/green-jade-stone': 'https://gems.b-cdn.net/gemstones/Green%20Jade%20Stone.jpg',
-  'k/pink-tourmaline-stone': '/image/gemstone/natural/24_pink_tourmaline_stone.jpg',
   'k/red-carnelian-stone': 'https://gems.b-cdn.net/gemstones/Red%20Carnelian%20Stone.jpg',
   'k/serpentine-stone': 'https://gems.b-cdn.net/gemstones/Serpentine%20Stone.jpg',
   'k/white-coral-stone': 'https://gems.b-cdn.net/gemstones/White%20Coral%20Stone.jpg',
@@ -33,11 +28,10 @@ export const GEMSTONE_SECTION_IMAGES = {
   'k/cats-eye-india-stone': 'https://gems.b-cdn.net/gemstones/Cats%20Eye%20India%20Stone.jpg',
   'k/pink-sapphire-stone': 'https://gems.b-cdn.net/gemstones/Pink%20Sapphire%20Stone.jpg',
   'k/purple-sapphire-khooni-neelam': 'https://gems.b-cdn.net/gemstones/Purple%20Sapphire%20(Khooni%20Neelam).jpg',
-  /* Page banner at the top of Natural Loose Gemstones (same stone as the old banner). */
   'p/natural-jyotish-gemstones': 'https://gems.b-cdn.net/gemstones/Yellow%20Sapphire%20Stone%20.png',
 }
 
-/** Force Natural Loose stone cards onto the mapped images. */
+/** Force Natural Loose stone cards onto the mapped CDN images. */
 export function mapGemstoneSectionImages(children = [], pageSlug = '') {
   const parent = String(pageSlug || '').replace(/^\//, '')
   if (

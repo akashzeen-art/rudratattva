@@ -1,5 +1,8 @@
 /** Mega-menu data matching live rudraksha-ratna.com hover dropdowns */
 import { CURATED_PUJAS } from './curatedPujas'
+import { GEMSTONE_SECTION_IMAGES } from './gemstoneImages.js'
+
+const G = GEMSTONE_SECTION_IMAGES
 
 export const rudrakshaDropdown = {
   columns: [
@@ -133,35 +136,35 @@ export const gemstonesDropdown = {
       title: 'Natural Loose Gemstones',
       to: '/p/natural-jyotish-gemstones',
       showViewAll: true,
-      img: '/image/gemstone/natural/01_yellow_sapphire_stone.jpg',
+      img: G['p/natural-jyotish-gemstones'] || G['k/yellow-sapphire-stone'],
       links: [
-        { label: 'Yellow Sapphire Stone', to: '/k/yellow-sapphire-stone', img: '/image/gemstone/natural/01_yellow_sapphire_stone.jpg' },
-        { label: 'Blue Sapphire Stone', to: '/k/blue-sapphire-stone', img: '/image/gemstone/natural/02_blue_sapphire_stone.jpg' },
-        { label: 'Diamond Stone', to: '/k/diamond-stone', img: '/image/gemstone/natural/03_diamond_stone.jpg' },
-        { label: 'Emerald Stone', to: '/k/emerald-stone', img: '/image/gemstone/natural/04_emerald_stone.jpg' },
-        { label: 'Ruby Stone', to: '/k/manik-ruby-stone', img: '/image/gemstone/natural/05_ruby_stone.jpg' },
-        { label: 'Red Coral (Italy)', to: '/k/red-coral-italy-stone', img: '/image/gemstone/natural/06_red_coral_italy.jpg' },
-        { label: 'Gomed Stone', to: '/k/hessonite-gomed-garnet-stone', img: '/image/gemstone/natural/07_gomed_stone.jpg' },
-        { label: 'Natural Basra Pearl Stone', to: '/k/natural-basra-pearl-stone', img: '/image/gemstone/natural/08_natural_basra_pearl_stone.jpg' },
-        { label: 'Kanak Kheth Cats Eye Stone', to: '/k/cats-eye-kanak-kheth-stone', img: '/image/gemstone/natural/10_kanak_kheth_cats_eye_stone.jpg' },
-        { label: 'Amethyst Stone', to: '/k/amethyst-stone', img: '/image/gemstone/natural/11_amethyst_stone.jpg' },
-        { label: 'Opal Stone', to: '/k/opal-stone', img: '/image/gemstone/natural/13_opal_stone.jpg' },
-        { label: 'Yellow Citrine Stone', to: '/k/yellow-citrine-stone', img: '/image/gemstone/natural/14_yellow_citrine_stone.jpg' },
-        { label: 'Moonstone', to: '/k/moon-stone', img: '/image/gemstone/natural/17_moonstone.jpg' },
-        { label: 'Tiger Eye Stone', to: '/k/tiger-eye-stone', img: '/image/gemstone/natural/18_tiger_eye_stone.jpg' },
-        { label: 'Red Garnet Stone', to: '/k/red-garnet-stone', img: '/image/gemstone/natural/20_red_garnet_stone.jpg' },
-        { label: 'Amber Stone', to: '/k/amber-stone', img: '/image/gemstone/natural/21_amber_stone.jpg' },
-        { label: 'Blue Jade Stone', to: '/k/blue-jade-stone', img: '/image/gemstone/natural/22_blue_jade_stone.jpg' },
-        { label: 'Green Jade Stone', to: '/k/green-jade-stone', img: '/image/gemstone/natural/23_green_jade_stone.jpg' },
-        { label: 'Red Carnelian Stone', to: '/k/red-carnelian-stone', img: '/image/gemstone/natural/25_red_carnelian_stone.jpg' },
-        { label: 'Serpentine Stone', to: '/k/serpentine-stone', img: '/image/gemstone/natural/26_serpentine_stone.jpg' },
-        { label: 'White Coral Stone', to: '/k/white-coral-stone', img: '/image/gemstone/natural/27_white_coral_stone.jpg' },
-        { label: 'White Topaz Stone', to: '/k/white-topaz-stone', img: '/image/gemstone/natural/28_white_topaz_stone.jpg' },
-        { label: 'Red Coral (Japan)', to: '/k/red-coral-japan-stone', img: '/image/gemstone/natural/29_red_coral_japan.jpg' },
-        { label: 'Black Cats Eye', to: '/k/black-cats-eye-ceylon-stone', img: '/image/gemstone/natural/30_black_cats_eye.jpg' },
-        { label: 'Cats Eye India Stone', to: '/k/cats-eye-india-stone', img: '/image/gemstone/natural/31_cats_eye_india_stone.jpg' },
-        { label: 'Pink Sapphire Stone', to: '/k/pink-sapphire-stone', img: '/image/gemstone/natural/32_pink_sapphire_stone.jpg' },
-        { label: 'Purple Sapphire (Khooni Neelam)', to: '/k/purple-sapphire-khooni-neelam', img: '/image/gemstone/natural/33_purple_sapphire_khooni_neelam.jpg' },
+        { label: 'Yellow Sapphire Stone', to: '/k/yellow-sapphire-stone', img: G['k/yellow-sapphire-stone'] },
+        { label: 'Blue Sapphire Stone', to: '/k/blue-sapphire-stone', img: G['k/blue-sapphire-stone'] },
+        { label: 'Diamond Stone', to: '/k/diamond-stone', img: G['k/diamond-stone'] },
+        { label: 'Emerald Stone', to: '/k/emerald-stone', img: G['k/emerald-stone'] },
+        { label: 'Ruby Stone', to: '/k/manik-ruby-stone', img: G['k/manik-ruby-stone'] },
+        { label: 'Red Coral (Italy)', to: '/k/red-coral-italy-stone', img: G['k/red-coral-italy-stone'] },
+        { label: 'Gomed Stone', to: '/k/hessonite-gomed-garnet-stone', img: G['k/hessonite-gomed-garnet-stone'] },
+        { label: 'Natural Basra Pearl Stone', to: '/k/natural-basra-pearl-stone', img: G['k/natural-basra-pearl-stone'] },
+        { label: 'Kanak Kheth Cats Eye Stone', to: '/k/cats-eye-kanak-kheth-stone', img: G['k/cats-eye-kanak-kheth-stone'] },
+        { label: 'Amethyst Stone', to: '/k/amethyst-stone', img: G['k/amethyst-stone'] },
+        { label: 'Opal Stone', to: '/k/opal-stone', img: G['k/opal-stone'] },
+        { label: 'Yellow Citrine Stone', to: '/k/yellow-citrine-stone', img: G['k/yellow-citrine-stone'] },
+        { label: 'Moonstone', to: '/k/moon-stone', img: G['k/moon-stone'] },
+        { label: 'Tiger Eye Stone', to: '/k/tiger-eye-stone', img: G['k/tiger-eye-stone'] },
+        { label: 'Red Garnet Stone', to: '/k/red-garnet-stone', img: G['k/red-garnet-stone'] },
+        { label: 'Amber Stone', to: '/k/amber-stone', img: G['k/amber-stone'] },
+        { label: 'Blue Jade Stone', to: '/k/blue-jade-stone', img: G['k/blue-jade-stone'] },
+        { label: 'Green Jade Stone', to: '/k/green-jade-stone', img: G['k/green-jade-stone'] },
+        { label: 'Red Carnelian Stone', to: '/k/red-carnelian-stone', img: G['k/red-carnelian-stone'] },
+        { label: 'Serpentine Stone', to: '/k/serpentine-stone', img: G['k/serpentine-stone'] },
+        { label: 'White Coral Stone', to: '/k/white-coral-stone', img: G['k/white-coral-stone'] },
+        { label: 'White Topaz Stone', to: '/k/white-topaz-stone', img: G['k/white-topaz-stone'] },
+        { label: 'Red Coral (Japan)', to: '/k/red-coral-japan-stone', img: G['k/red-coral-japan-stone'] },
+        { label: 'Black Cats Eye', to: '/k/black-cats-eye-ceylon-stone', img: G['k/black-cats-eye-ceylon-stone'] },
+        { label: 'Cats Eye India Stone', to: '/k/cats-eye-india-stone', img: G['k/cats-eye-india-stone'] },
+        { label: 'Pink Sapphire Stone', to: '/k/pink-sapphire-stone', img: G['k/pink-sapphire-stone'] },
+        { label: 'Purple Sapphire (Khooni Neelam)', to: '/k/purple-sapphire-khooni-neelam', img: G['k/purple-sapphire-khooni-neelam'] },
       ],
     },
   ],
@@ -205,11 +208,11 @@ export const pujasDropdown = {
 
 export const navLinks = [
   { to: '/rudraksha', label: 'Rudraksha', dropdown: rudrakshaDropdown },
-  { to: '/p/natural-jyotish-gemstones', label: 'Gemstones', dropdown: gemstonesDropdown },
-  { to: '/yantra', label: 'Yantras', dropdown: yantraDropdown },
   { to: '/idols', label: 'Idols', dropdown: idolsDropdown },
-  { to: '/pujas', label: "PUJA's", dropdown: pujasDropdown },
   { to: '/consultation', label: 'Live Panditji', blink: true },
+  { to: '/pujas', label: "PUJA's", dropdown: pujasDropdown },
+  { to: '/yantra', label: 'Yantras', dropdown: yantraDropdown },
+  { to: '/p/natural-jyotish-gemstones', label: 'Gemstones', dropdown: gemstonesDropdown },
 ]
 
 export function getAllSubcategoryRoutes() {

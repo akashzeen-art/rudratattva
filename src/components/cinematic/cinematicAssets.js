@@ -2,9 +2,9 @@
 export const CINEMATIC_ASSETS = {
   rudraksha: '/image/rudraksh/01-nepal-rudraksha.jpg',
   rudrakshaAlt: '/image/nepal_rudraksh/05-5-mukhi-nepali-rudraksha.jpg',
-  gemstone: '/image/gemstone/01-yellow-sapphire-stone.jpg',
-  gemstoneBlue: '/image/gemstone/02-blue-sapphire-stone.jpg',
-  gemstoneEmerald: '/image/gemstone/04-emerald-stone.jpg',
+  gemstone: 'https://gems.b-cdn.net/gemstones/Yellow%20Sapphire%20Stone%20.png',
+  gemstoneBlue: 'https://gems.b-cdn.net/gemstones/Blue%20Sapphire%20Stone.png',
+  gemstoneEmerald: 'https://gems.b-cdn.net/gemstones/Emerald%20Stone.png',
   yantra: '/image/yantra/Golden Sri Yantra on Red Velvet-1.png',
   yantraMeru: '/image/yantra/siddh-meru-banner.png',
   yantraSilver: '/image/yantra/Silver Sri Yantra Plaque on Red Velvet-3.png',
