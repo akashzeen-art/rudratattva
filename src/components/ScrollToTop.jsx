@@ -1,12 +1,24 @@
-import { useEffect } from 'react'
-import { useLocation, useNavigationType } from 'react-router-dom'
+import { useLayoutEffect, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
+
+function jumpToTop() {
+  const top = 0
+  const left = 0
+  try {
+    window.scrollTo({ top, left, behavior: 'instant' })
+  } catch {
+    window.scrollTo(left, top)
+  }
+  if (document.documentElement) document.documentElement.scrollTop = top
+  if (document.body) document.body.scrollTop = top
+}
 
 /**
- * Always scroll to the top on route changes, browser back/forward, and refresh.
+ * Always land at the top on navigation and refresh.
+ * Hash anchors on the same visit still scroll to the target when present.
  */
 export default function ScrollToTop() {
   const { pathname, search, hash } = useLocation()
-  const navType = useNavigationType()
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -14,10 +26,9 @@ export default function ScrollToTop() {
     }
   }, [])
 
-  useEffect(() => {
-    // Keep in-page hash anchors working when a hash is present on PUSH.
-    if (hash && navType === 'PUSH') {
-      const id = hash.slice(1)
+  useLayoutEffect(() => {
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1))
       const el = id ? document.getElementById(id) : null
       if (el) {
         el.scrollIntoView()
@@ -25,8 +36,15 @@ export default function ScrollToTop() {
       }
     }
 
-    window.scrollTo(0, 0)
-  }, [pathname, search, hash, navType])
+    jumpToTop()
+    // Late layout (images / async catalogue) can push scroll — re-assert top.
+    const raf = requestAnimationFrame(jumpToTop)
+    const t = window.setTimeout(jumpToTop, 0)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.clearTimeout(t)
+    }
+  }, [pathname, search, hash])
 
   return null
 }
