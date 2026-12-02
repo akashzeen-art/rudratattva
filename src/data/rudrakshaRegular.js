@@ -16,7 +16,13 @@ export const RUDRAKSHA_SECTION_IMAGES = {
   'p/rudraksha-1-mukhi---21-mukhi': '/image/rudraksh/01-nepal-rudraksha.jpg',
   'p/rudraksha-1-mukhi-21-mukhi-java-indonesia': '/image/rudraksh/02-java-indonesian-rudraksha.jpg',
   'p/rudraksha-bracelets': '/image/rudraksh/03-rudraksha-bracelets.jpg',
-  'p/rudraksha-kantha-rudraksha-mala': '/image/rudraksh/04-rudraksha-malas-kanthas.jpg',
+  'p/rudraksha-kantha-rudraksha-mala': '/image/Malasndkanthas.png',
+}
+
+/** Catalogue-owned image: bundled /image/* or our Bunny CDN (gems.b-cdn.net). */
+export function isCatalogImageSrc(src = '') {
+  const s = String(src || '')
+  return s.startsWith('/image/') || /^https:\/\/gems\.b-cdn\.net\//i.test(s)
 }
 
 export function isRudrakshaRegularParent(slug = '') {
@@ -59,14 +65,15 @@ export function mapRudrakshaChildrenToRegular(children = [], pageSlug = '') {
     const slug = String(child.slug || child.to || '')
       .replace(/^\//, '')
       .trim()
-    const hit = RUDRAKSHA_REGULAR_BY_CATEGORY[slug]
+    const hit = RUDRAKSHA_REGULAR_BY_CATEGORY[slug] || RUDRAKSHA_REGULAR_BY_PRODUCT[slug]
     if (!hit) return child
+    const localImg = isCatalogImageSrc(hit.img) ? hit.img : null
     return {
       ...child,
       label: hit.productLabel || child.label,
-      to: `/${hit.productSlug}`,
-      slug: hit.productSlug,
-      img: (hit.img?.startsWith('/image/') ? hit.img : null) || child.img || hit.img || child.image,
+      to: `/${hit.productSlug || slug}`,
+      slug: hit.productSlug || slug,
+      img: localImg || child.img || hit.img || child.image,
     }
   })
 }

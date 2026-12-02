@@ -11,6 +11,12 @@ import {
 } from '../data/catalogFilters'
 import { mapRudrakshaSectionImages } from '../data/rudrakshaRegular'
 import { mapYantraSectionImages } from '../data/yantraImages'
+import { mapGemstoneSectionImages } from '../data/gemstoneImages'
+import { mapPujaSectionImages } from '../data/pujaImages'
+import { mapBrassIdolSectionImages } from '../data/brassIdolImages'
+import { mapJavaRudrakshaChildImages } from '../data/javaRudrakshaImages'
+import { mapIdolsHomeSectionImages } from '../data/idolsHomeImages'
+import { CURATED_PUJA_BY_SLUG } from '../data/curatedPujas'
 
 function safeSlug(slug = '') {
   return String(slug || '').replace(/^\//, '').replace(/[\\/]+/g, '__')
@@ -80,17 +86,26 @@ async function fetchStaticPageBundle(slugValue = '', pageNo = 1, filters = {}) {
   if (!res.ok) throw new Error('Page not found')
   const bundle = await res.json()
   const mainprodtype = Number(bundle.page?.mainprodtype || bundle.category?.mainprodtype || 5)
-  let children = mapYantraSectionImages(
-    mapRudrakshaSectionImages(
-      filterCatalogChildren(
-        bundle.page?.children || bundle.category?.children || [],
+  let children = mapPujaSectionImages(
+    mapGemstoneSectionImages(
+      mapYantraSectionImages(
+        mapRudrakshaSectionImages(
+          filterCatalogChildren(
+            bundle.page?.children || bundle.category?.children || [],
+            slug,
+            mainprodtype
+          ),
+          slug,
+        ),
         slug,
-        mainprodtype
       ),
       slug,
     ),
     slug,
   )
+  children = mapBrassIdolSectionImages(children, slug)
+  children = mapIdolsHomeSectionImages(children, slug)
+  children = mapJavaRudrakshaChildImages(children, slug)
   let products = filterCatalogProducts(bundle.page?.products || [], slug, mainprodtype)
   // Brass Idols etc.: prefer pre-flattened products on the shard; hide sub-category cards.
   if (FLATTEN_IDOL_TO_PRODUCTS_SLUGS.has(slug)) {
@@ -135,6 +150,16 @@ export async function fetchPageBundle(slugValue = '', pageNo = 1, filters = {}) 
 
 export async function fetchProductBundle(slugValue = '') {
   const slug = String(slugValue || '').replace(/^\//, '')
+  // Curated pujas are served from their generated static files (clean names / no legacy links).
+  if (CURATED_PUJA_BY_SLUG[slug]) {
+    const res = await fetch(`/data/product-details/${safeSlug(slug)}.json`, {
+      headers: { Accept: 'application/json' },
+    })
+    if (res.ok) {
+      const data = await res.json()
+      return { info: data.info, raw: data.raw, synthesized: false }
+    }
+  }
   try {
     const json = await apiGet(`/api/product?slug=${encodeURIComponent(slug)}`)
     return json.data

@@ -13,6 +13,7 @@ import {
   mapRudrakshaSectionImages,
 } from '../src/data/rudrakshaRegular.js'
 import { mapYantraSectionImages } from '../src/data/yantraImages.js'
+import { mapGemstoneSectionImages } from '../src/data/gemstoneImages.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, '..')
@@ -383,8 +384,12 @@ export function getPageBundle(slugValue = '', pageNo = 1, pageSize = 12, filters
   let mode = page?.mode || (category?.children?.length ? 'categories' : 'products')
   const mainprodtype = Number(page?.mainprodtype || category?.mainprodtype || 5)
 
-  const flattened = collectFlattenedIdolProducts(slug, loadCatalog().pages || {})
-  if (FLATTEN_IDOL_TO_PRODUCTS_SLUGS.has(slug) || (flattened && flattened.length)) {
+  // Only force product mode for explicitly flattened idol materials.
+  // Brass / Bronze / Silver keep deity subcategory grids when page.mode === 'categories'.
+  const flattened = FLATTEN_IDOL_TO_PRODUCTS_SLUGS.has(slug)
+    ? collectFlattenedIdolProducts(slug, loadCatalog().pages || {})
+    : null
+  if (FLATTEN_IDOL_TO_PRODUCTS_SLUGS.has(slug)) {
     mode = 'products'
   }
 
@@ -402,6 +407,7 @@ export function getPageBundle(slugValue = '', pageNo = 1, pageSize = 12, filters
   )
   sourceChildren = mapRudrakshaSectionImages(sourceChildren, slug)
   sourceChildren = mapYantraSectionImages(sourceChildren, slug)
+  sourceChildren = mapGemstoneSectionImages(sourceChildren, slug)
   sourceChildren = mapRudrakshaChildrenToRegular(sourceChildren, slug)
 
   const allProducts = mode === 'products' ? applyFilters(sourceProducts, filters) : []

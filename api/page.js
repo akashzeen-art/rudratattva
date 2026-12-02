@@ -1,14 +1,11 @@
 /**
- * Vercel serverless page endpoint — reads static shard from /data/pages.
- * Also supports page/pageSize/filter query params for a response shape
- * matching the local Node API.
+ * Category / listing API — local static only.
+ * Loads /data/pages/{slug}.json, applies hide-filters + price/bead/sort,
+ * paginates products, returns page data. No remote admin calls.
  */
 
 import { filterCatalogChildren, filterCatalogProducts } from './_pujaFilters.js'
-
-function safeSlug(slug = '') {
-  return String(slug).replace(/^\//, '').replace(/[\\/]+/g, '__')
-}
+import { loadPageShard } from './_localData.js'
 
 function applyFilters(products = [], filters = {}) {
   let list = products
@@ -44,7 +41,7 @@ function applyFilters(products = [], filters = {}) {
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=86400')
+  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400')
 
   if (req.method === 'OPTIONS') {
     res.status(204).end()
@@ -58,16 +55,14 @@ export default async function handler(req, res) {
       return
     }
 
-    const proto = req.headers['x-forwarded-proto'] || 'https'
-    const host = req.headers.host
-    const url = `${proto}://${host}/data/pages/${safeSlug(slug)}.json`
-    const staticRes = await fetch(url)
-    if (!staticRes.ok) {
+    let bundle
+    try {
+      bundle = await loadPageShard(req, slug)
+    } catch {
       res.status(404).json({ status: 'error', msg: 'Page not found' })
       return
     }
 
-    const bundle = await staticRes.json()
     const pageNo = Math.max(1, Number(req.query.page || req.query.page_no || 1))
     const pageSize = Math.max(1, Number(req.query.pageSize || 12))
     const filters = {
@@ -80,8 +75,8 @@ export default async function handler(req, res) {
     }
 
     const mainprodtype = Number(bundle.page?.mainprodtype || bundle.category?.mainprodtype || 5)
-    let children = filterCatalogChildren(bundle.page?.children || [], slug, mainprodtype)
-    let products = filterCatalogProducts(bundle.page?.products || [], slug, mainprodtype)
+    const children = filterCatalogChildren(bundle.page?.children || [], slug, mainprodtype)
+    const products = filterCatalogProducts(bundle.page?.products || [], slug, mainprodtype)
 
     const all = applyFilters(products, filters)
     const start = (pageNo - 1) * pageSize

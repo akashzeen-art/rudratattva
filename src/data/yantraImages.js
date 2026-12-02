@@ -1,7 +1,8 @@
 /** Local category heading images for Yantras home. */
 export const YANTRA_SECTION_IMAGES = {
-  'p/yantras': '/image/yantra/01-yantra-sheet.jpg',
-  'p/siddh-meru-yantras': '/image/yantra/02-siddh-meru-yantras.jpg',
+  'p/yantras': '/image/yantra/yantra-sheets-banner.png',
+  'p/siddh-meru-yantras': '/image/yantra/siddh-meru-banner.png',
+  'k/silver-yantra': '/image/yantra/silver-yantra-banner.png',
 }
 
 /** Force Yantra Sheets / Siddh Meru cards onto local heading images. */

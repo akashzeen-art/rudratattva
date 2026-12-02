@@ -4,6 +4,8 @@ import CategoryListingPage from '../components/CategoryListingPage'
 import { loadCatalogPage, loadMoreProducts } from '../api/catalog'
 import { getRegularRedirect } from '../data/rudrakshaRegular'
 import { getGemstoneBuyRedirect } from '../data/gemstoneBuy'
+import { isLegacyPujaCategorySlug } from '../data/curatedPujas'
+import { REMOVED_GEMSTONE_SLUGS } from '../data/catalogFilters'
 
 /** Live first-level category homes (c/*) matching rudraksha-ratna.com */
 const MAIN_CATEGORY_SLUGS = {
@@ -154,6 +156,7 @@ function useCatalog(slugValue, fallbackTitle) {
     filterMeta,
     filters,
     onFiltersChange,
+    mainprodtype,
   }
 }
 
@@ -161,6 +164,8 @@ function CatalogView({ slugValue, fallbackTitle }) {
   const props = useCatalog(slugValue, fallbackTitle)
   return (
     <CategoryListingPage
+      slug={slugValue}
+      mainprodtype={props.mainprodtype}
       title={props.title}
       breadcrumbs={props.breadcrumbs}
       description={props.description}
@@ -186,6 +191,13 @@ export default function CatalogPage({ prefix, slug: slugProp }) {
   const params = useParams()
   const rest = params['*'] || ''
   const slugValue = (slugProp || `${prefix}/${rest}`).replace(/\/$/, '')
+  // Old puja category pages no longer exist — only the curated /pujas list remains.
+  if (isLegacyPujaCategorySlug(slugValue)) {
+    return <Navigate to="/pujas" replace />
+  }
+  if (REMOVED_GEMSTONE_SLUGS.has(slugValue)) {
+    return <Navigate to="/p/natural-jyotish-gemstones" replace />
+  }
   const regular = getRegularRedirect(slugValue)
   if (regular?.productSlug) {
     return <Navigate to={`/${regular.productSlug}`} replace />

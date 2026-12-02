@@ -1,8 +1,29 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { loadProductPage } from '../api/product'
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { blessedAddOnPrice, loadProductPage } from '../api/product'
 import { useCart } from '../context/CartContext'
+import { useWishlist } from '../context/WishlistContext'
 import BuyNowModal from '../components/BuyNowModal'
+import { CURATED_PUJA_BY_SLUG, PUJA_PRICE_OVERRIDES } from '../data/curatedPujas'
+
+function isBlessedOption(opt) {
+  return /blessed|abhimantrit/i.test(String(opt?.name || ''))
+}
+
+function energyOptionPrice(opt, productBasePrice) {
+  if (!opt) return 0
+  if (isBlessedOption(opt)) return blessedAddOnPrice(productBasePrice)
+  return Number(opt.price) || 0
+}
+
+function energyOptionLabel(opt, productBasePrice) {
+  if (!opt) return ''
+  if (isBlessedOption(opt)) {
+    const add = blessedAddOnPrice(productBasePrice)
+    return `Blessed (+₹${add.toLocaleString('en-IN')})`
+  }
+  return opt.name
+}
 
 function StarRating({ rating = 0 }) {
   const stars = []
@@ -18,11 +39,10 @@ export default function ProductPage() {
   const { '*': rest } = useParams()
   const slugValue = `buy/${rest || ''}`.replace(/\/$/, '')
   const { addItem } = useCart()
+  const { has: isWishlisted, toggleItem: toggleWishlist } = useWishlist()
 
   const [state, setState] = useState({ loading: true, error: '', product: null })
   const [activeImage, setActiveImage] = useState(0)
-  const [thumbStart, setThumbStart] = useState(0)
-  const [wishlisted, setWishlisted] = useState(false)
   const [qty, setQty] = useState(1)
   const [energyId, setEnergyId] = useState(null)
   const [certId, setCertId] = useState(null)
@@ -40,20 +60,26 @@ export default function ProductPage() {
         if (cancelled) return
         setState({ loading: false, error: '', product })
         setActiveImage(0)
-        setThumbStart(0)
         setQty(1)
         setEnergyId(product.energization[0]?.id ?? null)
         setCertId(product.certification[0]?.id ?? null)
-        setVariantId(null)
+        setVariantId(product.autoSelectVariant ? product.variants[0]?.id ?? null : null)
         setBundleIds([])
       })
       .catch(err => {
-        if (!cancelled) setState({ loading: false, error: err.message || 'Product not found', product: null })
+        if (!cancelled) setState({ loading: false, error: err.message || 'Product not found', code: err.code, product: null })
       })
     return () => { cancelled = true }
   }, [slugValue])
 
   const product = state.product
+
+  // Curated pujas: one hard-coded price, no product code, no variation picker.
+  const isPujaProduct = Boolean(CURATED_PUJA_BY_SLUG[slugValue])
+  const pujaFixedPrice = PUJA_PRICE_OVERRIDES[slugValue] ?? 0
+
+  // Product codes are shown only for gemstones.
+  const hideProductCode = !product?.isGemstoneProduct
 
   const selectedVariant = useMemo(
     () => product?.variants.find(v => v.id === variantId) || null,
@@ -78,25 +104,25 @@ export default function ProductPage() {
     ? selectedVariant.images
     : (product?.images || [])
 
-  const unitPrice = useMemo(() => {
+  const productBasePrice = useMemo(() => {
     if (!product) return 0
+    if (isPujaProduct) return pujaFixedPrice
     const base = selectedVariant
       ? Number(selectedVariant.price)
       : Number(product.price)
-    const safeBase = Number.isFinite(base) ? base : 0
-    return safeBase
-      + (Number(energy?.price) || 0)
+    return Number.isFinite(base) ? base : 0
+  }, [product, selectedVariant, isPujaProduct, pujaFixedPrice])
+
+  const unitPrice = useMemo(() => {
+    if (!product) return 0
+    return productBasePrice
+      + energyOptionPrice(energy, productBasePrice)
       + (Number(cert?.price) || 0)
       + selectedBundles.reduce((sum, b) => sum + (Number(b.price) || 0), 0)
-  }, [product, selectedVariant, energy, cert, selectedBundles])
-
-  const thumbsVisible = 4
-  const maxThumbStart = Math.max(0, galleryImages.length - thumbsVisible)
-  const visibleThumbs = galleryImages.slice(thumbStart, thumbStart + thumbsVisible)
+  }, [product, productBasePrice, energy, cert, selectedBundles])
 
   useEffect(() => {
     setActiveImage(0)
-    setThumbStart(0)
   }, [variantId])
 
   const showToast = (msg) => {
@@ -104,17 +130,19 @@ export default function ProductPage() {
     window.setTimeout(() => setToast(''), 2200)
   }
 
+  // Pujas have one fixed price and no variation picker, so they never wait for a variation.
+  const variantMissing = () => !isPujaProduct && Boolean(product?.requiresVariant) && !selectedVariant
+
   const canCheckout = () => {
-    if (!product?.inStock) return false
-    if (product.requiresVariant && !selectedVariant) return false
-    if (selectedVariant && !selectedVariant.inStock) return false
+    if (variantMissing()) return false
     return true
   }
 
   const buildCartItem = () => {
     const options = []
-    if (selectedVariant) options.push(`${product.variantTypeName}: ${selectedVariant.label}`)
-    if (energy) options.push(`Energisation: ${energy.name}`)
+    const showVariantLabel = Boolean(selectedVariant) && !product.hideVariantPicker
+    if (showVariantLabel) options.push(`${product.variantTypeName}: ${selectedVariant.label}`)
+    if (energy) options.push(`Energisation: ${energyOptionLabel(energy, productBasePrice)}`)
     if (cert) options.push(`Certification: ${cert.name}`)
     selectedBundles.forEach(b => options.push(`Add-on: ${b.name}`))
 
@@ -129,8 +157,8 @@ export default function ProductPage() {
       ].join('|'),
       productId: selectedVariant?.id || product.id,
       slug: product.slug,
-      name: selectedVariant ? `${product.name} (${selectedVariant.label})` : product.name,
-      code: product.code,
+      name: showVariantLabel ? `${product.name} (${selectedVariant.label})` : product.name,
+      code: hideProductCode ? '' : product.code,
       image: galleryImages[0]?.src || product.images[0]?.src || '/images/gems-and-jewels-logo.png',
       unitPrice: Number.isFinite(price) ? price : 0,
       quantity: qty,
@@ -140,7 +168,7 @@ export default function ProductPage() {
 
   const handleAddToCart = () => {
     if (!canCheckout()) {
-      if (product.requiresVariant && !selectedVariant) showToast(`Please select a ${product.variantTypeName}`)
+      if (variantMissing()) showToast(`Please select a ${product.variantTypeName}`)
       else showToast('Unable to add this product')
       return false
     }
@@ -151,7 +179,7 @@ export default function ProductPage() {
 
   const handleBuyNow = () => {
     if (!canCheckout()) {
-      if (product.requiresVariant && !selectedVariant) showToast(`Please select a ${product.variantTypeName}`)
+      if (variantMissing()) showToast(`Please select a ${product.variantTypeName}`)
       else showToast('Unable to buy this product')
       return
     }
@@ -174,6 +202,10 @@ export default function ProductPage() {
     )
   }
 
+  if (state.code === 'PUJA_REMOVED') {
+    return <Navigate to="/pujas" replace />
+  }
+
   if (state.error || !product) {
     return (
       <section className="pd-section">
@@ -183,7 +215,6 @@ export default function ProductPage() {
   }
 
   const currentImage = galleryImages[activeImage] || galleryImages[0]
-  const needsVariation = product.requiresVariant && !selectedVariant
 
   return (
     <div className="pd-page">
@@ -224,33 +255,32 @@ export default function ProductPage() {
                 <button
                   type="button"
                   className="pd-thumb-nav"
-                  disabled={thumbStart <= 0}
-                  onClick={() => setThumbStart(s => Math.max(0, s - 1))}
-                  aria-label="Previous thumbnails"
+                  disabled={activeImage <= 0}
+                  onClick={() => setActiveImage(i => Math.max(0, i - 1))}
+                  aria-label="Previous image"
                 >
                   <i className="fa-solid fa-angle-left" />
                 </button>
                 <div className="pd-thumb-track">
-                  {visibleThumbs.map((img, idx) => {
-                    const realIndex = thumbStart + idx
-                    return (
-                      <button
-                        type="button"
-                        key={`${img.src}-${realIndex}`}
-                        className={`pd-thumb${realIndex === activeImage ? ' active' : ''}`}
-                        onClick={() => setActiveImage(realIndex)}
-                      >
-                        <img src={img.src} alt={img.alt} loading="lazy" />
-                      </button>
-                    )
-                  })}
+                  <button
+                    type="button"
+                    className="pd-thumb active"
+                    aria-current="true"
+                  >
+                    <img
+                      src={currentImage?.src}
+                      alt={currentImage?.alt || product.name}
+                      loading="lazy"
+                      onError={e => { e.target.src = '/images/gems-and-jewels-logo.png' }}
+                    />
+                  </button>
                 </div>
                 <button
                   type="button"
                   className="pd-thumb-nav"
-                  disabled={thumbStart >= maxThumbStart}
-                  onClick={() => setThumbStart(s => Math.min(maxThumbStart, s + 1))}
-                  aria-label="Next thumbnails"
+                  disabled={activeImage >= galleryImages.length - 1}
+                  onClick={() => setActiveImage(i => Math.min(galleryImages.length - 1, i + 1))}
+                  aria-label="Next image"
                 >
                   <i className="fa-solid fa-angle-right" />
                 </button>
@@ -264,12 +294,24 @@ export default function ProductPage() {
               <button
                 type="button"
                 className="pd-wish"
-                aria-label="Add to wishlist"
-                onClick={() => setWishlisted(w => !w)}
+                aria-label={isWishlisted(product.slug) ? 'Remove from wishlist' : 'Save to wishlist'}
+                onClick={() => {
+                  const saved = toggleWishlist({
+                    slug: product.slug,
+                    name: product.name,
+                    code: hideProductCode ? '' : product.code,
+                    image: galleryImages[0]?.src || product.images[0]?.src || '',
+                  })
+                  showToast(saved ? 'Saved to wishlist' : 'Removed from wishlist')
+                }}
               >
-                <i className={wishlisted ? 'fa-solid fa-heart' : 'fa-regular fa-heart'} />
+                <i className={isWishlisted(product.slug) ? 'fa-solid fa-heart' : 'fa-regular fa-heart'} />
               </button>
             </div>
+
+            {isPujaProduct && (
+              <p className="pd-fixed-price">₹{pujaFixedPrice.toLocaleString('en-IN')}</p>
+            )}
 
             {product.rating > 0 && (
               <div className="pd-rating-row">
@@ -288,11 +330,10 @@ export default function ProductPage() {
             )}
 
             <div className="pd-details">
-              {product.code && <p><span className="pd-prop">Product Code: </span>{product.code}</p>}
               {product.origin && <p><span className="pd-prop">Origin: </span>{product.origin}</p>}
             </div>
 
-            {product.variants.length > 0 && (
+            {product.variants.length > 0 && !isPujaProduct && !product.hideVariantPicker && (
               <div className="pd-block">
                 <p className="pd-selection-heading">Select {product.variantTypeName}</p>
                 <div className="pd-chip-row">
@@ -321,7 +362,7 @@ export default function ProductPage() {
                       className={`pd-chip${energyId === opt.id ? ' active' : ''}`}
                       onClick={() => setEnergyId(opt.id)}
                     >
-                      {opt.name}
+                      {energyOptionLabel(opt, productBasePrice)}
                     </button>
                   ))}
                 </div>
@@ -366,14 +407,7 @@ export default function ProductPage() {
               </div>
             )}
 
-            {needsVariation ? (
-              <div className="pd-actions pd-actions-center">
-                <button type="button" className="pd-btn pd-btn-solid" disabled>
-                  Select a Variation
-                </button>
-              </div>
-            ) : (
-              <div className="pd-actions">
+            <div className="pd-actions">
                 <div className="pd-qty-wrap">
                   <p className="pd-selection-heading">Quantity:</p>
                   <div className="pd-qty">
@@ -392,31 +426,24 @@ export default function ProductPage() {
                     type="button"
                     className="pd-btn pd-btn-outline"
                     onClick={handleAddToCart}
-                    disabled={!product.inStock || (selectedVariant && !selectedVariant.inStock)}
                   >
                     Add to Cart
                   </button>
                   <button
                     type="button"
-                    className="pd-btn pd-btn-solid"
+                    className="pd-btn pd-btn-buy"
                     onClick={handleBuyNow}
-                    disabled={!product.inStock || (selectedVariant && !selectedVariant.inStock)}
                   >
                     Buy Now
                   </button>
                 </div>
               </div>
-            )}
-
-            {(!product.inStock || (selectedVariant && !selectedVariant.inStock)) && (
-              <p className="pd-oos">Out of Stock</p>
-            )}
 
             <div className="pd-consult">
               <h3>Seeking Rudraksha Recommendation?</h3>
               <p>Speak with our Panditji for expert Vedic guidance from Gems & Jewels</p>
               <div className="pd-consult-btns">
-                <Link to="/consultation" className="pd-btn pd-btn-solid">
+                <Link to="/consultation" className="pd-btn pd-btn-consult">
                   Talk to panditji
                 </Link>
               </div>
@@ -451,6 +478,7 @@ export default function ProductPage() {
       <BuyNowModal
         open={buyNowOpen}
         productName={product.name}
+        productAmount={unitPrice}
         onClose={() => setBuyNowOpen(false)}
       />
     </div>

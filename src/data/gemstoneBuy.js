@@ -1,7 +1,6 @@
 /**
- * Natural Loose Gemstones: each stone type opens its primary /buy product
- * (price + Add to Cart) instead of the multi-SKU /k/ listing.
- * Product page shows the stone listing name/image — no carat wording.
+ * Natural Loose Gemstones: stone types open their /k/ product listings
+ * (multi-SKU grid like the live site). Direct /buy redirects disabled.
  */
 import map from './gemstoneBuyMap.js'
 
@@ -14,33 +13,19 @@ export function isGemstoneBuyParent(slug = '') {
   return String(slug || '').replace(/^\//, '') === GEMSTONE_BUY_PARENT_SLUG
 }
 
-export function getGemstoneBuyRedirect(slug = '') {
-  const s = String(slug || '').replace(/^\//, '')
-  return GEMSTONE_BUY_BY_CATEGORY[s] || null
+/** Disabled — stone categories show product grids, not a single buy SKU. */
+export function getGemstoneBuyRedirect(_slug = '') {
+  return null
 }
 
-export function getGemstoneDisplayForProduct(slug = '') {
-  const s = String(slug || '').replace(/^\//, '')
-  return GEMSTONE_BUY_BY_PRODUCT[s] || null
+/** Disabled with buy redirects — keep real product name/image (incl. carats). */
+export function getGemstoneDisplayForProduct(_slug = '') {
+  return null
 }
 
-/** Remap Natural Loose Gemstone stone cards → primary buy product links. */
-export function mapGemstoneChildrenToBuy(children = [], pageSlug = '') {
-  if (!isGemstoneBuyParent(pageSlug)) return children || []
-  return (children || []).map((child) => {
-    const slug = String(child.slug || child.to || '')
-      .replace(/^\//, '')
-      .trim()
-    const hit = GEMSTONE_BUY_BY_CATEGORY[slug]
-    if (!hit?.productSlug) return child
-    return {
-      ...child,
-      label: hit.displayName || child.label,
-      to: `/${hit.productSlug}`,
-      slug: hit.productSlug,
-      img: hit.img || child.img || child.image,
-    }
-  })
+/** Keep stone subcategory cards pointing at /k/ listings (no buy remap). */
+export function mapGemstoneChildrenToBuy(children = [], _pageSlug = '') {
+  return children || []
 }
 
 /** Strip carat / weight sizing phrases from gemstone copy. */

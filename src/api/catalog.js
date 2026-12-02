@@ -10,8 +10,18 @@ import {
   mapRudrakshaChildrenToRegular,
   mapRudrakshaSectionImages,
 } from '../data/rudrakshaRegular'
+import { mapBrassIdolSectionImages } from '../data/brassIdolImages'
+import { mapJavaRudrakshaChildImages } from '../data/javaRudrakshaImages'
+import { mapIdolsHomeSectionImages } from '../data/idolsHomeImages'
 import { mapYantraSectionImages } from '../data/yantraImages'
+import { getGemstoneSectionImage, mapGemstoneSectionImages } from '../data/gemstoneImages'
+import { getCategoryBannerOverride } from '../data/categoryBannerImages'
+import { getPujaProductImage, mapPujaSectionImages } from '../data/pujaImages'
+import { PUJAS_PAGE_SLUG, curatedPujaProducts } from '../data/curatedPujas'
+import curatedPujaPricing from '../data/curatedPujasPricing.json'
 import { getYantraProductImage } from '../data/yantraProductImages'
+import { getGemstoneProductImage } from '../data/gemstoneProductImages'
+import { getIdolProductImage } from '../data/idolProductImages'
 import {
   getGemstoneBuyRedirect,
   mapGemstoneChildrenToBuy,
@@ -532,21 +542,29 @@ function normalizeLocalProduct(item) {
     const slug = String(item.slug || item.to || '')
       .replace(/^\//, '')
       .trim()
-    const localYantra = getYantraProductImage(slug)
+    const localImg =
+      getGemstoneProductImage(slug) ||
+      getYantraProductImage(slug) ||
+      getPujaProductImage(slug) ||
+      getIdolProductImage(slug)
     return {
       ...item,
       name: brandify(item.name || 'Product'),
       to: item.to?.startsWith('/') ? item.to : item.slug ? `/${item.slug}` : item.to || '#',
-      img: localYantra || item.img || item.image || '/images/shared/logo.jpg',
-      image: localYantra || item.image || item.img || '/images/shared/logo.jpg',
+      img: localImg || item.img || item.image || '/images/shared/logo.jpg',
+      image: localImg || item.image || item.img || '/images/shared/logo.jpg',
     }
   }
   const mapped = mapProduct(item)
   const slug = String(mapped.to || '').replace(/^\//, '')
-  const localYantra = getYantraProductImage(slug)
-  if (localYantra) {
-    mapped.img = localYantra
-    mapped.image = localYantra
+  const localImg =
+    getGemstoneProductImage(slug) ||
+    getYantraProductImage(slug) ||
+    getPujaProductImage(slug) ||
+    getIdolProductImage(slug)
+  if (localImg) {
+    mapped.img = localImg
+    mapped.image = localImg
   }
   return mapped
 }
@@ -556,6 +574,33 @@ function normalizeLocalProduct(item) {
  */
 export async function loadCatalogPage(slugValue, pageNo = 1, filters = {}) {
   const slug = String(slugValue || '').replace(/^\//, '')
+
+  // Pujas: only the curated list is offered — served locally, no catalogue call.
+  if (slug === PUJAS_PAGE_SLUG) {
+    const all = applyLocalFilters(curatedPujaProducts(curatedPujaPricing), filters)
+    return {
+      mode: 'products',
+      mainType: 'puja',
+      mainprodtype: 1,
+      level: 2,
+      intro: {
+        title: 'Online Puja Services',
+        description:
+          'Authentic Vedic pujas performed by experienced pandits with complete rituals — choose a puja below to book.',
+        descriptionHtml: '',
+        tabs: null,
+        faqs: [],
+        breadcrumbs: [{ label: 'Online Puja Services' }],
+        bannerImage: '/image/pujas/online-puja-services-banner.jpg',
+      },
+      products: all,
+      children: [],
+      total: all.length,
+      pageNo: 1,
+      hasMore: false,
+      filterMeta: null,
+    }
+  }
 
   const regular = getRegularRedirect(slug)
   if (regular?.productSlug) {
@@ -620,7 +665,7 @@ export async function loadCatalogPage(slugValue, pageNo = 1, filters = {}) {
   let mode = page?.mode
     || (cat?.children?.length ? 'categories' : 'products')
   const mainprodtype = Number(page?.mainprodtype || cat?.mainprodtype || 5)
-  // Brass Idols: show priced products, not deity sub-category cards
+  // Flattened idol materials only (empty set → Brass / Bronze / Silver keep grids)
   if (FLATTEN_IDOL_TO_PRODUCTS_SLUGS.has(slug)) mode = 'products'
   const level = Number(page?.level || cat?.level || 2)
   const mainType = MAIN_TYPE[mainprodtype] || 'other'
@@ -640,6 +685,12 @@ export async function loadCatalogPage(slugValue, pageNo = 1, filters = {}) {
           : [{ label: brandify(page?.intro?.title || cat?.name || fallbackTitle) }],
         bannerImage: page?.intro?.bannerImage || cat?.image || '',
       }
+  // Gemstone pages: always show the new CDN image at the top (covers the rawIntro path too).
+  const gemstoneBanner = getGemstoneSectionImage(slug)
+  if (gemstoneBanner) intro.bannerImage = gemstoneBanner
+  // Category pages with a supplied new header image.
+  const categoryBanner = getCategoryBannerOverride(slug)
+  if (categoryBanner) intro.bannerImage = categoryBanner
 
   let children = mode === 'categories'
     ? (page?.children || cat?.children || []).map(c => ({
@@ -656,8 +707,13 @@ export async function loadCatalogPage(slugValue, pageNo = 1, filters = {}) {
 
   children = filterCatalogChildren(children, slug, mainprodtype)
   children = mapRudrakshaSectionImages(children, slug)
+  children = mapBrassIdolSectionImages(children, slug)
+  children = mapIdolsHomeSectionImages(children, slug)
   children = mapYantraSectionImages(children, slug)
+  children = mapGemstoneSectionImages(children, slug)
+  children = mapPujaSectionImages(children, slug)
   children = mapRudrakshaChildrenToRegular(children, slug)
+  children = mapJavaRudrakshaChildImages(children, slug)
   children = mapGemstoneChildrenToBuy(children, slug)
   products = filterCatalogProducts(products, slug, mainprodtype)
 

@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useWishlist } from '../context/WishlistContext'
+import { isGemstoneContext } from '../data/catalogFilters'
 import '../App.css'
 
 function formatBound(n) {
@@ -75,7 +77,27 @@ function RangeFilter({
  * Matches rudraksha-ratna.com category / subcategory listing UI:
  * grey header, breadcrumb, title, description, tabs, filters, product grid
  */
+const HIDE_CHILD_NAMES_SLUGS = new Set([
+  // Rudraksha sections (Nepal / Java / Bracelets / Malas) now show names under images
+  'c/online-puja-services',
+  'idols',
+])
+
+/** Short, consistent card names (e.g. "3 Mukhi Nepal", "Ganesh Java (Indonesia)"). */
+function cleanCardLabel(label = '') {
+  const cleaned = String(label || '')
+    .replace(/\bNepali\s+Rudraksha\b/gi, 'Nepal')
+    .replace(/\s*[-–—]\s*Ganesh\s*Trunk\b/gi, '')
+    .replace(/\s*[-–—]?\s*\bRegular\b/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+  return cleaned || label
+}
+
+const HIDE_PRODUCT_NAMES_SLUGS = new Set([])
 export default function CategoryListingPage({
+  slug = '',
+  mainprodtype = null,
   title,
   breadcrumbs = [],
   description,
@@ -95,12 +117,27 @@ export default function CategoryListingPage({
   filters = {},
   onFiltersChange,
 }) {
+  const cleanSlug = String(slug || '').replace(/^\//, '')
+  const isPujaPage =
+    Number(mainprodtype) === 1
+    || /^c\/online-puja-services$|^p\/.*puja|^k\/.*puja/i.test(cleanSlug)
+  const hideChildNames = isPujaPage || HIDE_CHILD_NAMES_SLUGS.has(cleanSlug)
+  // Yantra cards: the block takes the image's own height (no square letterbox).
+  const isYantraPage = Number(mainprodtype) === 4 || /yantra/i.test(cleanSlug)
+  const hideProductNames = HIDE_PRODUCT_NAMES_SLUGS.has(cleanSlug)
+  // Product codes are not shown under cards in Rudraksha, Idols, Pujas or Yantras listings.
+  const isRudrakshaPage = Number(mainprodtype) === 3 || /rudraksh/i.test(cleanSlug)
+  const isIdolPage = Number(mainprodtype) === 5 || /idol|god-statues|goddess/i.test(cleanSlug)
+  // Product codes are shown only on gemstone listings.
+  const hideProductCodes =
+    isPujaPage || isYantraPage || isRudrakshaPage || isIdolPage || !isGemstoneContext(cleanSlug, mainprodtype)
   const [activeTab, setActiveTab] = useState(null)
   const [openFaq, setOpenFaq] = useState(null)
   const [openRange, setOpenRange] = useState(null)
   const [draftMinPrice, setDraftMinPrice] = useState('')
   const [draftMaxPrice, setDraftMaxPrice] = useState('')
   const filtersRef = useRef(null)
+  const { has: isWishlisted, toggleItem: toggleWishlist } = useWishlist()
 
   useEffect(() => {
     setDraftMinPrice(filters.minPrice ?? '')
@@ -141,7 +178,8 @@ export default function CategoryListingPage({
     return items
   }, [contentTabs, faqs])
 
-  const showPriceFilter = Boolean(filterMeta?.price)
+  // Prices are only shown for puja listings (and energized add-ons on product pages).
+  const showPriceFilter = isPujaPage && Boolean(filterMeta?.price)
   const showFilterBar = products.length > 0 || showPriceFilter || Boolean(filterMeta)
 
   const sortedProducts = useMemo(() => {
@@ -264,9 +302,18 @@ export default function CategoryListingPage({
           </div>
           <div className="rc-cat-banner">
             <img
-              src={bannerImage || '/images/shared/category-banner.png'}
-              alt="category-banner"
-              onError={e => { e.target.src = '/images/shared/category-banner.png' }}
+              key={bannerImage || 'default-banner'}
+              src={bannerImage || '/images/gems-and-jewels-logo.png'}
+              alt=""
+              onError={e => {
+                // Never fall back to the legacy category-banner.png placeholder.
+                if (e.target.dataset.fallbackApplied === '1') {
+                  e.target.style.display = 'none'
+                  return
+                }
+                e.target.dataset.fallbackApplied = '1'
+                e.target.src = '/images/gems-and-jewels-logo.png'
+              }}
             />
           </div>
         </div>
@@ -336,7 +383,7 @@ export default function CategoryListingPage({
                 No products match these filters.
               </p>
             ) : (
-              <div className="rc-products-grid">
+              <div className={`rc-products-grid${isYantraPage ? ' rc-products-grid--fit-image' : ''}`}>
                 {sortedProducts.map(p => {
                   const ProductTag = p.to && p.to !== '#' ? Link : 'a'
                   const linkProps = p.to && p.to !== '#'
@@ -352,15 +399,32 @@ export default function CategoryListingPage({
                           loading="lazy"
                           onError={e => { e.target.src = '/images/shared/logo.jpg' }}
                         />
-                        {p.inStock === false && <span className="rc-out-badge">Out of Stock</span>}
                       </ProductTag>
-                      <button type="button" className="rc-wishlist-btn" aria-label="Add to wishlist">
-                        <i className="fa-regular fa-heart" />
+                      <button
+                        type="button"
+                        className={`rc-wishlist-btn${isWishlisted(p.to || p.slug) ? ' is-active' : ''}`}
+                        aria-label={isWishlisted(p.to || p.slug) ? 'Remove from wishlist' : 'Save to wishlist'}
+                        onClick={(e) => {
+                          e.preventDefault()
+                          e.stopPropagation()
+                          toggleWishlist({
+                            slug: p.to || p.slug,
+                            name: p.name,
+                            code: hideProductCodes ? '' : (p.sku || p.code),
+                            image: p.img || p.image,
+                          })
+                        }}
+                      >
+                        <i className={isWishlisted(p.to || p.slug) ? 'fa-solid fa-heart' : 'fa-regular fa-heart'} />
                       </button>
-                      <ProductTag className="rc-product-name" {...linkProps}>{p.name}</ProductTag>
-                      <div className="rc-product-details">
-                        {p.sku && <p><span className="rc-param">Product Code: </span>{p.sku}</p>}
-                      </div>
+                      {!hideProductNames && (
+                        <ProductTag className="rc-product-name" {...linkProps}>{p.name}</ProductTag>
+                      )}
+                      {isPujaPage && (p.priceLabel || p.price) ? (
+                        <p className="rc-product-price">
+                          ₹{String(p.priceLabel || Number(p.price).toLocaleString('en-IN'))}
+                        </p>
+                      ) : null}
                     </div>
                   )
                 })}
@@ -397,7 +461,11 @@ export default function CategoryListingPage({
                     onError={e => { e.target.src = '/images/shared/logo.jpg' }}
                   />
                 </span>
-                <span className="rc-product-name">{c.label}</span>
+                {!hideChildNames && (
+                  <span className="rc-product-name">
+                    {cleanCardLabel(c.label)}
+                  </span>
+                )}
               </Link>
             ))}
           </div>

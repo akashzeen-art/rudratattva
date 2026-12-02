@@ -1,11 +1,16 @@
 import { brandify } from './catalog'
 import { fetchProductBundle } from './localStore'
-import { getRegularParentForProduct } from '../data/rudrakshaRegular'
+import { getRegularParentForProduct, isCatalogImageSrc } from '../data/rudrakshaRegular'
+import { JAVA_RUDRAKSHA_CHILD_IMAGES } from '../data/javaRudrakshaImages'
 import {
   getGemstoneDisplayForProduct,
   stripGemstoneCaratCopy,
 } from '../data/gemstoneBuy'
 import { getYantraProductImage } from '../data/yantraProductImages'
+import { getGemstoneProductImage } from '../data/gemstoneProductImages'
+import { getPujaProductImage } from '../data/pujaImages'
+import { CURATED_PUJA_BY_SLUG } from '../data/curatedPujas'
+import { getIdolProductImage } from '../data/idolProductImages'
 
 const MAIN_NAV = {
   1: { label: 'Pujas', to: '/pujas' },
@@ -42,10 +47,14 @@ function asArray(value) {
   return []
 }
 
-/** Strip bead size / size grade / carat / dimension / weight lines from product HTML. */
+/** Strip bead size / size grade / carat / dimension / weight / price lines from product HTML. */
 function sanitizeProductHtml(html = '') {
   let out = String(html || '')
   const blockLabels = [
+    'Dimension\\s+of\\s+Box',
+    'Dimensions\\s+of\\s+Box',
+    'Weight\\s+of\\s+Set',
+    'Weight\\s+of\\s+the\\s+Set',
     'Dimension',
     'Dimensions',
     'Weight',
@@ -58,10 +67,26 @@ function sanitizeProductHtml(html = '') {
     'Carat Weight',
     'Ratti',
     'Ratti Weight',
-    'Price\\s*/?\\s*Carat',
-    'Price per Carat',
+    'Price\\s*/?\\s*Carats?',
+    'Price\\s+per\\s+Carats?',
+    'Price\\s+Per\\s+Carats?',
+    'Selling\\s*Price',
+    'Display\\s*Price',
+    'Ordering\\s*Price',
+    'MRP',
+    'Offer\\s*Price',
   ]
   for (const label of blockLabels) {
+    // Label may be wrapped in strong/b/span; value often sits in a following sibling span.
+    out = out.replace(
+      new RegExp(
+        `(?:<br\\s*/?>|\\n|\\s)*` +
+          `(?:<(?:strong|b|span|em|font)[^>]*>\\s*)+${label}\\s*:?\\s*(?:</(?:strong|b|span|em|font)>\\s*)+` +
+          `[\\s\\S]*?(?=(?:<br\\s*/?>|\\n|\\s)*(?:<(?:strong|b)[^>]*>|<ul>|<ol>|</p>|<h[1-6]|</div>|$))`,
+        'gi',
+      ),
+      '',
+    )
     out = out.replace(
       new RegExp(
         `(?:<br\\s*/?>|\\n|\\s)*<strong>\\s*${label}\\s*:?\\s*</strong>[\\s\\S]*?(?=(?:<br\\s*/?>|\\n|\\s)*<strong>|<ul>|<ol>|</p>|<h[1-6]|</div>|$)`,
@@ -79,6 +104,10 @@ function sanitizeProductHtml(html = '') {
     'Java Bead Size',
     'Carat Weight',
     'Ratti Weight',
+    'Price\\s+Per\\s+Carats?',
+    'Price\\s+per\\s+Carats?',
+    'Dimension\\s+of\\s+Box',
+    'Weight\\s+of\\s+Set',
     'Dimensions?',
     'Weight',
   ]
@@ -91,13 +120,20 @@ function sanitizeProductHtml(html = '') {
       '',
     )
   }
-  out = out.replace(/\bDimension(?:s)?\s*:\s*[^\n<]*/gi, '')
-  out = out.replace(/\bWeight\s*:\s*[^\n<]*/gi, '')
+  out = out.replace(/\bDimension(?:s)?(?:\s+of\s+Box)?\s*:?\s*[^\n<]*/gi, '')
+  out = out.replace(/\bWeight(?:\s+of\s+(?:the\s+)?Set)?\s*:?\s*[^\n<]*/gi, '')
   out = out.replace(/\bBead\s*Size\s*:\s*[^\n<]*/gi, '')
   out = out.replace(/\bSize\s*Grade(?:\s*Guide)?\s*:\s*[^\n<]*/gi, '')
   out = out.replace(/\bCarat(?:\s*Weight)?\s*:\s*[^\n<]*/gi, '')
   out = out.replace(/\bRatti(?:\s*Weight)?\s*:\s*[^\n<]*/gi, '')
-  out = out.replace(/\bPrice\s*\/?\s*Carat\s*:\s*[^\n<]*/gi, '')
+  out = out.replace(/\bPrice\s*(?:per|\/)?\s*Carats?\s*:?\s*[^\n<]*/gi, '')
+  out = out.replace(/\b(?:Selling|Display|Ordering|Offer)\s*Price\s*:?\s*[^\n<]*/gi, '')
+  out = out.replace(/\bMRP\s*:?\s*[^\n<]*/gi, '')
+  // Bare leftover box-dimension fragments like "6.4 (H) x"
+  out = out.replace(/\b\d+(?:\.\d+)?\s*\(\s*[HWDLhwdl]\s*\)\s*[x×]\s*/gi, '')
+  out = out.replace(/\b\d+(?:\.\d+)?\s*\(\s*[HWDLhwdl]\s*\)\b/gi, '')
+  // Bare currency amounts left after labels were stripped (e.g. "Rs.135000", "₹ 1,35,000")
+  out = out.replace(/(?:Rs\.?|INR|₹)\s*[\d,]+(?:\.\d+)?/gi, '')
   out = out.replace(/\b\d+(?:\.\d+)?\s*(?:gm|gms|grams?|kg)\b/gi, '')
   out = out.replace(
     /\b\d+(?:\.\d+)?\s*\(\s*[LWlw]\s*\)\s*[x×]\s*\d+(?:\.\d+)?\s*\(\s*[LWlw]\s*\)\s*(?:Inches?|inch|cm|mm)?/gi,
@@ -106,6 +142,20 @@ function sanitizeProductHtml(html = '') {
   // Dead "Read more" article links from legacy catalogue HTML
   out = out.replace(/<a\b[^>]*>[\s\S]*?read\s*more[\s\S]*?<\/a>/gi, '')
   out = out.replace(/(?:<br\s*\/?>|\s)*read\s*more(?:\s*<br\s*\/?>)?/gi, '')
+  // Remove legacy "Blessed and Energized/Energised" CTAs and plain text
+  out = out.replace(/<a\b[^>]*>[\s\S]*?Blessed\s*(?:&|&amp;|and)\s*Energi[sz]ed[\s\S]*?<\/a>/gi, '')
+  out = out.replace(/<(strong|b|em|span)[^>]*>\s*Blessed\s*(?:&|&amp;|and)\s*Energi[sz]ed\s*<\/\1>/gi, '')
+  out = out.replace(/\bBlessed\s*(?:&|&amp;|and)\s*Energi[sz]ed\b/gi, '')
+  // Empty "Mantra:" rows (label only, no mantra text)
+  out = out.replace(
+    /<(p|div|li)[^>]*>\s*(?:<(?:b|strong|span|em|font)[^>]*>\s*)*Mantra\s*:?\s*(?:<\/(?:b|strong|span|em|font)>\s*)*(?:<(?:span|em|font|b|strong)[^>]*>\s*<\/(?:span|em|font|b|strong)>\s*|&nbsp;|\s|<br\s*\/?>)*<\/\1>/gi,
+    '',
+  )
+  out = out.replace(
+    /(?:<(?:b|strong|span|em|font)[^>]*>\s*)+Mantra\s*:?\s*(?:<\/(?:b|strong|span|em|font)>\s*)+(?:<(?:span|em|font|b|strong)[^>]*>\s*<\/(?:span|em|font|b|strong)>\s*|&nbsp;|\s|<br\s*\/?>)*(?=<br\s*\/?>|<\/p>|<\/div>|<p\b|<h[1-6]\b|$)/gi,
+    '',
+  )
+  out = out.replace(/<p[^>]*>\s*(?:&nbsp;|\s|<br\s*\/?>)*<\/p>/gi, '')
   // "Click to see video of …" CTAs
   out = out.replace(
     /(?:<br\s*\/?>|\s|&nbsp;)*click\s+to\s+see\s+video\s+of\s*(?:<a\b[^>]*>[\s\S]*?<\/a>)?/gi,
@@ -133,7 +183,7 @@ function formatInr(value) {
 }
 
 function isLocalCatalogSrc(src = '') {
-  return /^\/image\/(idol|yantra)\//i.test(String(src))
+  return /^\/image\/(idol|yantra|pujas|nepal_rudraksh|javarudrakhs|bracelet|rudrakshmalas|rudraksh)\//i.test(String(src))
 }
 
 function isRemoteCdnSrc(src = '') {
@@ -210,6 +260,13 @@ function collapseFinishVariants(variants) {
   return [...byLabel.values()]
 }
 
+/** Blessed energisation add-on: under ₹1000 → ₹500; ₹1000 and above → ₹1000. */
+export function blessedAddOnPrice(productPrice = 0) {
+  const base = Number(productPrice)
+  const safe = Number.isFinite(base) ? base : 0
+  return safe < 1000 ? 500 : 1000
+}
+
 function parsePrice(raw) {
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : 0
   if (typeof raw === 'string' && raw.trim()) {
@@ -246,6 +303,12 @@ export async function loadProductPage(slugValue) {
     throw new Error('This product is not in the local catalogue yet')
   }
   const productSlug = String(slugValue || '').replace(/^\//, '')
+  // Only the curated pujas are offered; any other puja product is gone.
+  if (Number(info.mainprodtype || d.mainprodtype) === 1 && !CURATED_PUJA_BY_SLUG[productSlug]) {
+    const err = new Error('This puja is no longer available')
+    err.code = 'PUJA_REMOVED'
+    throw err
+  }
   const regularParent = getRegularParentForProduct(productSlug)
   const gemDisplay = getGemstoneDisplayForProduct(productSlug)
   const crumbs = []
@@ -288,40 +351,48 @@ export async function loadProductPage(slugValue) {
         ? stripGemstoneCaratCopy(rawProductName) || rawProductName
         : rawProductName
   )
+  const gemstoneLocalImg = getGemstoneProductImage(productSlug)
   const yantraLocalImg = getYantraProductImage(productSlug)
+  const pujaLocalImg = getPujaProductImage(productSlug)
+  const idolLocalImg = getIdolProductImage(productSlug)
+  const localProductImg = gemstoneLocalImg || yantraLocalImg || pujaLocalImg || idolLocalImg
+  // Java (Indonesian) Rudraksha products use their CDN image on the page, variants and cart.
+  const javaCdnImg = JAVA_RUDRAKSHA_CHILD_IMAGES[productSlug] || ''
   let images = gemDisplay?.img
     ? [{ src: gemDisplay.img, alt: productName }]
-    : regularParent?.img?.startsWith('/image/')
+    : isCatalogImageSrc(regularParent?.img)
       ? [{ src: regularParent.img, alt: productName }]
-      : yantraLocalImg
-        ? [{ src: yantraLocalImg, alt: productName }]
+      : localProductImg
+        ? [{ src: localProductImg, alt: productName }]
         : mapImages(d.image_url, productName)
   // Prefer local rudraksha folder assets over remote CDN on product / cart thumbs
-  if (!gemDisplay && regularParent?.img?.startsWith('/image/') && images.length) {
+  if (!gemDisplay && isCatalogImageSrc(regularParent?.img) && images.length) {
     images = [{ src: regularParent.img, alt: productName }, ...images.filter((img) => img.src !== regularParent.img)]
   }
-  // Prefer local yantra sheet / siddh meru assets over legacy CDN galleries
-  if (!gemDisplay && !regularParent && yantraLocalImg) {
+  // Prefer local yantra / puja assets over legacy CDN galleries
+  if (!gemDisplay && !regularParent && localProductImg) {
     images = [
-      { src: yantraLocalImg, alt: productName },
+      { src: localProductImg, alt: productName },
       ...mapImages(d.image_url, productName).filter(
-        (img) => img.src !== yantraLocalImg && !isRemoteCdnSrc(img.src),
+        (img) => img.src !== localProductImg && !isRemoteCdnSrc(img.src),
       ),
     ]
   }
+  if (javaCdnImg) images = [{ src: javaCdnImg, alt: productName }]
   if (!images.length) {
     images = [{ src: '/images/gems-and-jewels-logo.png', alt: 'Gems & Jewels' }]
   }
 
-  const variants = collapseFinishVariants(
+  const collapsedVariants = collapseFinishVariants(
     asArray(d.product_variant_data).map(item => {
       let vImages = mapImages(item.image_url, productName)
-      if (yantraLocalImg) {
+      if (localProductImg) {
         vImages = [
-          { src: yantraLocalImg, alt: productName },
-          ...vImages.filter((img) => img.src !== yantraLocalImg && !isRemoteCdnSrc(img.src)),
+          { src: localProductImg, alt: productName },
+          ...vImages.filter((img) => img.src !== localProductImg && !isRemoteCdnSrc(img.src)),
         ]
       }
+      if (javaCdnImg) vImages = [{ src: javaCdnImg, alt: productName }]
       const variantPrice = parsePrice(item.display_price ?? item.selling_price ?? item.price)
       const typeName = String(item.variant_type_name || 'Variation')
         .replace(/size[-\s]?finish/i, 'Size')
@@ -341,6 +412,56 @@ export async function loadProductPage(slugValue) {
     }),
   )
 
+  // Yantras: always 6" x 6" only. Hide size picker. Prefer Only Yantra over framed options.
+  const isYantraProduct = Boolean(yantraLocalImg) || Number(d.mainprodtype || info.mainprodtype) === 4
+  const isRudrakshaProduct = Number(d.mainprodtype || info.mainprodtype) === 3
+    || /rudraksha|rudraksh/i.test(String(productSlug || productName || ''))
+  let variants = collapsedVariants
+  let autoSelectVariant = false
+  let hideVariantPicker = false
+  if (isYantraProduct) {
+    const isSixBySix = (label = '') =>
+      /(?:^|[^0-9])6\s*(?:inches?|inch|”|"|″|in)?\s*[x×]\s*6(?:\s*(?:inches?|inch|”|"|″|in))?/i
+        .test(String(label))
+    const sixBySix = collapsedVariants.find(v => isSixBySix(v.label) || isSixBySix(v.name))
+    const onlyYantra = collapsedVariants.find(v => /only\s*yantra/i.test(String(v.label || v.name || '')))
+    const chosen = sixBySix || onlyYantra || collapsedVariants[0]
+    if (chosen) {
+      variants = [{
+        ...chosen,
+        label: sixBySix ? '6" x 6"' : chosen.label,
+        typeName: 'Size',
+      }]
+      autoSelectVariant = true
+      hideVariantPicker = true
+    } else {
+      variants = []
+      hideVariantPicker = true
+    }
+  } else if (isRudrakshaProduct) {
+    // Rudraksha: bead size fixed to 10 mm only — drop all other mm options and hide picker
+    const isTenMm = (label = '') => /(?:^|[^0-9.])10\s*mm\b/i.test(String(label))
+    const hasMmSizes = collapsedVariants.some(
+      v => /\d+(?:\.\d+)?\s*mm\b/i.test(String(v.label || ''))
+        || /\d+(?:\.\d+)?\s*mm\b/i.test(String(v.name || '')),
+    )
+    if (hasMmSizes) {
+      const tenMm = collapsedVariants.find(v => isTenMm(v.label) || isTenMm(v.name))
+      if (tenMm) {
+        variants = [{
+          ...tenMm,
+          label: '10 mm',
+          typeName: 'Bead Size',
+        }]
+        autoSelectVariant = true
+        hideVariantPicker = true
+      } else {
+        variants = []
+        hideVariantPicker = true
+      }
+    }
+  }
+
   const range = priceRangeFromVariants(variants, d.display_price ?? d.selling_price)
   const basePrice = variants.length ? range.min : parsePrice(d.display_price ?? d.selling_price)
 
@@ -353,9 +474,10 @@ export async function loadProductPage(slugValue) {
       if (/basic\s*energization/i.test(rawName)) {
         name = 'Energized (Free)'
         price = 0
-      } else if (/pran\s*pratishtha|vedic\s*pran/i.test(rawName)) {
-        name = 'Abhimantrit'
-        price = 1100
+      } else if (/pran\s*pratishtha|vedic\s*pran|abhimantrit/i.test(rawName)) {
+        // Blessed add-on: under ₹1000 → +₹500; ₹1000+ → +₹1000
+        name = 'Blessed'
+        price = blessedAddOnPrice(basePrice)
       }
       return {
         id: item.id,
@@ -483,6 +605,11 @@ export async function loadProductPage(slugValue) {
     variants,
     variantTypeName,
     requiresVariant: variants.length > 0,
+    isYantraProduct,
+    // Product codes are shown only for gemstones.
+    isGemstoneProduct: !isYantraProduct && (Number(d.mainprodtype || info.mainprodtype) === 2 || Boolean(gemstoneLocalImg)),
+    autoSelectVariant,
+    hideVariantPicker,
     mainprodtype: Number(d.mainprodtype || info.mainprodtype),
     raw: d,
   }

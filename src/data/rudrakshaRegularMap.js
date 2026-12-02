@@ -9,7 +9,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "1 Mukhi Half Moon",
-      "img": "/image/rudraksh/nepal/01_1_Mukhi_Half_Moon_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/01_1_Mukhi_Half_Moon.jpg"
     },
     "k/2-mukhi-rudraksha": {
       "productSlug": "buy/rare-two-mukhi-from-nepal",
@@ -20,7 +20,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "2 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/02_2_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/02_2_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/3-mukhi-rudraksha": {
       "productSlug": "buy/three-mukhi-round-from-nepal",
@@ -31,7 +31,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "3 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/03_3_Mukhi_Nepali_Rudraksha_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/03_3_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/4-mukhi-rudraksha": {
       "productSlug": "buy/four-mukhi-from-nepal",
@@ -42,7 +42,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "4 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/04_4_Mukhi_Nepali_Rudraksha_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/04_4_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/5-mukhi-rudraksha": {
       "productSlug": "buy/five-mukhi-from-nepal",
@@ -53,7 +53,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "5 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/05_5_Mukhi_Nepali_Rudraksha_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/05_5_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/6-mukhi-rudraksha": {
       "productSlug": "buy/six-mukhi-from-nepal",
@@ -64,7 +64,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "6 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/06_6_Mukhi_Nepali_Rudraksha_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/06_6_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/7-mukhi-rudraksha": {
       "productSlug": "buy/seven-mukhi-from-nepal",
@@ -75,7 +75,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "7 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/07_7_Mukhi_Nepali_Rudraksha_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/07_7_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/8-mukhi-rudraksha": {
       "productSlug": "buy/eight-mukhi-from-nepal",
@@ -86,7 +86,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "8 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/08_8_Mukhi_Nepali_Rudraksha_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/08_8_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/9-mukhi-rudraksha": {
       "productSlug": "buy/nine-mukhi-from-nepal",
@@ -97,7 +97,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "9 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/09_9_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/09_9_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/10-mukhi-rudraksha": {
       "productSlug": "buy/ten-mukhi-from-nepal",
@@ -108,7 +108,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "10 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/10_10_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/10_10_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/11-mukhi-rudraksha": {
       "productSlug": "buy/eleven-mukhi-from-nepal",
@@ -119,7 +119,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "11 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/11_11_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/11_11_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/12-mukhi-rudraksha": {
       "productSlug": "buy/twelve-mukhi-from-nepal",
@@ -130,7 +130,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "12 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/12_12_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/12_12_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/13-mukhi-rudraksha": {
       "productSlug": "buy/thirteen-mukhi-from-nepal",
@@ -141,7 +141,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "13 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/13_13_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/13_13_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/14-mukhi-rudraksha": {
       "productSlug": "buy/fourteen-mukhi-from-nepal-clxi",
@@ -152,7 +152,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "14 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/14_14_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/14_14_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/15-mukhi-rudraksha": {
       "productSlug": "buy/fifteen-mukhii-from-nepal-lxxii",
@@ -163,7 +163,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "15 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/15_15_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/15_15_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/16-mukhi-rudraksha": {
       "productSlug": "buy/16-mukhi-from-nepal-cxlvii",
@@ -174,7 +174,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "16 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/16_16_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/16_16_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/17-mukhi-rudraksha": {
       "productSlug": "buy/17-mukhi-from-nepal-xcix",
@@ -185,7 +185,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "17 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/17_17_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/17_17_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/18-mukhi-rudraksha": {
       "productSlug": "buy/18-mukhi-from-nepal-clxi",
@@ -196,7 +196,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "18 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/18_18_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/18_18_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/19-mukhi-rudraksha": {
       "productSlug": "buy/19-mukhi-from-nepal-large-v",
@@ -207,7 +207,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "19 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/19_19_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/19_19_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/20-mukhi-rudraksha": {
       "productSlug": "buy/20-mukhi-from-nepal-large-i",
@@ -218,7 +218,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "20 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/20_20_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/20_20_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/21-mukhi-rudraksha": {
       "productSlug": "buy/super-collector-22-mukhi-from-nepal-I",
@@ -229,7 +229,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "21 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/21_21_Mukhi_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/21_21_Mukhi_Nepal_Rudraksha.jpg"
     },
     "k/trijuti-rudraksha": {
       "productSlug": "buy/trijuti-nepal-ii",
@@ -240,7 +240,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "Trijuti Nepal",
-      "img": "/image/rudraksh/nepal/22_Trijuti_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/22_Trijuti_Nepal_Rudraksha.jpg"
     },
     "k/gauri-shankar-rudraksha": {
       "productSlug": "buy/gaurishankar-8-mukhi-nepal-regular-ganesh-trunk-",
@@ -251,7 +251,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "Gaurishankar Nepal",
-      "img": "/image/rudraksh/nepal/08_8_Mukhi_Nepali_Rudraksha_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/23_Gaurishankar_8_Mukhi_Ganesh_Trunk_Rudraksha.jpg"
     },
     "k/ganesh-rudraksha": {
       "productSlug": "buy/ganesh-rudraksha-from-nepal",
@@ -262,7 +262,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "Ganesh Nepal",
-      "img": "/image/rudraksh/nepal/23_Gaurishankar_8_Mukhi_Nepal_Ganesh_Trunk.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/24_Ganesh_Nepal_Rudraksha.jpg"
     },
     "k/savar-naag-rudraksha": {
       "productSlug": "buy/savar-naag-rudraksha-from-nepal-clii",
@@ -273,7 +273,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "Savar Naag Nepal",
-      "img": "/image/rudraksh/nepal/25_Savar_Naag_Nepal_Regular.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/25_Savar_Naag_Nepal_Rudraksha.jpg"
     },
     "k/garbh-gauri-rudraksha": {
       "productSlug": "buy/garbh-gauri-from-nepal",
@@ -284,7 +284,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "Garbh Gauri Nepal",
-      "img": "/image/rudraksh/nepal/23_Gaurishankar_8_Mukhi_Nepal_Ganesh_Trunk.jpg"
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/26_Garbh_Gauri_Nepal_Rudraksha.jpg"
     },
     "k/1-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/one-mukhi-rudraksha-java-indonesia",
@@ -295,7 +295,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "1 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/01-1-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/01-1-mukhi-java-rudraksha.jpg"
     },
     "k/2-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/two-mukhi-rudraksha-java-indonesia",
@@ -306,7 +306,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "2 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/02-2-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/02-2-mukhi-java-rudraksha.jpg"
     },
     "k/3-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/three-mukhi-rudraksha-java-indonesia",
@@ -317,7 +317,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "3 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/03-3-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/03-3-mukhi-java-rudraksha.jpg"
     },
     "k/4-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/four-mukhi-rudraksha-java-indonesia",
@@ -328,7 +328,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "4 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/04-4-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/04-4-mukhi-java-rudraksha.jpg"
     },
     "k/5-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/five-mukhi-rudraksha-java-indonesia",
@@ -339,7 +339,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "5 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/05-5-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/05-5-mukhi-java-rudraksha.jpg"
     },
     "k/6-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/six-mukhi-rudraksha-java-indonesia",
@@ -350,7 +350,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "6 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/06-6-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/06-6-mukhi-java-rudraksha.jpg"
     },
     "k/7-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/seven-mukhi-rudraksha-java-indonesia",
@@ -361,7 +361,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "7 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/07-7-mukhi-java-indonesia-regular.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/7%20Mukhi%20Java%20Rudraksha.png"
     },
     "k/8-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/eight-mukhi-rudraksha-java-indonesia",
@@ -372,7 +372,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "8 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/08-8-mukhi-java-indonesia-regular.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/08_8_mukhi_java_rudraksha.jpg"
     },
     "k/9-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/nine-mukhi-rudraksha-java-indonesia",
@@ -383,7 +383,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "9 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/09-9-mukhi-java-indonesia-regular.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/09_9_mukhi_java_rudraksha.jpg"
     },
     "k/10-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/ten-mukhi-rudraksha-java-indonesia",
@@ -394,7 +394,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "10 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/10-10-mukhi-java-indonesia-regular.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/10_10_mukhi_java_rudraksha.jpg"
     },
     "k/11-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/eleven-mukhi-rudraksha-java-indonesia",
@@ -405,7 +405,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "11 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/11-11-mukhi-java-indonesia-regular.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/11_11_mukhi_java_rudraksha.jpg"
     },
     "k/12-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/twelve-mukhi-rudraksha-java-indonesia",
@@ -416,7 +416,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "12 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/12-12-mukhi-java-indonesia-regular.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/12_12_mukhi_java_rudraksha.jpg"
     },
     "k/13-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/thirteen-mukhi-rudraksha-java-indonesia",
@@ -427,7 +427,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "13 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/13-13-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/13-13-mukhi-java-rudraksha.jpg"
     },
     "k/14-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/fourteen-mukhi-rudraksha-java-indonesia",
@@ -438,7 +438,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "14 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/14-14-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/14-14-mukhi-java-rudraksha.jpg"
     },
     "k/15-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/fifteen-mukhi-rudraksha-java-indonesia",
@@ -449,7 +449,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "15 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/15-15-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/15-15-mukhi-java-rudraksha.jpg"
     },
     "k/16-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/sixteen-mukhi-rudraksha-java-indonesia",
@@ -460,7 +460,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "16 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/16-16-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/16-16-mukhi-java-rudraksha.jpg"
     },
     "k/17-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/seventeen-mukhi-rudraksha-java-indonesia",
@@ -471,7 +471,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "17 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/17-17-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/17-17-mukhi-java-rudraksha.jpg"
     },
     "k/18-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/eighteen-mukhi-rudraksha-java-indonesia",
@@ -482,7 +482,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "18 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/18-18-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/18-18-mukhi-java-rudraksha.jpg"
     },
     "k/19-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/nineteen-mukhi-rudraksha-java-indonesia",
@@ -493,7 +493,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "19 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/19-19-mukhi-java-indonesia-regular.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/19_19_mukhi_java_rudraksha.jpg"
     },
     "k/20-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/twenty-mukhi-rudraksha-java-indonesia",
@@ -504,7 +504,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "20 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/20-20-mukhi-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/20-20-mukhi-java-rudraksha.jpg"
     },
     "k/21-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/21-mukhi-from-java-indonesia-xvi",
@@ -515,7 +515,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "21 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/21-21-mukhi-java-indonesia-regular.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/21_21_mukhi_java_rudraksha.jpg"
     },
     "k/trijuti-rudraksha-indonesia": {
       "productSlug": "buy/22-mukhi-javanese-trijuti-i",
@@ -526,7 +526,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Trijuti Java (Indonesia)",
-      "img": "/image/rudraksh/java/22-trijuti-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/22-trijuti-java-rudraksha.jpg"
     },
     "k/gauri-shankar-rudraksha-indonesia": {
       "productSlug": "buy/gauri-shankar-rudraksha-java-indonesia",
@@ -537,7 +537,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Gaurishankar Java (Indonesia)",
-      "img": "/image/rudraksh/java/23-gaurishankar-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/23-gaurishankar-java-rudraksha.jpg"
     },
     "k/ganesh-rudraksha-indonesia": {
       "productSlug": "buy/ganesh-rudraksha-java-indonesia",
@@ -548,7 +548,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Ganesh Java (Indonesia)",
-      "img": "/image/rudraksh/java/24-ganesh-java-indonesia-regular.jpg"
+      "img": "/image/javarudrakhs/24-ganesh-java-rudraksha.jpg"
     },
     "k/garbh-gauri-rudraksha-indonesia": {
       "productSlug": "buy/garbh-gauri-rudraksha-java-indonesia",
@@ -559,7 +559,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Garbh Gauri Java (Indonesia)",
-      "img": "/image/rudraksh/java/23-gaurishankar-java-indonesia-regular.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/25_garbh_gauri_java_rudraksha.jpg"
     },
     "k/rare-22-42-mukhi-java": {
       "productSlug": "buy/23-mukhi-from-java-iii",
@@ -570,7 +570,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Rare (21+) Mukhis",
-      "img": "/image/rudraksh/java/01-1-mukhi-java-indonesia-regular.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/26_rare_21_plus_mukhi_java_rudraksha.jpg"
     },
     "k/1-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/1-mukhi-rudraksha-925-silver-cage-design-bracelet",
@@ -581,7 +581,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "1 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/01-1-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/01_1_mukhi_rudraksha_bracelet.jpg"
     },
     "k/2-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/2-mukhi-and-red-sandalwood-bracelet",
@@ -592,7 +592,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "2 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/02-2-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/2%20Mukhi%20Rudraksha%20Bracelet.png"
     },
     "k/3-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/3-mukhi-java-rudraksha-bracelet",
@@ -603,7 +603,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "3 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/03-3-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/3%20Mukhi%20Rudraksha%20Bracelet..png"
     },
     "k/4-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/4-mukhi-rudraksha-bracelet",
@@ -614,7 +614,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "4 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/04-4-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/4%20Mukhi%20Rudraksha%20Bracelet..png"
     },
     "k/5-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/premium-5-mukhi-rudraksha-bracelet",
@@ -625,7 +625,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "5 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/05-5-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/5_Mukhi_Rudraksha_Bracelet.jpg"
     },
     "k/6-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/6-mukhi-rudraksha-adjustable-bracelet",
@@ -636,7 +636,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "6 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/06-6-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/6_Mukhi_Rudraksha_Bracelet.jpg"
     },
     "k/7-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/7-mukhi-rudraksha-bracelet",
@@ -647,7 +647,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "7 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/07-7-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/7_Mukhi_Rudraksha_Bracelet.jpg"
     },
     "k/8-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/8-mukhi-java-rudraksha-bracelet",
@@ -658,7 +658,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "8 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/08-8-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/8_Mukhi_Rudraksha_Bracelet.jpg"
     },
     "k/9-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/9-mukhi-rudraksha-bracelet",
@@ -669,7 +669,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "9 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/09-9-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/9_Mukhi_Rudraksha_Bracelet.jpg"
     },
     "k/10-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/10-mukhi-rudraksha-bracelet",
@@ -680,7 +680,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "10 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/10-10-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/10_Mukhi_Rudraksha_Bracelet.jpg"
     },
     "k/11-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/11-mukhi-rudraksha-silver-plain-caps-bracelet",
@@ -691,7 +691,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "11 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/11-11-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/11_Mukhi_Rudraksha_Bracelet.jpg"
     },
     "k/12-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/12-mukhi-rudraksha-adjustable-bracelet",
@@ -702,7 +702,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "12 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/12-12-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/12_Mukhi_Rudraksha_Bracelet.jpg"
     },
     "k/13-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/kamadeva-bracelet-in-silver-caps",
@@ -713,7 +713,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "13 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/13-13-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/13_Mukhi_Rudraksha_Bracelet.png"
     },
     "k/14-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/14-mukhi-rudraksha-bracelet",
@@ -724,7 +724,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "14 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/14-14-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/14_Mukhi_Rudraksha_Bracelet.jpg"
     },
     "k/15-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/15-mukhi-rudraksha-925-silver-wire-bracelet",
@@ -735,7 +735,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "15 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/15-15-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/15%20Mukhi%20Rudraksha%20Bracelet.png"
     },
     "k/16-mukhi-rudraksha-bracelets": {
       "productSlug": "buy/16-mukhi-rudraksha-925-silver-chakri-bracelet",
@@ -746,7 +746,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "16 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/16-16-mukhi-rudraksha-bracelets-regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/16mukhi.png"
     },
     "k/1-mukhi-rudraksha-mala": {
       "productSlug": "buy/1-mukhi-shivnetra-925-silver-mala",
@@ -757,7 +757,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "1 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/01_1_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/01_1_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/2-mukhi-rudraksha-mala": {
       "productSlug": "buy/2-mukhi-rudraksha-and-sandalwood-mala",
@@ -768,7 +768,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "2 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/02_2_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/02_2_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/3-mukhi-rudraksha-mala": {
       "productSlug": "buy/3-mukhi-rudraksha-silver-wire-mala",
@@ -779,7 +779,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "3 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/03_3_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/03_3_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/4-mukhi-rudraksha-mala": {
       "productSlug": "buy/4-mukhi-rudraksha-and-sandalwood-mala",
@@ -790,7 +790,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "4 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/04_4_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/04_4_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/5-mukhi-rudraksha-mala": {
       "productSlug": "buy/premium-5-mukhi-rudraksha-mala",
@@ -801,7 +801,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "5 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/05_5_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/05_5_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/6-mukhi-rudraksha-mala": {
       "productSlug": "buy/6-mukhi-rudraksha-silver-wire-mala",
@@ -812,7 +812,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "6 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/06_6_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/06_6_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/7-mukhi-rudraksha-mala": {
       "productSlug": "buy/7-mukhi-rudraksha-silver-wire-mala",
@@ -823,7 +823,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "7 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/07_7_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/07_7_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/8-mukhi-rudraksha-mala": {
       "productSlug": "buy/8-mukhi-rudraksha-and-sandalwood-mala",
@@ -834,7 +834,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "8 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/08_8_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/08_8_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/9-mukhi-rudraksha-mala": {
       "productSlug": "buy/9-mukhi-rudraksha-silver-wire-mala",
@@ -845,7 +845,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "9 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/09_9_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/09_9_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/10-mukhi-rudraksha-mala": {
       "productSlug": "buy/10-mukhi-rudraksha-silver-wire-mala",
@@ -856,7 +856,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "10 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/10_10_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/10_10_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/11-mukhi-rudraksha-mala": {
       "productSlug": "buy/11-mukhi-rudraksha-silver-wire-mala",
@@ -867,7 +867,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "11 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/11_11_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/11_11_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/12-mukhi-rudraksha-mala": {
       "productSlug": "buy/12-mukhi-rudraksha-silver-wire-mala",
@@ -878,7 +878,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "12 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/12_12_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/12_12_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/13-mukhi-rudraksha-mala": {
       "productSlug": "buy/13-mukhi-rudraksha-mala",
@@ -889,7 +889,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "13 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/13_13_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/13_13_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/14-mukhi-rudraksha-mala": {
       "productSlug": "buy/14-mukhi-rudraksha-mala",
@@ -900,7 +900,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "14 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/14_14_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/14_14_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/15-mukhi-rudraksha-mala": {
       "productSlug": "buy/15-mukhi-rudraksha-mala",
@@ -911,7 +911,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "15 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/15_15_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/15_15_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/16-mukhi-rudraksha-mala": {
       "productSlug": "buy/16-mukhi-rudraksha-mala",
@@ -922,7 +922,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "16 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/16_16_Mukhi_Rudraksha_Mala_Regular.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/16_16_Mukhi_Rudraksha_Mala.jpg"
     }
   },
   "byProduct": {
@@ -935,7 +935,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "1 Mukhi Half Moon",
-      "img": "/image/rudraksh/nepal/01_1_Mukhi_Half_Moon_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/01_1_Mukhi_Half_Moon.jpg",
       "categorySlug": "k/1-mukhi-rudraksha"
     },
     "buy/rare-two-mukhi-from-nepal": {
@@ -947,7 +947,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "2 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/02_2_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/02_2_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/2-mukhi-rudraksha"
     },
     "buy/three-mukhi-round-from-nepal": {
@@ -959,7 +959,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "3 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/03_3_Mukhi_Nepali_Rudraksha_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/03_3_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/3-mukhi-rudraksha"
     },
     "buy/four-mukhi-from-nepal": {
@@ -971,7 +971,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "4 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/04_4_Mukhi_Nepali_Rudraksha_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/04_4_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/4-mukhi-rudraksha"
     },
     "buy/five-mukhi-from-nepal": {
@@ -983,7 +983,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "5 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/05_5_Mukhi_Nepali_Rudraksha_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/05_5_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/5-mukhi-rudraksha"
     },
     "buy/six-mukhi-from-nepal": {
@@ -995,7 +995,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "6 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/06_6_Mukhi_Nepali_Rudraksha_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/06_6_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/6-mukhi-rudraksha"
     },
     "buy/seven-mukhi-from-nepal": {
@@ -1007,7 +1007,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "7 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/07_7_Mukhi_Nepali_Rudraksha_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/07_7_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/7-mukhi-rudraksha"
     },
     "buy/eight-mukhi-from-nepal": {
@@ -1019,7 +1019,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "8 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/08_8_Mukhi_Nepali_Rudraksha_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/08_8_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/8-mukhi-rudraksha"
     },
     "buy/nine-mukhi-from-nepal": {
@@ -1031,7 +1031,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "9 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/09_9_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/09_9_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/9-mukhi-rudraksha"
     },
     "buy/ten-mukhi-from-nepal": {
@@ -1043,7 +1043,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "10 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/10_10_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/10_10_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/10-mukhi-rudraksha"
     },
     "buy/eleven-mukhi-from-nepal": {
@@ -1055,7 +1055,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "11 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/11_11_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/11_11_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/11-mukhi-rudraksha"
     },
     "buy/twelve-mukhi-from-nepal": {
@@ -1067,7 +1067,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "12 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/12_12_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/12_12_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/12-mukhi-rudraksha"
     },
     "buy/thirteen-mukhi-from-nepal": {
@@ -1079,7 +1079,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "13 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/13_13_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/13_13_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/13-mukhi-rudraksha"
     },
     "buy/fourteen-mukhi-from-nepal-clxi": {
@@ -1091,7 +1091,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "14 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/14_14_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/14_14_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/14-mukhi-rudraksha"
     },
     "buy/fifteen-mukhii-from-nepal-lxxii": {
@@ -1103,7 +1103,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "15 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/15_15_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/15_15_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/15-mukhi-rudraksha"
     },
     "buy/16-mukhi-from-nepal-cxlvii": {
@@ -1115,7 +1115,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "16 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/16_16_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/16_16_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/16-mukhi-rudraksha"
     },
     "buy/17-mukhi-from-nepal-xcix": {
@@ -1127,7 +1127,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "17 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/17_17_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/17_17_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/17-mukhi-rudraksha"
     },
     "buy/18-mukhi-from-nepal-clxi": {
@@ -1139,7 +1139,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "18 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/18_18_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/18_18_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/18-mukhi-rudraksha"
     },
     "buy/19-mukhi-from-nepal-large-v": {
@@ -1151,7 +1151,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "19 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/19_19_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/19_19_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/19-mukhi-rudraksha"
     },
     "buy/20-mukhi-from-nepal-large-i": {
@@ -1163,7 +1163,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "20 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/20_20_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/20_20_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/20-mukhi-rudraksha"
     },
     "buy/super-collector-22-mukhi-from-nepal-I": {
@@ -1175,7 +1175,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "21 Mukhi Nepal",
-      "img": "/image/rudraksh/nepal/21_21_Mukhi_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/21_21_Mukhi_Nepal_Rudraksha.jpg",
       "categorySlug": "k/21-mukhi-rudraksha"
     },
     "buy/trijuti-nepal-ii": {
@@ -1187,7 +1187,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "Trijuti Nepal",
-      "img": "/image/rudraksh/nepal/22_Trijuti_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/22_Trijuti_Nepal_Rudraksha.jpg",
       "categorySlug": "k/trijuti-rudraksha"
     },
     "buy/gaurishankar-8-mukhi-nepal-regular-ganesh-trunk-": {
@@ -1199,7 +1199,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "Gaurishankar Nepal",
-      "img": "/image/rudraksh/nepal/08_8_Mukhi_Nepali_Rudraksha_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/23_Gaurishankar_8_Mukhi_Ganesh_Trunk_Rudraksha.jpg",
       "categorySlug": "k/gauri-shankar-rudraksha"
     },
     "buy/ganesh-rudraksha-from-nepal": {
@@ -1211,7 +1211,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "Ganesh Nepal",
-      "img": "/image/rudraksh/nepal/23_Gaurishankar_8_Mukhi_Nepal_Ganesh_Trunk.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/24_Ganesh_Nepal_Rudraksha.jpg",
       "categorySlug": "k/ganesh-rudraksha"
     },
     "buy/savar-naag-rudraksha-from-nepal-clii": {
@@ -1223,7 +1223,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "Savar Naag Nepal",
-      "img": "/image/rudraksh/nepal/25_Savar_Naag_Nepal_Regular.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/25_Savar_Naag_Nepal_Rudraksha.jpg",
       "categorySlug": "k/savar-naag-rudraksha"
     },
     "buy/garbh-gauri-from-nepal": {
@@ -1235,7 +1235,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi---21-mukhi",
       "parentLabel": "Nepal Rudraksha",
       "categoryLabel": "Garbh Gauri Nepal",
-      "img": "/image/rudraksh/nepal/23_Gaurishankar_8_Mukhi_Nepal_Ganesh_Trunk.jpg",
+      "img": "https://gems.b-cdn.net/nepal_rudraksh/26_Garbh_Gauri_Nepal_Rudraksha.jpg",
       "categorySlug": "k/garbh-gauri-rudraksha"
     },
     "buy/one-mukhi-rudraksha-java-indonesia": {
@@ -1247,7 +1247,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "1 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/01-1-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/01-1-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/1-mukhi-rudraksha-indonesia"
     },
     "buy/two-mukhi-rudraksha-java-indonesia": {
@@ -1259,7 +1259,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "2 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/02-2-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/02-2-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/2-mukhi-rudraksha-indonesia"
     },
     "buy/three-mukhi-rudraksha-java-indonesia": {
@@ -1271,7 +1271,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "3 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/03-3-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/03-3-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/3-mukhi-rudraksha-indonesia"
     },
     "buy/four-mukhi-rudraksha-java-indonesia": {
@@ -1283,7 +1283,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "4 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/04-4-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/04-4-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/4-mukhi-rudraksha-indonesia"
     },
     "buy/five-mukhi-rudraksha-java-indonesia": {
@@ -1295,7 +1295,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "5 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/05-5-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/05-5-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/5-mukhi-rudraksha-indonesia"
     },
     "buy/six-mukhi-rudraksha-java-indonesia": {
@@ -1307,7 +1307,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "6 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/06-6-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/06-6-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/6-mukhi-rudraksha-indonesia"
     },
     "buy/seven-mukhi-rudraksha-java-indonesia": {
@@ -1319,7 +1319,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "7 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/07-7-mukhi-java-indonesia-regular.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/7%20Mukhi%20Java%20Rudraksha.png",
       "categorySlug": "k/7-mukhi-rudraksha-indonesia"
     },
     "buy/eight-mukhi-rudraksha-java-indonesia": {
@@ -1331,7 +1331,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "8 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/08-8-mukhi-java-indonesia-regular.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/08_8_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/8-mukhi-rudraksha-indonesia"
     },
     "buy/nine-mukhi-rudraksha-java-indonesia": {
@@ -1343,7 +1343,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "9 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/09-9-mukhi-java-indonesia-regular.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/09_9_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/9-mukhi-rudraksha-indonesia"
     },
     "buy/ten-mukhi-rudraksha-java-indonesia": {
@@ -1355,7 +1355,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "10 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/10-10-mukhi-java-indonesia-regular.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/10_10_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/10-mukhi-rudraksha-indonesia"
     },
     "buy/eleven-mukhi-rudraksha-java-indonesia": {
@@ -1367,7 +1367,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "11 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/11-11-mukhi-java-indonesia-regular.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/11_11_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/11-mukhi-rudraksha-indonesia"
     },
     "buy/twelve-mukhi-rudraksha-java-indonesia": {
@@ -1379,7 +1379,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "12 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/12-12-mukhi-java-indonesia-regular.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/12_12_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/12-mukhi-rudraksha-indonesia"
     },
     "buy/thirteen-mukhi-rudraksha-java-indonesia": {
@@ -1391,7 +1391,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "13 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/13-13-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/13-13-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/13-mukhi-rudraksha-indonesia"
     },
     "buy/fourteen-mukhi-rudraksha-java-indonesia": {
@@ -1403,7 +1403,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "14 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/14-14-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/14-14-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/14-mukhi-rudraksha-indonesia"
     },
     "buy/fifteen-mukhi-rudraksha-java-indonesia": {
@@ -1415,7 +1415,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "15 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/15-15-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/15-15-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/15-mukhi-rudraksha-indonesia"
     },
     "buy/sixteen-mukhi-rudraksha-java-indonesia": {
@@ -1427,7 +1427,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "16 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/16-16-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/16-16-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/16-mukhi-rudraksha-indonesia"
     },
     "buy/seventeen-mukhi-rudraksha-java-indonesia": {
@@ -1439,7 +1439,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "17 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/17-17-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/17-17-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/17-mukhi-rudraksha-indonesia"
     },
     "buy/eighteen-mukhi-rudraksha-java-indonesia": {
@@ -1451,7 +1451,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "18 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/18-18-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/18-18-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/18-mukhi-rudraksha-indonesia"
     },
     "buy/nineteen-mukhi-rudraksha-java-indonesia": {
@@ -1463,7 +1463,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "19 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/19-19-mukhi-java-indonesia-regular.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/19_19_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/19-mukhi-rudraksha-indonesia"
     },
     "buy/twenty-mukhi-rudraksha-java-indonesia": {
@@ -1475,7 +1475,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "20 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/20-20-mukhi-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/20-20-mukhi-java-rudraksha.jpg",
       "categorySlug": "k/20-mukhi-rudraksha-indonesia"
     },
     "buy/21-mukhi-from-java-indonesia-xvi": {
@@ -1487,7 +1487,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "21 Mukhi Java (Indonesia)",
-      "img": "/image/rudraksh/java/21-21-mukhi-java-indonesia-regular.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/21_21_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/21-mukhi-rudraksha-indonesia"
     },
     "buy/22-mukhi-javanese-trijuti-i": {
@@ -1499,7 +1499,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Trijuti Java (Indonesia)",
-      "img": "/image/rudraksh/java/22-trijuti-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/22-trijuti-java-rudraksha.jpg",
       "categorySlug": "k/trijuti-rudraksha-indonesia"
     },
     "buy/gauri-shankar-rudraksha-java-indonesia": {
@@ -1511,7 +1511,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Gaurishankar Java (Indonesia)",
-      "img": "/image/rudraksh/java/23-gaurishankar-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/23-gaurishankar-java-rudraksha.jpg",
       "categorySlug": "k/gauri-shankar-rudraksha-indonesia"
     },
     "buy/ganesh-rudraksha-java-indonesia": {
@@ -1523,7 +1523,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Ganesh Java (Indonesia)",
-      "img": "/image/rudraksh/java/24-ganesh-java-indonesia-regular.jpg",
+      "img": "/image/javarudrakhs/24-ganesh-java-rudraksha.jpg",
       "categorySlug": "k/ganesh-rudraksha-indonesia"
     },
     "buy/garbh-gauri-rudraksha-java-indonesia": {
@@ -1535,7 +1535,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Garbh Gauri Java (Indonesia)",
-      "img": "/image/rudraksh/java/23-gaurishankar-java-indonesia-regular.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/25_garbh_gauri_java_rudraksha.jpg",
       "categorySlug": "k/garbh-gauri-rudraksha-indonesia"
     },
     "buy/23-mukhi-from-java-iii": {
@@ -1547,7 +1547,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Rare (21+) Mukhis",
-      "img": "/image/rudraksh/java/01-1-mukhi-java-indonesia-regular.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/26_rare_21_plus_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/rare-22-42-mukhi-java"
     },
     "buy/1-mukhi-rudraksha-925-silver-cage-design-bracelet": {
@@ -1559,7 +1559,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "1 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/01-1-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/01_1_mukhi_rudraksha_bracelet.jpg",
       "categorySlug": "k/1-mukhi-rudraksha-bracelets"
     },
     "buy/2-mukhi-and-red-sandalwood-bracelet": {
@@ -1571,7 +1571,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "2 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/02-2-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/2%20Mukhi%20Rudraksha%20Bracelet.png",
       "categorySlug": "k/2-mukhi-rudraksha-bracelets"
     },
     "buy/3-mukhi-java-rudraksha-bracelet": {
@@ -1583,7 +1583,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "3 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/03-3-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/3%20Mukhi%20Rudraksha%20Bracelet..png",
       "categorySlug": "k/3-mukhi-rudraksha-bracelets"
     },
     "buy/4-mukhi-rudraksha-bracelet": {
@@ -1595,7 +1595,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "4 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/04-4-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/4%20Mukhi%20Rudraksha%20Bracelet..png",
       "categorySlug": "k/4-mukhi-rudraksha-bracelets"
     },
     "buy/premium-5-mukhi-rudraksha-bracelet": {
@@ -1607,7 +1607,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "5 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/05-5-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/5_Mukhi_Rudraksha_Bracelet.jpg",
       "categorySlug": "k/5-mukhi-rudraksha-bracelets"
     },
     "buy/6-mukhi-rudraksha-adjustable-bracelet": {
@@ -1619,7 +1619,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "6 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/06-6-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/6_Mukhi_Rudraksha_Bracelet.jpg",
       "categorySlug": "k/6-mukhi-rudraksha-bracelets"
     },
     "buy/7-mukhi-rudraksha-bracelet": {
@@ -1631,7 +1631,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "7 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/07-7-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/7_Mukhi_Rudraksha_Bracelet.jpg",
       "categorySlug": "k/7-mukhi-rudraksha-bracelets"
     },
     "buy/8-mukhi-java-rudraksha-bracelet": {
@@ -1643,7 +1643,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "8 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/08-8-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/8_Mukhi_Rudraksha_Bracelet.jpg",
       "categorySlug": "k/8-mukhi-rudraksha-bracelets"
     },
     "buy/9-mukhi-rudraksha-bracelet": {
@@ -1655,7 +1655,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "9 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/09-9-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/9_Mukhi_Rudraksha_Bracelet.jpg",
       "categorySlug": "k/9-mukhi-rudraksha-bracelets"
     },
     "buy/10-mukhi-rudraksha-bracelet": {
@@ -1667,7 +1667,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "10 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/10-10-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/10_Mukhi_Rudraksha_Bracelet.jpg",
       "categorySlug": "k/10-mukhi-rudraksha-bracelets"
     },
     "buy/11-mukhi-rudraksha-silver-plain-caps-bracelet": {
@@ -1679,7 +1679,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "11 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/11-11-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/11_Mukhi_Rudraksha_Bracelet.jpg",
       "categorySlug": "k/11-mukhi-rudraksha-bracelets"
     },
     "buy/12-mukhi-rudraksha-adjustable-bracelet": {
@@ -1691,7 +1691,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "12 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/12-12-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/12_Mukhi_Rudraksha_Bracelet.jpg",
       "categorySlug": "k/12-mukhi-rudraksha-bracelets"
     },
     "buy/kamadeva-bracelet-in-silver-caps": {
@@ -1703,7 +1703,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "13 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/13-13-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/13_Mukhi_Rudraksha_Bracelet.png",
       "categorySlug": "k/13-mukhi-rudraksha-bracelets"
     },
     "buy/14-mukhi-rudraksha-bracelet": {
@@ -1715,7 +1715,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "14 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/14-14-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/14_Mukhi_Rudraksha_Bracelet.jpg",
       "categorySlug": "k/14-mukhi-rudraksha-bracelets"
     },
     "buy/15-mukhi-rudraksha-925-silver-wire-bracelet": {
@@ -1727,7 +1727,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "15 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/15-15-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/15%20Mukhi%20Rudraksha%20Bracelet.png",
       "categorySlug": "k/15-mukhi-rudraksha-bracelets"
     },
     "buy/16-mukhi-rudraksha-925-silver-chakri-bracelet": {
@@ -1739,7 +1739,7 @@ const map = {
       "parentSlug": "p/rudraksha-bracelets",
       "parentLabel": "Rudraksha Bracelets",
       "categoryLabel": "16 Mukhi Rudraksha Bracelets",
-      "img": "/image/rudraksh/bracelet/16-16-mukhi-rudraksha-bracelets-regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Bracelets/16mukhi.png",
       "categorySlug": "k/16-mukhi-rudraksha-bracelets"
     },
     "buy/1-mukhi-shivnetra-925-silver-mala": {
@@ -1751,7 +1751,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "1 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/01_1_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/01_1_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/1-mukhi-rudraksha-mala"
     },
     "buy/2-mukhi-rudraksha-and-sandalwood-mala": {
@@ -1763,7 +1763,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "2 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/02_2_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/02_2_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/2-mukhi-rudraksha-mala"
     },
     "buy/3-mukhi-rudraksha-silver-wire-mala": {
@@ -1775,7 +1775,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "3 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/03_3_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/03_3_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/3-mukhi-rudraksha-mala"
     },
     "buy/4-mukhi-rudraksha-and-sandalwood-mala": {
@@ -1787,7 +1787,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "4 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/04_4_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/04_4_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/4-mukhi-rudraksha-mala"
     },
     "buy/premium-5-mukhi-rudraksha-mala": {
@@ -1799,7 +1799,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "5 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/05_5_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/05_5_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/5-mukhi-rudraksha-mala"
     },
     "buy/6-mukhi-rudraksha-silver-wire-mala": {
@@ -1811,7 +1811,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "6 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/06_6_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/06_6_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/6-mukhi-rudraksha-mala"
     },
     "buy/7-mukhi-rudraksha-silver-wire-mala": {
@@ -1823,7 +1823,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "7 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/07_7_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/07_7_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/7-mukhi-rudraksha-mala"
     },
     "buy/8-mukhi-rudraksha-and-sandalwood-mala": {
@@ -1835,7 +1835,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "8 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/08_8_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/08_8_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/8-mukhi-rudraksha-mala"
     },
     "buy/9-mukhi-rudraksha-silver-wire-mala": {
@@ -1847,7 +1847,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "9 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/09_9_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/09_9_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/9-mukhi-rudraksha-mala"
     },
     "buy/10-mukhi-rudraksha-silver-wire-mala": {
@@ -1859,7 +1859,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "10 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/10_10_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/10_10_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/10-mukhi-rudraksha-mala"
     },
     "buy/11-mukhi-rudraksha-silver-wire-mala": {
@@ -1871,7 +1871,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "11 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/11_11_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/11_11_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/11-mukhi-rudraksha-mala"
     },
     "buy/12-mukhi-rudraksha-silver-wire-mala": {
@@ -1883,7 +1883,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "12 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/12_12_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/12_12_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/12-mukhi-rudraksha-mala"
     },
     "buy/13-mukhi-rudraksha-mala": {
@@ -1895,7 +1895,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "13 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/13_13_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/13_13_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/13-mukhi-rudraksha-mala"
     },
     "buy/14-mukhi-rudraksha-mala": {
@@ -1907,7 +1907,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "14 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/14_14_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/14_14_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/14-mukhi-rudraksha-mala"
     },
     "buy/15-mukhi-rudraksha-mala": {
@@ -1919,7 +1919,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "15 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/15_15_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/15_15_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/15-mukhi-rudraksha-mala"
     },
     "buy/16-mukhi-rudraksha-mala": {
@@ -1931,7 +1931,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "16 Mukhi Rudraksha Mala",
-      "img": "/image/rudraksh/mala/16_16_Mukhi_Rudraksha_Mala_Regular.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/16_16_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/16-mukhi-rudraksha-mala"
     }
   }

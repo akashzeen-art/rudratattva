@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   PAYMENT_API_ORIGIN,
   PAYMENT_PORTAL_ID,
@@ -14,16 +14,49 @@ function isValidMobile(value = '') {
   return /^[6-9]\d{9}$/.test(value)
 }
 
-export default function BuyNowModal({ open, productName = '', onClose, onComplete }) {
+function formatAmount(amount, currency = 'INR') {
+  const n = Number(amount)
+  if (!Number.isFinite(n)) return `${currency} ${amount}`
+  return `${currency} ${n.toLocaleString('en-IN')}`
+}
+
+export default function BuyNowModal({
+  open,
+  productName = '',
+  productAmount = 0,
+  onClose,
+  onComplete,
+}) {
   const [step, setStep] = useState('mobile') // mobile | plans
   const [mobile, setMobile] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [portalId, setPortalId] = useState(PAYMENT_PORTAL_ID)
   const [clickId, setClickId] = useState('')
-  const [plans, setPlans] = useState([])
+  const [apiPlans, setApiPlans] = useState([])
   const [currency, setCurrency] = useState('INR')
+  const [pgName, setPgName] = useState('')
   const [selectedPlanKey, setSelectedPlanKey] = useState('')
+
+  const productPlan = useMemo(() => {
+    const amount = Number(productAmount)
+    if (!Number.isFinite(amount) || amount <= 0) return null
+    return {
+      key: 'PRODUCT',
+      label: 'Product total',
+      amount: String(Math.round(amount)),
+      source: 'product',
+    }
+  }, [productAmount])
+
+  const plans = useMemo(() => {
+    const list = []
+    if (productPlan) list.push(productPlan)
+    for (const plan of apiPlans) {
+      list.push({ ...plan, source: 'sabpaisa' })
+    }
+    return list
+  }, [productPlan, apiPlans])
 
   useEffect(() => {
     if (!open) return
@@ -33,10 +66,11 @@ export default function BuyNowModal({ open, productName = '', onClose, onComplet
     setError('')
     setPortalId(PAYMENT_PORTAL_ID)
     setClickId('')
-    setPlans([])
+    setApiPlans([])
     setCurrency('INR')
+    setPgName('')
     setSelectedPlanKey('')
-  }, [open])
+  }, [open, productAmount])
 
   useEffect(() => {
     if (!open) return undefined
@@ -69,12 +103,16 @@ export default function BuyNowModal({ open, productName = '', onClose, onComplet
       })
       setPortalId(portal.portalId)
       setClickId(portal.clickId)
-      setPlans(portal.plans)
+      setApiPlans(portal.plans)
       setCurrency(portal.currencyCode || 'INR')
+      setPgName(portal.pgName || portal.portalName || '')
       setMobile(msisdn)
-      setSelectedPlanKey(portal.plans[0]?.key || '')
-      if (!portal.plans.length) {
-        setError('No plans available right now. Please try again.')
+      const merged = []
+      if (productPlan) merged.push(productPlan)
+      merged.push(...portal.plans)
+      setSelectedPlanKey(merged[0]?.key || '')
+      if (!merged.length) {
+        setError('No price points available right now. Please try again.')
       }
       setStep('plans')
     } catch (err) {
@@ -87,7 +125,7 @@ export default function BuyNowModal({ open, productName = '', onClose, onComplet
   const onPaySubmit = (e) => {
     if (!canPay) {
       e.preventDefault()
-      setError('Please choose a plan')
+      setError('Please choose a price point')
       return
     }
     setLoading(true)
@@ -98,8 +136,8 @@ export default function BuyNowModal({ open, productName = '', onClose, onComplet
       plan: selectedPlan,
       currency,
       productName,
+      pgName,
     })
-    // Native form POST → https://drishhya.live/api/payment/initiate (shows in Network)
   }
 
   return (
@@ -122,7 +160,7 @@ export default function BuyNowModal({ open, productName = '', onClose, onComplet
         </button>
 
         <h2 id="bn-modal-title" className="bn-modal-title">
-          {step === 'mobile' ? 'Enter mobile number' : 'Choose a plan'}
+          {step === 'mobile' ? 'Enter mobile number' : 'Choose a price point'}
         </h2>
         {productName ? <p className="bn-modal-sub">{productName}</p> : null}
 
@@ -150,7 +188,7 @@ export default function BuyNowModal({ open, productName = '', onClose, onComplet
             </label>
             {error ? <p className="bn-error">{error}</p> : null}
             <button type="submit" className="pd-btn pd-btn-solid bn-submit" disabled={loading}>
-              {loading ? 'Loading plans…' : 'Continue'}
+              {loading ? 'Loading price points…' : 'Continue'}
             </button>
           </form>
         )}
@@ -167,18 +205,19 @@ export default function BuyNowModal({ open, productName = '', onClose, onComplet
             <input type="hidden" name="mobile" value={mobile} />
             <input type="hidden" name="email" value="" />
             <input type="hidden" name="clickId" value={clickId} />
-            <input type="hidden" name="servicePack" value={selectedPlan?.key || ''} />
+            <input type="hidden" name="servicePack" value={selectedPlan?.key === 'PRODUCT' ? 'DEFAULT' : (selectedPlan?.key || '')} />
             <input type="hidden" name="amount" value={selectedPlan?.amount || ''} />
 
             <div className="bn-meta">
               <p><span>Portal ID</span> {portalId}</p>
-              <p><span>Click ID</span> {clickId}</p>
+              {pgName ? <p><span>Gateway</span> {pgName}</p> : null}
               <p><span>Mobile</span> +91 {mobile}</p>
             </div>
             {error ? <p className="bn-error">{error}</p> : null}
-            <div className="bn-plan-list" role="radiogroup" aria-label="Plans">
+            <div className="bn-plan-list" role="radiogroup" aria-label="Price points">
               {plans.map((plan) => {
                 const active = selectedPlanKey === plan.key
+                const badge = plan.source === 'sabpaisa' ? 'SabPaisa' : 'Product'
                 return (
                   <button
                     type="button"
@@ -191,8 +230,11 @@ export default function BuyNowModal({ open, productName = '', onClose, onComplet
                       if (error) setError('')
                     }}
                   >
-                    <span className="bn-plan-name">{plan.label}</span>
-                    <span className="bn-plan-price">{currency} {plan.amount}</span>
+                    <span className="bn-plan-name">
+                      {plan.label}
+                      <span className="bn-plan-badge">{badge}</span>
+                    </span>
+                    <span className="bn-plan-price">{formatAmount(plan.amount, currency)}</span>
                   </button>
                 )
               })}

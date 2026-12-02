@@ -5,8 +5,10 @@ import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import LegacyLinkGuard from './components/LegacyLinkGuard'
 import { CartProvider } from './context/CartContext'
+import { WishlistProvider } from './context/WishlistContext'
 import Home from './pages/Home'
 import CartPage from './pages/CartPage'
+import WishlistPage from './pages/WishlistPage'
 import CatalogPage, { MainCategoryPage } from './pages/CatalogPage'
 import ProductPage from './pages/ProductPage'
 import Consultation from './pages/Consultation'
@@ -16,12 +18,14 @@ export default function App() {
   return (
     <BrowserRouter>
       <CartProvider>
+      <WishlistProvider>
         <ScrollToTop />
         <LegacyLinkGuard />
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/contact-us" element={<ContactUs />} />
 
           <Route path="/rudraksha" element={<MainCategoryPage type="rudraksha" />} />
@@ -48,6 +52,7 @@ export default function App() {
           <Route path="/pujas/:rest" element={<Navigate to="/pujas" replace />} />
         </Routes>
         <Footer />
+      </WishlistProvider>
       </CartProvider>
     </BrowserRouter>
   )

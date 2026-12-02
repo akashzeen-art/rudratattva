@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import { getProductThumb } from '../data/productThumb'
 
 const WHATSAPP = '918929728030'
 
@@ -14,7 +15,7 @@ function buildOrderMessage(items) {
     }),
     '',
     'Please confirm availability, pricing, and payment details.',
-  ]
+  ].filter(Boolean)
   return lines.join('\n')
 }
 
@@ -48,14 +49,13 @@ export default function CartPage() {
           <article className="pd-cart-row" key={item.lineKey}>
             <Link to={`/${item.slug}`} className="pd-cart-thumb">
               <img
-                src={item.image}
+                src={getProductThumb(item.slug, item.image)}
                 alt={item.name}
                 onError={e => { e.target.src = '/images/gems-and-jewels-logo.png' }}
               />
             </Link>
             <div className="pd-cart-info">
               <Link to={`/${item.slug}`} className="pd-cart-name">{item.name}</Link>
-              {item.code && <p>Code: {item.code}</p>}
               {item.options?.length > 0 && (
                 <ul className="pd-cart-options">
                   {item.options.map(opt => <li key={opt}>{opt}</li>)}
@@ -93,7 +93,7 @@ export default function CartPage() {
       </div>
 
       <div className="pd-cart-summary">
-        <p className="pd-cart-summary-note">Pricing, taxes &amp; shipping confirmed on WhatsApp</p>
+        <p className="pd-cart-summary-note">Taxes &amp; shipping confirmed on WhatsApp</p>
         <a
           className="pd-btn pd-btn-solid"
           href={checkoutHref}

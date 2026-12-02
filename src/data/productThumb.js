@@ -1,0 +1,44 @@
+import { getRegularParentForProduct, isCatalogImageSrc } from './rudrakshaRegular'
+import { getGemstoneDisplayForProduct } from './gemstoneBuy'
+import { getPujaProductImage } from './pujaImages'
+import { getYantraProductImage } from './yantraProductImages'
+import { getGemstoneProductImage } from './gemstoneProductImages'
+import { getIdolProductImage } from './idolProductImages'
+
+const LOGO = '/images/gems-and-jewels-logo.png'
+
+/** Reject legacy CloudFront / admin / live-site thumbs. */
+export function isLegacyRemoteImage(src = '') {
+  return /cloudfront\.net|rudraksha-ratna\.com|admin\.rudraksha/i.test(String(src || ''))
+}
+
+/**
+ * Resolve a cart/wishlist/product thumb: prefer our product CDN maps,
+ * then local `/image/` or gems.b-cdn.net, never old remote catalog thumbs.
+ */
+export function getProductThumb(slug = '', fallback = '') {
+  const s = String(slug || '').replace(/^\//, '').trim()
+
+  const gemProduct = getGemstoneProductImage(s)
+  if (gemProduct) return gemProduct
+
+  const idol = getIdolProductImage(s)
+  if (idol) return idol
+
+  const yantra = getYantraProductImage(s)
+  if (yantra) return yantra
+
+  const puja = getPujaProductImage(s)
+  if (puja) return puja
+
+  const rudra = getRegularParentForProduct(s)
+  if (isCatalogImageSrc(rudra?.img)) return rudra.img
+
+  const gem = getGemstoneDisplayForProduct(s)
+  if (isCatalogImageSrc(gem?.img)) return gem.img
+
+  const fb = String(fallback || '').trim()
+  if (fb && isCatalogImageSrc(fb) && !isLegacyRemoteImage(fb)) return fb
+
+  return LOGO
+}

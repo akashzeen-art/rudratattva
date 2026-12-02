@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { getRegularParentForProduct } from '../data/rudrakshaRegular'
-import { getGemstoneDisplayForProduct } from '../data/gemstoneBuy'
+import { getProductThumb } from '../data/productThumb'
 
 const CartContext = createContext(null)
 const STORAGE_KEY = 'rudra-tattva-cart'
@@ -8,16 +7,6 @@ const STORAGE_KEY = 'rudra-tattva-cart'
 function toMoney(value) {
   const n = Number(value)
   return Number.isFinite(n) && n >= 0 ? n : 0
-}
-
-function localThumbForSlug(slug = '', fallback = '') {
-  const s = String(slug || '').replace(/^\//, '')
-  const rudra = getRegularParentForProduct(s)
-  if (rudra?.img?.startsWith('/image/')) return rudra.img
-  const gem = getGemstoneDisplayForProduct(s)
-  if (gem?.img?.startsWith('/image/')) return gem.img
-  if (String(fallback || '').startsWith('/image/')) return fallback
-  return fallback || '/images/gems-and-jewels-logo.png'
 }
 
 function normalizeItem(item) {
@@ -30,7 +19,7 @@ function normalizeItem(item) {
     slug,
     name: item.name || 'Product',
     code: item.code || '',
-    image: localThumbForSlug(slug, item.image),
+    image: getProductThumb(slug, item.image),
     unitPrice: toMoney(item.unitPrice),
     quantity,
     options: Array.isArray(item.options) ? item.options.filter(Boolean) : [],
@@ -53,6 +42,20 @@ export function CartProvider({ children }) {
     // Drop legacy lines saved without a valid price so cart totals stay correct
     return readCart().filter(item => item.unitPrice > 0)
   })
+
+  // Re-resolve thumbs whenever cart is loaded so old CloudFront URLs are replaced.
+  useEffect(() => {
+    setItems(prev => {
+      let changed = false
+      const next = prev.map(item => {
+        const image = getProductThumb(item.slug, item.image)
+        if (image === item.image) return item
+        changed = true
+        return { ...item, image }
+      })
+      return changed ? next : prev
+    })
+  }, [])
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
@@ -108,15 +111,18 @@ export function CartProvider({ children }) {
     [items]
   )
 
-  const value = {
-    items,
-    count,
-    subtotal,
-    addItem,
-    updateQuantity,
-    removeItem,
-    clearCart,
-  }
+  const value = useMemo(
+    () => ({
+      items,
+      addItem,
+      updateQuantity,
+      removeItem,
+      clearCart,
+      count,
+      subtotal,
+    }),
+    [items, count, subtotal]
+  )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

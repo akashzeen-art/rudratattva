@@ -1,17 +1,14 @@
 /**
- * Vercel serverless slug-search — uses static page/product shards when possible,
- * otherwise asks the legacy admin API.
+ * Slug resolver — local static only.
+ * buy/* → product-details shard; otherwise → page shard.
+ * No admin.rudraksha-ratna.com calls.
  */
 
-const ADMIN = 'https://admin.rudraksha-ratna.com/api/'
-
-function safeSlug(slug = '') {
-  return String(slug).replace(/^\//, '').replace(/[\\/]+/g, '__')
-}
+import { loadPageShard, loadProductDetail } from './_localData.js'
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=86400')
+  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400')
 
   if (req.method === 'OPTIONS') {
     res.status(204).end()
@@ -26,50 +23,49 @@ export default async function handler(req, res) {
       return
     }
 
-    const proto = req.headers['x-forwarded-proto'] || 'https'
-    const host = req.headers.host
-
     if (slug.startsWith('buy/')) {
-      const productUrl = `${proto}://${host}/api/product?slug=${encodeURIComponent(slug)}`
-      const productRes = await fetch(productUrl)
-      if (productRes.ok) {
-        const json = await productRes.json()
-        if (json?.data?.info) {
-          res.status(200).json({ status: 'success', data: [json.data.info] })
+      try {
+        const data = await loadProductDetail(req, slug)
+        if (data?.info) {
+          res.status(200).json({ status: 'success', data: [data.info] })
           return
         }
+        if (data?.raw) {
+          res.status(200).json({
+            status: 'success',
+            data: [{
+              level: 4,
+              mainprodtype: Number(data.raw.mainprodtype) || 5,
+              slug_value: slug,
+              product_list: false,
+            }],
+          })
+          return
+        }
+      } catch {
+        /* not found */
       }
-    } else {
-      const pageUrl = `${proto}://${host}/data/pages/${safeSlug(slug)}.json`
-      const pageRes = await fetch(pageUrl)
-      if (pageRes.ok) {
-        const bundle = await pageRes.json()
-        const page = bundle.page
-        const cat = bundle.category
-        res.status(200).json({
-          status: 'success',
-          data: [{
-            mainprodtype: page?.mainprodtype || cat?.mainprodtype || 5,
-            level: page?.level || cat?.level || 2,
-            product_list: page?.mode === 'products',
-            slug_value: slug,
-          }],
-        })
-        return
-      }
-    }
-
-    const adminRes = await fetch(`${ADMIN}pujaenergization/slug-search`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ slug_value: slug }),
-    })
-    const json = await adminRes.json().catch(() => ({}))
-    if (!adminRes.ok || json.status !== 'success') {
       res.status(404).json({ status: 'error', msg: 'Slug not found', data: [] })
       return
     }
-    res.status(200).json(json)
+
+    try {
+      const bundle = await loadPageShard(req, slug)
+      const page = bundle.page
+      const cat = bundle.category
+      res.status(200).json({
+        status: 'success',
+        data: [{
+          mainprodtype: page?.mainprodtype || cat?.mainprodtype || 5,
+          level: page?.level || cat?.level || 2,
+          product_list: page?.mode === 'products',
+          slug_value: slug,
+        }],
+      })
+      return
+    } catch {
+      res.status(404).json({ status: 'error', msg: 'Slug not found', data: [] })
+    }
   } catch (err) {
     console.error(err)
     res.status(500).json({ status: 'error', msg: err.message || 'Server error', data: [] })
