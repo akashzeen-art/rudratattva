@@ -51,9 +51,9 @@ function WorldGateway() {
         scrollTrigger: {
           trigger: ref.current,
           start: pinStart,
-          end: '+=300%',
+          end: '+=110%',
           pin: true,
-          scrub: 1,
+          scrub: 0.6,
         },
       })
       tl.to(pillarsRef.current, { scale: 1.18, y: -60, duration: 0.8 }, 0)
@@ -150,9 +150,9 @@ function WorldRudraksha() {
         scrollTrigger: {
           trigger: ref.current,
           start: pinStart,
-          end: '+=280%',
+          end: '+=110%',
           pin: true,
-          scrub: 1,
+          scrub: 0.6,
         },
       })
 
@@ -240,9 +240,9 @@ function WorldGemstones() {
         scrollTrigger: {
           trigger: ref.current,
           start: pinStart,
-          end: '+=300%',
+          end: '+=110%',
           pin: true,
-          scrub: 1,
+          scrub: 0.6,
         },
       })
 
@@ -276,25 +276,25 @@ function WorldGemstones() {
       {/* Gemstone display */}
       <div className="dc-gem-stage">
         <div ref={gem1Ref} className="dc-gem-item dc-gem-yellow">
-          <div className="dc-gem-glow" style={{ '--gc': '#e8f4ff' }} />
+          <div className="dc-gem-glow" style={{ '--gc': '#3b6fd9' }} />
           <div className="dc-gem-facets">
-            <img src="https://gems.b-cdn.net/gemstones/Diamond%20Stone.png" alt="Diamond" />
+            <img src="https://gems.b-cdn.net/gemstones/Blue%20Sapphire%20Stone.png" alt="Blue Sapphire Stone" />
           </div>
-          <span>Diamond</span>
+          <span>Blue Sapphire Stone</span>
         </div>
         <div ref={gem2Ref} className="dc-gem-item dc-gem-blue">
-          <div className="dc-gem-glow" style={{ '--gc': '#e0412c' }} />
+          <div className="dc-gem-glow" style={{ '--gc': '#1f8a4c' }} />
           <div className="dc-gem-facets">
-            <img src="https://gems.b-cdn.net/gemstones/Red%20Carnelian%20Stone.jpg" alt="Red Carnelian" />
+            <img src="https://gems.b-cdn.net/gemstones/Emerald%20Stone.png" alt="Emerald Stone" />
           </div>
-          <span>Red Carnelian</span>
+          <span>Emerald Stone</span>
         </div>
         <div ref={gem3Ref} className="dc-gem-item dc-gem-emerald">
-          <div className="dc-gem-glow" style={{ '--gc': '#ffbf00' }} />
+          <div className="dc-gem-glow" style={{ '--gc': '#c62828' }} />
           <div className="dc-gem-facets">
-            <img src="https://gems.b-cdn.net/gemstones/Amber%20Stone.jpg" alt="Amber" />
+            <img src="https://gems.b-cdn.net/gemstones/Ruby%20Stone.png" alt="Ruby Stone" />
           </div>
-          <span>Amber</span>
+          <span>Ruby Stone</span>
         </div>
       </div>
 
@@ -325,9 +325,9 @@ function WorldYantra() {
         scrollTrigger: {
           trigger: ref.current,
           start: pinStart,
-          end: '+=300%',
+          end: '+=110%',
           pin: true,
-          scrub: 1,
+          scrub: 0.6,
         },
       })
 
@@ -406,9 +406,9 @@ function WorldIdols() {
         scrollTrigger: {
           trigger: ref.current,
           start: pinStart,
-          end: '+=320%',
+          end: '+=110%',
           pin: true,
-          scrub: 1,
+          scrub: 0.6,
         },
       })
 
@@ -455,7 +455,7 @@ function WorldIdols() {
       {/* Copy */}
       <div ref={copyRef} className="dc-world-copy dc-copy-left">
         <p className="dc-eyebrow">World 05 · Divine Idols</p>
-        <h2 className="dc-title">Bring Divinity<br /><em>Into Your Home</em></h2>
+        <h2 className="dc-title">Bring Divinity<br /><em>Into Your Life</em></h2>
         <p className="dc-subtitle">
           Beautifully crafted divine idols inspired<br />
           by traditional Indian artistry.
@@ -480,9 +480,9 @@ function WorldPuja() {
         scrollTrigger: {
           trigger: ref.current,
           start: pinStart,
-          end: '+=300%',
+          end: '+=110%',
           pin: true,
-          scrub: 1,
+          scrub: 0.6,
         },
       })
 

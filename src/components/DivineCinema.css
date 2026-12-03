@@ -68,6 +68,7 @@
   width: 100%;
   height: calc(100vh - var(--dc-nav-h, 0px));
   height: calc(100dvh - var(--dc-nav-h, 0px));
+  max-height: 920px;
   display: flex;
   align-items: center;
   justify-content: center;
