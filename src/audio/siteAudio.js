@@ -1,6 +1,6 @@
 /** Shared unlock so preloader bell + home bg can play after one gesture. */
 
-const BELL_SRC = '/audio/bell-sound.mp3?v=15'
+const BELL_SRC = '/audio/bell-sound.mp3?v=16'
 /** Truly silent WAV — used for unmuted HTMLMedia unlock without a click blip. */
 const SILENT_WAV =
   'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA'

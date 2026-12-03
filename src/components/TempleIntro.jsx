@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import { startHomeAmbientLoud } from '../audio/homeAmbient'
 import { notifyPreloaderComplete } from '../audio/preloaderGate'
 import {
   clearBellDue,
@@ -73,13 +74,14 @@ export default function TempleIntro({ onComplete }) {
       clearInterval(retryRef.current)
       retryRef.current = null
     }
+    // Preloader ending → home ambient loud NOW (don't wait for bell tail).
+    notifyPreloaderComplete()
+    startHomeAmbientLoud()
+
     const delay = waitForBell && bellOkRef.current ? BELL_TAIL_MS : 0
     window.setTimeout(() => {
-      // Never leave a pending ring — clicks inside the site must stay silent.
       clearBellDue()
       stopBellAudio({ clearDue: true, dropPrime: false })
-      // Announce preloader done → HomeAmbientAudio starts bed (myastrosutra pattern).
-      notifyPreloaderComplete()
       setVisible(false)
       onComplete?.()
     }, delay)
