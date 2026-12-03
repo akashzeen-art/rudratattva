@@ -59,7 +59,8 @@ function WorldGateway() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.set(statsRef.current, { opacity: 0, y: 24 })
+      // Opacity only — y transforms overlap neighboring flex rows during stagger.
+      gsap.set(statsRef.current, { opacity: 0 })
       const tl = gsap.timeline({
         scrollTrigger: worldPin(ref.current, { end: '+=28%', pinSpacing: false }),
       })
@@ -67,13 +68,12 @@ function WorldGateway() {
         .to(titleRef.current, { opacity: 0, duration: 0.2 }, 0.05)
         .to(doorLRef.current, { rotateY: -110, duration: 0.5, ease: 'power2.inOut' }, 0.15)
         .to(doorRRef.current, { rotateY:  110, duration: 0.5, ease: 'power2.inOut' }, 0.15)
-      // Stagger in all 5 stats (incl. Blessed Yantra) with time to read before fade.
       statsRef.current.forEach((el, i) => {
         if (!el) return
-        tl.to(el, { opacity: 1, y: 0, duration: 0.12 }, 0.35 + i * 0.07)
+        tl.to(el, { opacity: 1, duration: 0.14 }, 0.32 + i * 0.06)
       })
-      tl.to(statsRef.current, { opacity: 0, duration: 0.12 }, 1.05)
-        .to(pillarsRef.current, { opacity: 0.25, duration: 0.15 }, 1.1)
+      tl.to(statsRef.current, { opacity: 0, duration: 0.14 }, 1.1)
+        .to(pillarsRef.current, { opacity: 0.25, duration: 0.15 }, 1.15)
     }, ref)
     return () => ctx.revert()
   }, [])

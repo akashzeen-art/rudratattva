@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import {
+  armBellFromGesture,
   ensureBellWarm,
   installGestureAudioUnlock,
   markAudioUnlocked,
+  preloadBell,
   resetBellForNextVisit,
   ringTempleBell,
   stopBellAudio,
@@ -72,7 +74,8 @@ export default function TempleIntro({ onComplete }) {
     }
     const delay = waitForBell && bellOkRef.current ? BELL_TAIL_MS : 0
     window.setTimeout(() => {
-      stopBellAudio()
+      // Keep bellDue briefly so a late domain gesture can still ring once.
+      stopBellAudio({ clearDue: bellOkRef.current, dropPrime: false })
       setVisible(false)
       onComplete?.()
     }, delay)
@@ -81,7 +84,7 @@ export default function TempleIntro({ onComplete }) {
   useEffect(() => {
     installGestureAudioUnlock()
     resetBellForNextVisit()
-    ensureBellWarm()
+    void preloadBell().then(() => ensureBellWarm())
   }, [])
 
   // Exact 3.9s — uses persistent body-level video, not intro DOM.
@@ -180,7 +183,7 @@ export default function TempleIntro({ onComplete }) {
     event?.stopPropagation?.()
     event?.preventDefault?.()
     tlRef.current?.kill()
-    await unlockAudioFromGesture()
+    await armBellFromGesture()
     markAudioUnlocked()
     gsap.to(overlayRef.current, {
       opacity: 0,
@@ -198,6 +201,14 @@ export default function TempleIntro({ onComplete }) {
       className="ti-overlay"
       aria-label="Intro"
       role="presentation"
+      onPointerDown={() => {
+        // Production domains block autoplay — any tap silently primes audio.
+        void armBellFromGesture().then(() => {
+          if (!bellOkRef.current && !finishedRef.current) {
+            void playBell()
+          }
+        })
+      }}
     >
       <div ref={glowRef} className="ti-glow" aria-hidden="true" />
 

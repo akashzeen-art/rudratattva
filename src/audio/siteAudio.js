@@ -1,6 +1,6 @@
 /** Shared unlock so preloader bell + home bg can play after one gesture. */
 
-const BELL_SRC = '/audio/bell-sound.mp3?v=12'
+const BELL_SRC = '/audio/bell-sound.mp3?v=13'
 
 let unlocked = false
 const waiters = new Set()
@@ -8,6 +8,8 @@ let sharedCtx = null
 let gestureArmed = false
 let bellWarm = null
 let bellRingEl = null
+let primedBell = null
+let bellBlobUrl = null
 let bellPlayed = false
 let bellDue = false
 let stopInstalled = false
@@ -45,6 +47,24 @@ function getCtx() {
   return sharedCtx
 }
 
+export function bellSrc() {
+  return bellBlobUrl || BELL_SRC
+}
+
+/** Prefetch as blob — more reliable on CDN/domain than late network play. */
+export async function preloadBell() {
+  if (bellBlobUrl) return bellBlobUrl
+  try {
+    const res = await fetch(BELL_SRC, { cache: 'force-cache' })
+    if (!res.ok) return BELL_SRC
+    const blob = await res.blob()
+    bellBlobUrl = URL.createObjectURL(blob)
+    return bellBlobUrl
+  } catch {
+    return BELL_SRC
+  }
+}
+
 export async function unlockAudioFromGesture() {
   try {
     const ctx = getCtx()
@@ -74,8 +94,37 @@ function silenceEl(el) {
   }
 }
 
-/** Hard-stop bell warmer + ring clips left on document.body. */
-export function stopBellAudio() {
+/**
+ * Must run inside a real user-gesture call stack (pointerdown/touchstart).
+ * Primes an HTMLAudioElement so later unmuted play works on production domains.
+ */
+export async function armBellFromGesture() {
+  await unlockAudioFromGesture()
+  await preloadBell()
+  try {
+    if (!primedBell) {
+      primedBell = new Audio(bellSrc())
+      primedBell.preload = 'auto'
+      primedBell.playsInline = true
+      primedBell.loop = false
+    }
+    primedBell.muted = false
+    primedBell.volume = 0.001
+    primedBell.currentTime = 0
+    await primedBell.play()
+    primedBell.pause()
+    primedBell.currentTime = 0
+    primedBell.volume = 1
+    markAudioUnlocked()
+    return true
+  } catch {
+    markAudioUnlocked()
+    return false
+  }
+}
+
+/** Hard-stop active ring/warm elements. Keeps primed element + bellDue by default. */
+export function stopBellAudio({ clearDue = false, dropPrime = false } = {}) {
   silenceEl(bellWarm)
   silenceEl(bellRingEl)
   try {
@@ -84,19 +133,23 @@ export function stopBellAudio() {
     /* ignore */
   }
   try {
-    bellRingEl?.remove()
+    if (bellRingEl && bellRingEl !== primedBell) bellRingEl.remove?.()
   } catch {
     /* ignore */
   }
   bellWarm = null
   bellRingEl = null
-  bellDue = false
+  if (clearDue) bellDue = false
+  if (dropPrime) {
+    silenceEl(primedBell)
+    primedBell = null
+  }
 
-  // Sweep any leftover hidden bell videos/audio from earlier attempts.
   try {
     document.querySelectorAll('video, audio').forEach((el) => {
+      if (el === primedBell) return
       const src = el.currentSrc || el.src || ''
-      if (!src.includes('bell-sound')) return
+      if (!src.includes('bell-sound') && !(bellBlobUrl && src === bellBlobUrl)) return
       silenceEl(el)
       try {
         el.remove()
@@ -109,13 +162,11 @@ export function stopBellAudio() {
   }
 }
 
-/** Install once: any real user gesture unlocks audio (no UI). */
 export function installGestureAudioUnlock() {
   if (typeof window === 'undefined' || gestureArmed) return
   gestureArmed = true
   const arm = () => {
-    void unlockAudioFromGesture().then(() => {
-      markAudioUnlocked()
+    void armBellFromGesture().then(() => {
       if (bellDue && !bellPlayed) void ringTempleBell()
     })
   }
@@ -124,35 +175,31 @@ export function installGestureAudioUnlock() {
   window.addEventListener('keydown', arm, { capture: true, passive: true })
 }
 
-/** Stop orphan media when tab hides / page unloads. */
 export function installAudioLifecycleGuards() {
   if (typeof window === 'undefined' || stopInstalled) return
   stopInstalled = true
 
   const onHide = () => {
-    if (document.visibilityState === 'hidden') stopBellAudio()
+    if (document.visibilityState !== 'hidden') return
+    // Stop audible clips only — keep prime so return visits in-session can ring.
+    stopBellAudio({ clearDue: false, dropPrime: false })
   }
-  window.addEventListener('pagehide', stopBellAudio)
-  window.addEventListener('beforeunload', stopBellAudio)
+  window.addEventListener('pagehide', () => stopBellAudio({ clearDue: true, dropPrime: true }))
+  window.addEventListener('beforeunload', () => stopBellAudio({ clearDue: true, dropPrime: true }))
   document.addEventListener('visibilitychange', onHide)
 }
 
-/**
- * Short-lived muted warmer only during preloader (removed after ring / stop).
- */
 export function ensureBellWarm() {
   if (typeof document === 'undefined') return null
   if (bellWarm && document.body.contains(bellWarm)) return bellWarm
 
-  const v = document.createElement('video')
-  v.src = BELL_SRC
+  const v = document.createElement('audio')
+  v.src = bellSrc()
   v.preload = 'auto'
   v.muted = true
   v.loop = true
   v.playsInline = true
   v.setAttribute('playsinline', '')
-  v.setAttribute('webkit-playsinline', '')
-  v.autoplay = true
   v.style.cssText = 'display:none;width:0;height:0;position:fixed;pointer-events:none'
   document.body.appendChild(v)
   const kick = () => {
@@ -169,42 +216,21 @@ export function ensureBellWarm() {
 export async function ringTempleBell() {
   if (bellPlayed) return true
   bellDue = true
-  ensureBellWarm()
+  await preloadBell()
   await unlockAudioFromGesture()
 
-  try {
-    const v = document.createElement('video')
-    v.src = `${BELL_SRC}&r=${Date.now()}`
-    v.playsInline = true
-    v.preload = 'auto'
-    v.muted = true
-    v.loop = false
-    v.volume = 1
-    v.style.cssText = 'display:none;width:0;height:0;position:fixed;pointer-events:none'
-    document.body.appendChild(v)
-    bellRingEl = v
-
-    await new Promise((resolve) => {
-      if (v.readyState >= 2) {
-        resolve()
-        return
-      }
-      v.addEventListener('canplay', () => resolve(), { once: true })
-      window.setTimeout(resolve, 500)
-    })
-
-    await v.play()
-    await new Promise((r) => setTimeout(r, 40))
-    v.muted = false
-    if (v.paused) {
-      v.muted = false
-      await v.play()
-    }
-
-    if (!v.paused && !v.muted) {
+  // 1) Reuse gesture-primed element (works on production after any tap).
+  if (primedBell) {
+    try {
+      primedBell.muted = false
+      primedBell.volume = 1
+      primedBell.loop = false
+      primedBell.currentTime = 0
+      await primedBell.play()
       bellPlayed = true
+      bellRingEl = primedBell
       markAudioUnlocked()
-      // Warmer no longer needed once the real ring is playing.
+      // Only kill warmer — do NOT pause the playing primed clip.
       silenceEl(bellWarm)
       try {
         bellWarm?.remove()
@@ -212,39 +238,27 @@ export async function ringTempleBell() {
         /* ignore */
       }
       bellWarm = null
-
-      v.addEventListener('ended', () => {
-        silenceEl(v)
-        try {
-          v.remove()
-        } catch {
-          /* ignore */
-        }
-        if (bellRingEl === v) bellRingEl = null
+      primedBell.addEventListener('ended', () => {
+        if (bellRingEl === primedBell) bellRingEl = null
       }, { once: true })
       return true
-    }
-
-    silenceEl(v)
-    try {
-      v.remove()
     } catch {
-      /* ignore */
+      /* fall through */
     }
-    if (bellRingEl === v) bellRingEl = null
-  } catch {
-    /* fall through */
   }
 
+  // 2) Fresh Audio element (works when domain autoplay allows / after unlock).
   try {
-    const fresh = new Audio(BELL_SRC)
+    const fresh = new Audio(bellSrc())
     fresh.playsInline = true
     fresh.loop = false
     fresh.volume = 1
+    fresh.muted = false
     await fresh.play()
     bellPlayed = true
     markAudioUnlocked()
     bellRingEl = fresh
+    primedBell = fresh
     silenceEl(bellWarm)
     try {
       bellWarm?.remove()
@@ -258,12 +272,43 @@ export async function ringTempleBell() {
     }, { once: true })
     return true
   } catch {
-    return false
+    /* fall through */
   }
+
+  // 3) Muted start → unmute (helps some mobile browsers).
+  try {
+    const a = new Audio(bellSrc())
+    a.playsInline = true
+    a.loop = false
+    a.muted = true
+    a.volume = 1
+    await a.play()
+    a.muted = false
+    if (a.paused) await a.play()
+    if (!a.paused && !a.muted) {
+      bellPlayed = true
+      markAudioUnlocked()
+      bellRingEl = a
+      primedBell = a
+      silenceEl(bellWarm)
+      try {
+        bellWarm?.remove()
+      } catch {
+        /* ignore */
+      }
+      bellWarm = null
+      return true
+    }
+    silenceEl(a)
+  } catch {
+    /* ignore */
+  }
+
+  return false
 }
 
 export function resetBellForNextVisit() {
-  stopBellAudio()
+  stopBellAudio({ clearDue: true, dropPrime: true })
   bellPlayed = false
   bellDue = false
 }

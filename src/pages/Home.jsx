@@ -47,11 +47,11 @@ export default function Home() {
     el.play().catch(() => {})
     return () => {
       stopHomeSound()
-      stopBellAudio()
+      stopBellAudio({ clearDue: true, dropPrime: true })
     }
   }, [])
 
-  // Keep silent during preloader; clear any leftover bell warmer when intro ends.
+  // Keep silent during preloader; after intro only stop warmer/clips, keep unlock.
   useEffect(() => {
     if (!introDone) {
       const el = bgRef.current
@@ -59,7 +59,7 @@ export default function Home() {
       el.muted = true
       return
     }
-    stopBellAudio()
+    stopBellAudio({ clearDue: true, dropPrime: false })
   }, [introDone])
 
   // Preloader ends → unmute home bed. Pause when tab hidden / leaving Home.
@@ -97,7 +97,7 @@ export default function Home() {
     const onVisibility = () => {
       if (document.visibilityState === 'hidden') {
         stopHomeSound()
-        stopBellAudio()
+        stopBellAudio({ clearDue: false, dropPrime: false })
         return
       }
       void go()
@@ -117,7 +117,7 @@ export default function Home() {
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pagehide', stopHomeSound)
       stopHomeSound()
-      stopBellAudio()
+      stopBellAudio({ clearDue: true, dropPrime: true })
     }
   }, [introDone])
 
