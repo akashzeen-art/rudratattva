@@ -121,7 +121,7 @@ export default function CartPage() {
                     </div>
                   ) : null}
 
-                  {Number(item.unitPrice) > 0 ? (
+                  {Number(item.unitPrice) > 0 && Number(item.quantity) > 1 ? (
                     <p className="pd-cart-unit">
                       ₹{Number(item.unitPrice).toLocaleString('en-IN')} each
                     </p>

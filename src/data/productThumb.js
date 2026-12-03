@@ -4,6 +4,7 @@ import { getPujaProductImage } from './pujaImages'
 import { getYantraProductImage } from './yantraProductImages'
 import { getGemstoneProductImage } from './gemstoneProductImages'
 import { getIdolProductImage } from './idolProductImages'
+import { JAVA_RUDRAKSHA_CHILD_IMAGES } from './javaRudrakshaImages'
 
 const LOGO = '/images/gems-and-jewels-logo.png'
 
@@ -30,6 +31,10 @@ export function getProductThumb(slug = '', fallback = '') {
 
   const puja = getPujaProductImage(s)
   if (puja) return puja
+
+  // Prefer Java CDN product photos over older local branded stills.
+  const javaCdn = JAVA_RUDRAKSHA_CHILD_IMAGES[s]
+  if (javaCdn) return javaCdn
 
   const rudra = getRegularParentForProduct(s)
   if (isCatalogImageSrc(rudra?.img)) return rudra.img

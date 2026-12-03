@@ -295,7 +295,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "1 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/01-1-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/01_1_mukhi_java_rudraksha.jpg"
     },
     "k/2-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/two-mukhi-rudraksha-java-indonesia",
@@ -306,7 +306,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "2 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/02-2-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/02_2_mukhi_java_rudraksha.jpg"
     },
     "k/3-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/three-mukhi-rudraksha-java-indonesia",
@@ -317,7 +317,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "3 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/03-3-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/03_3_mukhi_java_rudraksha.jpg"
     },
     "k/4-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/four-mukhi-rudraksha-java-indonesia",
@@ -328,7 +328,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "4 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/04-4-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/04_4_mukhi_java_rudraksha.jpg"
     },
     "k/5-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/five-mukhi-rudraksha-java-indonesia",
@@ -339,7 +339,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "5 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/05-5-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/05_5_mukhi_java_rudraksha.jpg"
     },
     "k/6-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/six-mukhi-rudraksha-java-indonesia",
@@ -350,7 +350,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "6 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/06-6-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/06_6_mukhi_java_rudraksha.jpg"
     },
     "k/7-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/seven-mukhi-rudraksha-java-indonesia",
@@ -427,7 +427,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "13 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/13-13-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/7%20Mukhi%20Java%20Rudraksha.png"
     },
     "k/14-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/fourteen-mukhi-rudraksha-java-indonesia",
@@ -438,7 +438,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "14 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/14-14-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/08_8_mukhi_java_rudraksha.jpg"
     },
     "k/15-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/fifteen-mukhi-rudraksha-java-indonesia",
@@ -449,7 +449,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "15 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/15-15-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/09_9_mukhi_java_rudraksha.jpg"
     },
     "k/16-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/sixteen-mukhi-rudraksha-java-indonesia",
@@ -460,7 +460,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "16 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/16-16-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/10_10_mukhi_java_rudraksha.jpg"
     },
     "k/17-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/seventeen-mukhi-rudraksha-java-indonesia",
@@ -471,7 +471,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "17 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/17-17-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/11_11_mukhi_java_rudraksha.jpg"
     },
     "k/18-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/eighteen-mukhi-rudraksha-java-indonesia",
@@ -482,7 +482,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "18 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/18-18-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/12_12_mukhi_java_rudraksha.jpg"
     },
     "k/19-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/nineteen-mukhi-rudraksha-java-indonesia",
@@ -504,7 +504,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "20 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/20-20-mukhi-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/13_13_mukhi_java_rudraksha.jpg"
     },
     "k/21-mukhi-rudraksha-indonesia": {
       "productSlug": "buy/21-mukhi-from-java-indonesia-xvi",
@@ -526,7 +526,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Trijuti Java (Indonesia)",
-      "img": "/image/javarudrakhs/22-trijuti-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/14_14_mukhi_java_rudraksha.jpg"
     },
     "k/gauri-shankar-rudraksha-indonesia": {
       "productSlug": "buy/gauri-shankar-rudraksha-java-indonesia",
@@ -537,7 +537,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Gaurishankar Java (Indonesia)",
-      "img": "/image/javarudrakhs/23-gaurishankar-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/15_15_mukhi_java_rudraksha.jpg"
     },
     "k/ganesh-rudraksha-indonesia": {
       "productSlug": "buy/ganesh-rudraksha-java-indonesia",
@@ -548,7 +548,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Ganesh Java (Indonesia)",
-      "img": "/image/javarudrakhs/24-ganesh-java-rudraksha.jpg"
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/16_16_mukhi_java_rudraksha.jpg"
     },
     "k/garbh-gauri-rudraksha-indonesia": {
       "productSlug": "buy/garbh-gauri-rudraksha-java-indonesia",
@@ -1247,7 +1247,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "1 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/01-1-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/01_1_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/1-mukhi-rudraksha-indonesia"
     },
     "buy/two-mukhi-rudraksha-java-indonesia": {
@@ -1259,7 +1259,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "2 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/02-2-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/02_2_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/2-mukhi-rudraksha-indonesia"
     },
     "buy/three-mukhi-rudraksha-java-indonesia": {
@@ -1271,7 +1271,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "3 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/03-3-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/03_3_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/3-mukhi-rudraksha-indonesia"
     },
     "buy/four-mukhi-rudraksha-java-indonesia": {
@@ -1283,7 +1283,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "4 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/04-4-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/04_4_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/4-mukhi-rudraksha-indonesia"
     },
     "buy/five-mukhi-rudraksha-java-indonesia": {
@@ -1295,7 +1295,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "5 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/05-5-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/05_5_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/5-mukhi-rudraksha-indonesia"
     },
     "buy/six-mukhi-rudraksha-java-indonesia": {
@@ -1307,7 +1307,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "6 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/06-6-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/06_6_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/6-mukhi-rudraksha-indonesia"
     },
     "buy/seven-mukhi-rudraksha-java-indonesia": {
@@ -1391,7 +1391,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "13 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/13-13-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/7%20Mukhi%20Java%20Rudraksha.png",
       "categorySlug": "k/13-mukhi-rudraksha-indonesia"
     },
     "buy/fourteen-mukhi-rudraksha-java-indonesia": {
@@ -1403,7 +1403,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "14 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/14-14-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/08_8_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/14-mukhi-rudraksha-indonesia"
     },
     "buy/fifteen-mukhi-rudraksha-java-indonesia": {
@@ -1415,7 +1415,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "15 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/15-15-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/09_9_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/15-mukhi-rudraksha-indonesia"
     },
     "buy/sixteen-mukhi-rudraksha-java-indonesia": {
@@ -1427,7 +1427,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "16 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/16-16-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/10_10_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/16-mukhi-rudraksha-indonesia"
     },
     "buy/seventeen-mukhi-rudraksha-java-indonesia": {
@@ -1439,7 +1439,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "17 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/17-17-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/11_11_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/17-mukhi-rudraksha-indonesia"
     },
     "buy/eighteen-mukhi-rudraksha-java-indonesia": {
@@ -1451,7 +1451,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "18 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/18-18-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/12_12_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/18-mukhi-rudraksha-indonesia"
     },
     "buy/nineteen-mukhi-rudraksha-java-indonesia": {
@@ -1475,7 +1475,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "20 Mukhi Java (Indonesia)",
-      "img": "/image/javarudrakhs/20-20-mukhi-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/13_13_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/20-mukhi-rudraksha-indonesia"
     },
     "buy/21-mukhi-from-java-indonesia-xvi": {
@@ -1499,7 +1499,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Trijuti Java (Indonesia)",
-      "img": "/image/javarudrakhs/22-trijuti-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/14_14_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/trijuti-rudraksha-indonesia"
     },
     "buy/gauri-shankar-rudraksha-java-indonesia": {
@@ -1511,7 +1511,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Gaurishankar Java (Indonesia)",
-      "img": "/image/javarudrakhs/23-gaurishankar-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/15_15_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/gauri-shankar-rudraksha-indonesia"
     },
     "buy/ganesh-rudraksha-java-indonesia": {
@@ -1523,7 +1523,7 @@ const map = {
       "parentSlug": "p/rudraksha-1-mukhi-21-mukhi-java-indonesia",
       "parentLabel": "Java (Indonesian) Rudraksha",
       "categoryLabel": "Ganesh Java (Indonesia)",
-      "img": "/image/javarudrakhs/24-ganesh-java-rudraksha.jpg",
+      "img": "https://gems.b-cdn.net/Java%20(Indonesian)%20Rudraksha/16_16_mukhi_java_rudraksha.jpg",
       "categorySlug": "k/ganesh-rudraksha-indonesia"
     },
     "buy/garbh-gauri-rudraksha-java-indonesia": {
