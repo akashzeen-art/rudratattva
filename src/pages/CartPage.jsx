@@ -10,6 +10,7 @@ import { OPEN_BOX_DELIVERY_TEXT, showsOpenBoxDelivery } from '../data/openBoxDel
 import { CURATED_PUJA_BY_SLUG } from '../data/curatedPujas'
 import ShippingDetailsModal from '../components/ShippingDetailsModal'
 import BuyNowModal from '../components/BuyNowModal'
+import ShareProduct from '../components/ShareProduct'
 
 function canOfferEnergization(item) {
   if (CURATED_PUJA_BY_SLUG[item.slug]) return false
@@ -153,13 +154,16 @@ export default function CartPage() {
                   {lineTotal > 0 ? (
                     <p className="pd-cart-price">₹{lineTotal.toLocaleString('en-IN')}</p>
                   ) : null}
-                  <button
-                    type="button"
-                    className="pd-link-btn"
-                    onClick={() => removeItem(item.lineKey)}
-                  >
-                    Remove
-                  </button>
+                  <div className="pd-cart-side-actions">
+                    <ShareProduct slug={item.slug} title={item.name} />
+                    <button
+                      type="button"
+                      className="pd-link-btn"
+                      onClick={() => removeItem(item.lineKey)}
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
               </div>
 

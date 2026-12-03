@@ -51,21 +51,9 @@ export default function ContactUs() {
               </div>
             </div>
 
-            <div className="contact-row">
-              <span className="contact-icon" aria-hidden="true">📞</span>
-              <div>
-                <h3>Phone</h3>
-                <p>
-                  <a href="tel:+918929728030">+91 89297 28030</a>
-                </p>
-              </div>
-            </div>
           </div>
 
           <div className="contact-actions">
-            <a className="pd-btn pd-btn-solid" href="tel:+918929728030">
-              Click to call
-            </a>
             <a
               className="pd-btn pd-btn-whatsapp"
               href={whatsAppHref('I would like to know more about your products.')}

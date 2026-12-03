@@ -28,6 +28,11 @@ export function saveShippingAddress(data) {
     address: String(data?.address || '').trim(),
   }
   localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+  try {
+    window.dispatchEvent(new CustomEvent('rudra:shipping-updated', { detail: next }))
+  } catch {
+    /* ignore */
+  }
   return next
 }
 

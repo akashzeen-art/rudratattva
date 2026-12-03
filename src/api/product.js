@@ -106,6 +106,10 @@ function sanitizeProductHtml(html = '') {
     'Treatment',
     'Clarity',
     'Design',
+    'Available\\s*Quantity',
+    'Availability',
+    'No\\.?(?:\\s*of)?\\s*Pieces',
+    'Number\\s+of\\s+Pieces',
   ]
   for (const label of blockLabels) {
     // Label may be wrapped in strong/b/span; value often sits in a following sibling span.
@@ -153,6 +157,10 @@ function sanitizeProductHtml(html = '') {
   }
   out = out.replace(/\bDimension(?:s)?(?:\s+of\s+Box)?\s*:?\s*[^\n<]*/gi, '')
   out = out.replace(/\bWeight(?:\s+of\s+(?:the\s+)?Set)?\s*:?\s*[^\n<]*/gi, '')
+  out = out.replace(/\bAvailable\s*Quantity\s*:?\s*[^\n<]*/gi, '')
+  out = out.replace(/\bAvailability\s*:?\s*[^\n<]*/gi, '')
+  out = out.replace(/\bNo\.?\s*(?:of\s+)?Pieces\s*:?\s*[^\n<]*/gi, '')
+  out = out.replace(/\bNumber\s+of\s+Pieces\s*:?\s*[^\n<]*/gi, '')
   out = out.replace(/\b(?:Rudraksha\s+)?Bead\s*Size\s*:?\s*[^\n<]*/gi, '')
   out = out.replace(/\bNo(?:\s*umber)?\s+of\s+Beads\s*:?\s*[^\n<]*/gi, '')
   out = out.replace(/\bWhite\s+Sandal(?:\s+Bead\s+Size)?\s*:?\s*[^\n<]*/gi, '')
@@ -314,10 +322,18 @@ function stripFinishFromLabel(text = '') {
 function variantLabel(item) {
   const name = String(item.variant_name || item.name || '')
   const type = String(item.variant_type_name || '')
+  // Prefer explicit size in the full name (malas: "...-10 mm Metal-Bead Size")
+  // so we don't collapse 8/10/12 mm into a useless "Bead Size" label.
+  const sizeMatch = name.match(/(\d+(?:\.\d+)?\s*(?:inches?|inch|mm|cm)\b)/i)
+  if (
+    sizeMatch
+    && (/mm|bead\s*size|metal-?bead|size[-\s]?finish/i.test(`${type} ${name}`)
+      || FINISH_LABEL_RE.test(name))
+  ) {
+    return sizeMatch[1].replace(/\binch\b/i, 'inches')
+  }
   // Size-Finish variants: show size only (never "Copper Finish" / "Gold Finish")
   if (/size[-\s]?finish/i.test(type) || FINISH_LABEL_RE.test(name)) {
-    const sizeMatch = name.match(/(\d+(?:\.\d+)?\s*(?:inches?|inch|mm|cm)\b)/i)
-    if (sizeMatch) return sizeMatch[1].replace(/\binch\b/i, 'inches')
     const withoutFinish = stripFinishFromLabel(name)
     const dash = withoutFinish.lastIndexOf('-')
     if (dash > -1) {
@@ -509,6 +525,11 @@ export async function loadProductPage(slugValue) {
         ]
       }
       if (javaCdnImg) vImages = [{ src: javaCdnImg, alt: productName }]
+      // Malas / bracelets / Nepal regular map: never keep legacy CloudFront gallery
+      // on the auto-selected size variant (that was showing the old PDP photo).
+      if (isCatalogImageSrc(regularParent?.img)) {
+        vImages = [{ src: regularParent.img, alt: productName }]
+      }
       const variantPrice = parsePrice(item.display_price ?? item.selling_price ?? item.price)
       const typeName = String(item.variant_type_name || 'Variation')
         .replace(/size[-\s]?finish/i, 'Size')
@@ -547,14 +568,25 @@ export async function loadProductPage(slugValue) {
     const isSixBySix = (label = '') =>
       /(?:^|[^0-9])6\s*(?:inches?|inch|”|"|″|in)?\s*[x×]\s*6(?:\s*(?:inches?|inch|”|"|″|in))?/i
         .test(String(label))
-    const sixBySix = collapsedVariants.find(v => isSixBySix(v.label) || isSixBySix(v.name))
-    const onlyYantra = collapsedVariants.find(v => /only\s*yantra/i.test(String(v.label || v.name || '')))
-    const chosen = sixBySix || onlyYantra || collapsedVariants[0]
+    const isSixteenBySixteen = (label = '') =>
+      /(?:^|[^0-9])16\s*(?:inches?|inch|”|"|″|in)?\s*[x×]\s*16(?:\s*(?:inches?|inch|”|"|″|in))?/i
+        .test(String(label))
+    const withoutHuge = collapsedVariants.filter(
+      (v) => !isSixteenBySixteen(v.label) && !isSixteenBySixteen(v.name),
+    )
+    const pool = withoutHuge.length ? withoutHuge : collapsedVariants
+    const sixBySix = pool.find(v => isSixBySix(v.label) || isSixBySix(v.name))
+    const onlyYantra = pool.find(v => /only\s*yantra/i.test(String(v.label || v.name || '')))
+    const chosen = sixBySix || onlyYantra || pool[0]
     if (chosen) {
       variants = [{
         ...chosen,
-        label: sixBySix ? '6" x 6"' : chosen.label,
+        label: sixBySix || isSixBySix(chosen.label) || isSixBySix(chosen.name)
+          ? '6" x 6"'
+          : (isSixteenBySixteen(chosen.label) || isSixteenBySixteen(chosen.name) ? '6" x 6"' : chosen.label),
         typeName: 'Size',
+        // Never surface stock/qty copy from legacy catalogue variants.
+        descriptionHtml: sanitizeProductHtml(chosen.descriptionHtml || ''),
       }]
       autoSelectVariant = true
       hideVariantPicker = true
@@ -563,15 +595,12 @@ export async function loadProductPage(slugValue) {
       hideVariantPicker = true
     }
   } else if (isRudrakshaProduct) {
-    // Rudraksha: always 10 mm only — never show 8 mm / other sizes or circumference specs
+    // Rudraksha: always lock to 10 mm — never offer 8 / 12 mm or other bead sizes.
     const isTenMm = (label = '') => /(?:^|[^0-9.])10\s*mm\b/i.test(String(label))
-    const hasMmSizes = collapsedVariants.some(
-      v => /\d+(?:\.\d+)?\s*mm\b/i.test(String(v.label || ''))
-        || /\d+(?:\.\d+)?\s*mm\b/i.test(String(v.name || '')),
-    )
-    if (hasMmSizes) {
-      const tenMm = collapsedVariants.find(v => isTenMm(v.label) || isTenMm(v.name))
-        || collapsedVariants[0]
+    const tenMm = collapsedVariants.find(v => isTenMm(v.label) || isTenMm(v.name))
+      || collapsedVariants.find(v => /\b10\s*mm\b/i.test(String(v.name || '')))
+      || collapsedVariants[0]
+    if (tenMm) {
       variants = [{
         ...tenMm,
         label: '10 mm',
@@ -580,6 +609,8 @@ export async function loadProductPage(slugValue) {
         descriptionHtml: normalizeRudrakshaSizeCopy(tenMm.descriptionHtml || ''),
       }]
       autoSelectVariant = true
+      hideVariantPicker = true
+    } else {
       hideVariantPicker = true
     }
   }
@@ -695,6 +726,8 @@ export async function loadProductPage(slugValue) {
       price: isCleaning ? 0 : Number(item.price) || 0,
       image: isCleaning ? '' : (item.image || ''),
       description: brandify(isCleaning ? CLEANING_RECOMMENDATION_DESC : (item.description || '')),
+      // Info-only: do not treat as a selectable cart add-on / radio.
+      infoOnly: isCleaning,
     }
   })
 

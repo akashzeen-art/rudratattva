@@ -3,6 +3,7 @@ import { NavLink, Link, useNavigate } from 'react-router-dom'
 import { navLinks } from '../data/categories'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
+import { useAuth } from '../context/AuthContext'
 import { searchProductsByName } from '../api/productSearch'
 import { getProductThumb } from '../data/productThumb'
 import '../App.css'
@@ -103,6 +104,7 @@ export default function Navbar() {
   const inputRef = useRef(null)
   const { count } = useCart()
   const { count: wishCount } = useWishlist()
+  const { user, isLoggedIn } = useAuth()
 
   const close = () => setOpenDropdown(null)
 
@@ -242,6 +244,14 @@ export default function Navbar() {
           <Link to="/cart" className="nav-cart" aria-label="Cart">
             <i className="fa-solid fa-cart-shopping" />
             {count > 0 && <span className="nav-cart-count">{count}</span>}
+          </Link>
+          <Link
+            to="/account"
+            className={`nav-cart nav-account${isLoggedIn ? ' is-active' : ''}`}
+            aria-label={isLoggedIn ? 'My Account' : 'Sign in'}
+            title={isLoggedIn ? (user?.fullName || 'My Account') : 'My Account'}
+          >
+            <i className={`fa-${isLoggedIn ? 'solid' : 'regular'} fa-user`} />
           </Link>
           <div className="currency-btn currency-india" aria-label="India">
             <img src="/images/shared/india.svg" alt="India" />

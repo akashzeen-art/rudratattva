@@ -427,6 +427,40 @@
   transform-origin: left center;
 }
 
+/* Shown only if browser blocks autoplay; any tap also unlocks. */
+.ti-enter {
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  transform: translateX(-50%);
+  z-index: 30;
+  opacity: 0;
+  padding: 14px 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(10, 8, 0, 0.62);
+  color: #f0d78c;
+  font-family: var(--rt-font-brand, 'Cinzel', serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.3);
+  animation: tiEnterPulse 1.8s ease-in-out infinite;
+}
+
+.ti-enter:hover {
+  background: rgba(212, 175, 55, 0.16);
+  color: #ffe9a8;
+}
+
+@keyframes tiEnterPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.28); }
+  50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+}
+
 /* ── Skip button ── */
 .ti-skip {
   position: absolute;
@@ -466,6 +500,7 @@
 @media (max-width: 640px) {
   .ti-arch-wrap { width: 82vw; }
   .ti-skip      { bottom: 18px; right: 14px; }
+  .ti-enter     { bottom: 18%; font-size: 0.72rem; letter-spacing: 0.18em; padding: 12px 28px; }
   .ti-mantra    { display: none; }
 }
 

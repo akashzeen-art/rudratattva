@@ -32,15 +32,13 @@ export default function Footer() {
               <li><Link to="/contact-us">Contact Us</Link></li>
               <li><Link to="/terms-of-sale">Terms of Sale</Link></li>
               <li><Link to="/cart">Cart</Link></li>
+              <li><Link to="/account">My Account</Link></li>
             </ul>
           </div>
           <div className="footer-col">
             <h4>Reach Us</h4>
             <p className="footer-addr">
               Forte Digital Solutions LLP<br />
-              Call:{' '}
-              <a href="tel:+918929728030">+91 89297 28030</a>
-              <br />
               WhatsApp:{' '}
               <a
                 href={whatsAppHref()}

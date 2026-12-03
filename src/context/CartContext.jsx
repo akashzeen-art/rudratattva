@@ -155,6 +155,11 @@ export function CartProvider({ children }) {
 
   const clearCart = () => setItems([])
 
+  const replaceItems = (nextItems) => {
+    const list = Array.isArray(nextItems) ? nextItems : []
+    setItems(list.map(normalizeItem).filter(Boolean).filter((item) => item.unitPrice > 0))
+  }
+
   const updateEnergization = (lineKey, choice) => {
     const nextChoice = normalizeEnergyChoice(choice)
     if (!nextChoice) return
@@ -195,6 +200,7 @@ export function CartProvider({ children }) {
       updateEnergization,
       removeItem,
       clearCart,
+      replaceItems,
       count,
       subtotal,
     }),

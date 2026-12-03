@@ -757,7 +757,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "1 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/01-1-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/01_1_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/2-mukhi-rudraksha-mala": {
       "productSlug": "buy/2-mukhi-rudraksha-and-sandalwood-mala",
@@ -768,7 +768,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "2 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/02-2-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/02_2_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/3-mukhi-rudraksha-mala": {
       "productSlug": "buy/3-mukhi-rudraksha-silver-wire-mala",
@@ -779,7 +779,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "3 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/03-3-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/03_3_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/4-mukhi-rudraksha-mala": {
       "productSlug": "buy/4-mukhi-rudraksha-and-sandalwood-mala",
@@ -790,7 +790,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "4 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/04-4-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/04_4_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/5-mukhi-rudraksha-mala": {
       "productSlug": "buy/premium-5-mukhi-rudraksha-mala",
@@ -801,7 +801,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "5 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/05-5-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/05_5_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/6-mukhi-rudraksha-mala": {
       "productSlug": "buy/6-mukhi-rudraksha-silver-wire-mala",
@@ -812,7 +812,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "6 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/06-6-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/06_6_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/7-mukhi-rudraksha-mala": {
       "productSlug": "buy/7-mukhi-rudraksha-silver-wire-mala",
@@ -823,7 +823,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "7 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/07-7-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/07_7_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/8-mukhi-rudraksha-mala": {
       "productSlug": "buy/8-mukhi-rudraksha-and-sandalwood-mala",
@@ -834,7 +834,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "8 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/08-8-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/08_8_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/9-mukhi-rudraksha-mala": {
       "productSlug": "buy/9-mukhi-rudraksha-silver-wire-mala",
@@ -845,7 +845,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "9 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/09-9-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/09_9_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/10-mukhi-rudraksha-mala": {
       "productSlug": "buy/10-mukhi-rudraksha-silver-wire-mala",
@@ -856,7 +856,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "10 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/10-10-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/10_10_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/11-mukhi-rudraksha-mala": {
       "productSlug": "buy/11-mukhi-rudraksha-silver-wire-mala",
@@ -867,7 +867,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "11 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/11-11-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/11_11_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/12-mukhi-rudraksha-mala": {
       "productSlug": "buy/12-mukhi-rudraksha-silver-wire-mala",
@@ -878,7 +878,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "12 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/12-12-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/12_12_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/13-mukhi-rudraksha-mala": {
       "productSlug": "buy/13-mukhi-rudraksha-mala",
@@ -889,7 +889,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "13 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/13-13-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/13_13_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/14-mukhi-rudraksha-mala": {
       "productSlug": "buy/14-mukhi-rudraksha-mala",
@@ -900,7 +900,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "14 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/14-14-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/14_14_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/15-mukhi-rudraksha-mala": {
       "productSlug": "buy/15-mukhi-rudraksha-mala",
@@ -911,7 +911,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "15 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/15-15-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/15_15_Mukhi_Rudraksha_Mala.jpg"
     },
     "k/16-mukhi-rudraksha-mala": {
       "productSlug": "buy/16-mukhi-rudraksha-mala",
@@ -922,7 +922,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "16 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/16-16-mukhi-rudraksha-mala.jpg"
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/16_16_Mukhi_Rudraksha_Mala.jpg"
     }
   },
   "byProduct": {
@@ -1751,7 +1751,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "1 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/01-1-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/01_1_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/1-mukhi-rudraksha-mala"
     },
     "buy/2-mukhi-rudraksha-and-sandalwood-mala": {
@@ -1763,7 +1763,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "2 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/02-2-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/02_2_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/2-mukhi-rudraksha-mala"
     },
     "buy/3-mukhi-rudraksha-silver-wire-mala": {
@@ -1775,7 +1775,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "3 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/03-3-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/03_3_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/3-mukhi-rudraksha-mala"
     },
     "buy/4-mukhi-rudraksha-and-sandalwood-mala": {
@@ -1787,7 +1787,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "4 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/04-4-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/04_4_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/4-mukhi-rudraksha-mala"
     },
     "buy/premium-5-mukhi-rudraksha-mala": {
@@ -1799,7 +1799,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "5 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/05-5-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/05_5_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/5-mukhi-rudraksha-mala"
     },
     "buy/6-mukhi-rudraksha-silver-wire-mala": {
@@ -1811,7 +1811,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "6 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/06-6-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/06_6_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/6-mukhi-rudraksha-mala"
     },
     "buy/7-mukhi-rudraksha-silver-wire-mala": {
@@ -1823,7 +1823,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "7 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/07-7-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/07_7_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/7-mukhi-rudraksha-mala"
     },
     "buy/8-mukhi-rudraksha-and-sandalwood-mala": {
@@ -1835,7 +1835,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "8 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/08-8-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/08_8_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/8-mukhi-rudraksha-mala"
     },
     "buy/9-mukhi-rudraksha-silver-wire-mala": {
@@ -1847,7 +1847,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "9 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/09-9-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/09_9_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/9-mukhi-rudraksha-mala"
     },
     "buy/10-mukhi-rudraksha-silver-wire-mala": {
@@ -1859,7 +1859,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "10 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/10-10-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/10_10_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/10-mukhi-rudraksha-mala"
     },
     "buy/11-mukhi-rudraksha-silver-wire-mala": {
@@ -1871,7 +1871,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "11 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/11-11-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/11_11_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/11-mukhi-rudraksha-mala"
     },
     "buy/12-mukhi-rudraksha-silver-wire-mala": {
@@ -1883,7 +1883,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "12 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/12-12-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/12_12_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/12-mukhi-rudraksha-mala"
     },
     "buy/13-mukhi-rudraksha-mala": {
@@ -1895,7 +1895,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "13 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/13-13-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/13_13_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/13-mukhi-rudraksha-mala"
     },
     "buy/14-mukhi-rudraksha-mala": {
@@ -1907,7 +1907,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "14 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/14-14-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/14_14_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/14-mukhi-rudraksha-mala"
     },
     "buy/15-mukhi-rudraksha-mala": {
@@ -1919,7 +1919,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "15 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/15-15-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/15_15_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/15-mukhi-rudraksha-mala"
     },
     "buy/16-mukhi-rudraksha-mala": {
@@ -1931,7 +1931,7 @@ const map = {
       "parentSlug": "p/rudraksha-kantha-rudraksha-mala",
       "parentLabel": "Rudraksha Malas & Kanthas",
       "categoryLabel": "16 Mukhi Rudraksha Mala",
-      "img": "/image/rudrakshmalas/16-16-mukhi-rudraksha-mala.jpg",
+      "img": "https://gems.b-cdn.net/Rudraksha%20Malas/16_16_Mukhi_Rudraksha_Mala.jpg",
       "categorySlug": "k/16-mukhi-rudraksha-mala"
     }
   }

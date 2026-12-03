@@ -1,12 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import {
+  ensureBellWarm,
+  installGestureAudioUnlock,
+  markAudioUnlocked,
+  resetBellForNextVisit,
+  ringTempleBell,
+  unlockAudioFromGesture,
+} from '../audio/siteAudio'
 import './TempleIntro.css'
 
 const PARTICLES = Array.from({ length: 22 }, (_, i) => i)
 const MANTRAS = ['ॐ', 'श्री', 'ॐ नमः शिवाय', 'ॐ', 'श्री']
-const BELL_SRC = '/audio/bell-sound.mp3'
-/** Keep component mounted after overlay fades so the ring can finish. */
-const BELL_TAIL_MS = 3200
+const BELL_AT_MS = 3900
+const BELL_TAIL_MS = 2800
 
 export default function TempleIntro({ onComplete }) {
   const overlayRef = useRef(null)
@@ -22,158 +29,70 @@ export default function TempleIntro({ onComplete }) {
   const dividerRef = useRef(null)
   const glowRef = useRef(null)
   const shubhRef = useRef(null)
-  const bellRef = useRef(null)
   const tlRef = useRef(null)
-  const audioUnlockedRef = useRef(false)
-  const bellDueRef = useRef(false)
   const finishedRef = useRef(false)
-  const visibleRef = useRef(true)
-  const playBellRef = useRef(async () => false)
-  const unlockRef = useRef(async () => {})
+  const bellOkRef = useRef(false)
+  const retryRef = useRef(null)
   const [visible, setVisible] = useState(true)
-  visibleRef.current = visible
-
-  const stopBell = () => {
-    const bell = bellRef.current
-    if (!bell) return
-    try {
-      bell.pause()
-      bell.currentTime = 0
-    } catch {
-      /* ignore */
-    }
-  }
 
   const playBell = async () => {
-    const bell = bellRef.current
-    if (!bell) return false
-    bellDueRef.current = true
-    try {
-      bell.muted = false
-      bell.volume = 1
-      if (bell.readyState < 2) {
-        try {
-          bell.load()
-        } catch {
-          /* ignore */
-        }
+    if (bellOkRef.current || finishedRef.current) return true
+    const ok = await ringTempleBell()
+    if (ok) {
+      bellOkRef.current = true
+      if (retryRef.current) {
+        clearInterval(retryRef.current)
+        retryRef.current = null
       }
-      bell.currentTime = 0
-      await bell.play()
-      bellDueRef.current = false
-      audioUnlockedRef.current = true
-      return true
-    } catch {
-      // Autoplay policy: unmuted sound needs a user gesture. Keep due until unlock.
-      return false
     }
+    return ok
   }
-  playBellRef.current = playBell
 
-  const unlockAudioFromGesture = async () => {
-    const bell = bellRef.current
-    if (!bell) return
-
-    // Resume AudioContext when present (helps Chrome/Safari after gesture).
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext
-      if (AC) {
-        const ctx = new AC()
-        if (ctx.state === 'suspended') await ctx.resume()
-        const buf = ctx.createBuffer(1, 1, 22050)
-        const src = ctx.createBufferSource()
-        src.buffer = buf
-        src.connect(ctx.destination)
-        src.start(0)
-      }
-    } catch {
-      /* ignore */
-    }
-
-    audioUnlockedRef.current = true
-
-    if (bellDueRef.current) {
-      await playBellRef.current()
-      return
-    }
-
-    // Prime so the scheduled door-bell can play without another gesture.
-    try {
-      bell.muted = true
-      await bell.play()
-      bell.pause()
-      bell.currentTime = 0
-      bell.muted = false
-    } catch {
-      /* ignore */
-    }
-  }
-  unlockRef.current = unlockAudioFromGesture
-
-  // Own the Audio element for the whole TempleIntro lifetime (not tied to `visible`).
-  useEffect(() => {
-    const bell = new Audio()
-    bell.preload = 'auto'
-    // Cache-bust so a previously broken SPA HTML response for /audio/* is not reused.
-    bell.src = `${BELL_SRC}?v=2`
-    bell.playsInline = true
-    bell.muted = false
-    bell.volume = 1
-    bellRef.current = bell
-    try {
-      bell.load()
-    } catch {
-      /* ignore */
-    }
-
-    // Warm muted autoplay (allowed) so the later unmuted ring is more likely after a gesture.
-    const warm = async () => {
-      try {
-        bell.muted = true
-        await bell.play()
-        bell.pause()
-        bell.currentTime = 0
-        bell.muted = false
-      } catch {
-        try {
-          bell.muted = false
-        } catch {
-          /* ignore */
+  const startRetries = () => {
+    if (retryRef.current || bellOkRef.current) return
+    let n = 0
+    retryRef.current = window.setInterval(() => {
+      n += 1
+      void playBell().then((ok) => {
+        if (ok || n >= 30 || finishedRef.current) {
+          clearInterval(retryRef.current)
+          retryRef.current = null
         }
-      }
-    }
-    void warm()
+      })
+    }, 100)
+  }
 
-    const onGesture = () => {
-      void unlockRef.current()
-    }
-    window.addEventListener('pointerdown', onGesture, { capture: true })
-    window.addEventListener('keydown', onGesture, { capture: true })
-    window.addEventListener('touchstart', onGesture, { capture: true })
-
-    return () => {
-      window.removeEventListener('pointerdown', onGesture, { capture: true })
-      window.removeEventListener('keydown', onGesture, { capture: true })
-      window.removeEventListener('touchstart', onGesture, { capture: true })
-      try {
-        bell.pause()
-        bell.currentTime = 0
-      } catch {
-        /* ignore */
-      }
-      bellRef.current = null
-    }
-  }, [])
-
-  const finish = () => {
+  const finish = ({ waitForBell = true } = {}) => {
     if (finishedRef.current) return
     finishedRef.current = true
-    setVisible(false)
-    // Let the ring finish; only then tell Home to unmount this component.
+    if (retryRef.current) {
+      clearInterval(retryRef.current)
+      retryRef.current = null
+    }
+    const delay = waitForBell && bellOkRef.current ? BELL_TAIL_MS : 0
     window.setTimeout(() => {
+      setVisible(false)
       onComplete?.()
-    }, BELL_TAIL_MS)
+    }, delay)
   }
+
+  useEffect(() => {
+    installGestureAudioUnlock()
+    resetBellForNextVisit()
+    ensureBellWarm()
+  }, [])
+
+  // Exact 3.9s — uses persistent body-level video, not intro DOM.
+  useEffect(() => {
+    if (!visible) return undefined
+    const timer = window.setTimeout(() => {
+      void playBell().then((ok) => {
+        if (!ok) startRetries()
+      })
+    }, BELL_AT_MS)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible])
 
   useEffect(() => {
     if (!visible) return
@@ -208,35 +127,31 @@ export default function TempleIntro({ onComplete }) {
         repeat: -1,
         repeatRefresh: true,
       }, 0.2)
-      .to(skipRef.current, { opacity: 1, duration: 0.3 }, 0.4)
-      .to(progressRef.current, { scaleX: 1, duration: 5, ease: 'none' }, 0)
+      .to(skipRef.current, { opacity: 1, duration: 0.3 }, 0.35)
+      .to(progressRef.current, { scaleX: 1, duration: 5.4, ease: 'none' }, 0)
 
-      .call(() => {
-        void playBellRef.current()
-      }, null, 2)
-      .to(doorLRef.current, { rotateY: -108, duration: 0.9, ease: 'power2.inOut' }, 2)
-      .to(doorRRef.current, { rotateY: 108, duration: 0.9, ease: 'power2.inOut' }, 2)
-      .to(shubhRef.current, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 2.2)
-
+      .to(doorLRef.current, { rotateY: -108, duration: 0.9, ease: 'power2.inOut' }, 3.0)
+      .to(doorRRef.current, { rotateY: 108, duration: 0.9, ease: 'power2.inOut' }, 3.0)
+      .to(shubhRef.current, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 3.2)
       .fromTo(
         logoRef.current,
         { opacity: 0, y: 40, filter: 'blur(10px)' },
         { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, ease: 'power3.out' },
-        2.6,
+        3.4,
       )
-
-      .to(dividerRef.current, { opacity: 1, duration: 0.35 }, 3.1)
-
+      .to(dividerRef.current, { opacity: 1, duration: 0.35 }, 3.7)
+      .call(() => {
+        void playBell().then((ok) => {
+          if (!ok) startRetries()
+        })
+      }, null, 3.9)
       .fromTo(
         taglineRef.current,
         { opacity: 0, y: 14, letterSpacing: '0.6em' },
         { opacity: 1, y: 0, letterSpacing: '0.3em', duration: 0.5 },
-        3.3,
+        4.1,
       )
-
-      .to(mantrasRef.current, { opacity: 1, duration: 0.4 }, 3.6)
-      .to({}, { duration: 1.0 }, 3.8)
-
+      .to(mantrasRef.current, { opacity: 1, duration: 0.4 }, 4.3)
       .to(
         [
           logoRef.current,
@@ -248,32 +163,28 @@ export default function TempleIntro({ onComplete }) {
           shubhRef.current,
         ],
         { opacity: 0, y: -10, duration: 0.35, stagger: 0.04 },
-        4.8,
+        5.4,
       )
-
-      .to(overlayRef.current, { opacity: 0, duration: 0.4, ease: 'power2.in' }, 5.1)
-      .call(finish)
+      .to(overlayRef.current, { opacity: 0, duration: 0.35, ease: 'power2.in' }, 5.7)
+      .call(() => finish({ waitForBell: true }))
 
     return () => {
       tl.kill()
-      // Do not stopBell here — finish / unmount owns the audio tail.
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible])
 
-  const skip = (event) => {
+  const skip = async (event) => {
     event?.stopPropagation?.()
+    event?.preventDefault?.()
     tlRef.current?.kill()
-    void (async () => {
-      bellDueRef.current = true
-      await unlockRef.current()
-      await playBellRef.current()
-    })()
+    await unlockAudioFromGesture()
+    markAudioUnlocked()
     gsap.to(overlayRef.current, {
       opacity: 0,
-      duration: 0.35,
+      duration: 0.2,
       ease: 'power2.in',
-      onComplete: finish,
+      onComplete: () => finish({ waitForBell: false }),
     })
   }
 
@@ -285,15 +196,6 @@ export default function TempleIntro({ onComplete }) {
       className="ti-overlay"
       aria-label="Intro"
       role="presentation"
-      onPointerDown={() => {
-        void unlockRef.current()
-      }}
-      onTouchStart={() => {
-        void unlockRef.current()
-      }}
-      onKeyDown={() => {
-        void unlockRef.current()
-      }}
     >
       <div ref={glowRef} className="ti-glow" aria-hidden="true" />
 

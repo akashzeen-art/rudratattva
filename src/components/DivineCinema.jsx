@@ -11,6 +11,19 @@ gsap.registerPlugin(ScrollTrigger)
 const getNavHeight = () => document.querySelector('.navbar')?.offsetHeight || 0
 const pinStart = () => `top top+=${getNavHeight()}`
 
+/* Pin travel stays short so sections hand off without a long empty scroll.
+   Gateway uses pinSpacing:false so Rudraksha rises over it (no hero→card gap). */
+const worldPin = (el, { end = '+=36%', pinSpacing = true } = {}) => ({
+  trigger: el,
+  start: pinStart,
+  end,
+  pin: true,
+  pinSpacing,
+  scrub: 0.4,
+  anticipatePin: 1,
+  invalidateOnRefresh: true,
+})
+
 /* The yantra drifts to the left side on desktop; on phones it stays centred above the copy. */
 const isPhone = () => window.matchMedia('(max-width: 640px)').matches
 const yantraDrift = () => (isPhone() ? 0 : '-28vw')
@@ -48,24 +61,19 @@ function WorldGateway() {
     const ctx = gsap.context(() => {
       gsap.set(statsRef.current, { opacity: 0, y: 24 })
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ref.current,
-          start: pinStart,
-          end: '+=110%',
-          pin: true,
-          scrub: 0.6,
-        },
+        scrollTrigger: worldPin(ref.current, { end: '+=28%', pinSpacing: false }),
       })
       tl.to(pillarsRef.current, { scale: 1.18, y: -60, duration: 0.8 }, 0)
         .to(titleRef.current, { opacity: 0, duration: 0.2 }, 0.05)
         .to(doorLRef.current, { rotateY: -110, duration: 0.5, ease: 'power2.inOut' }, 0.15)
         .to(doorRRef.current, { rotateY:  110, duration: 0.5, ease: 'power2.inOut' }, 0.15)
+      // Stagger in all 5 stats (incl. Blessed Yantra) with time to read before fade.
       statsRef.current.forEach((el, i) => {
         if (!el) return
-        tl.to(el, { opacity: 1, y: 0, duration: 0.1 }, 0.42 + i * 0.08)
+        tl.to(el, { opacity: 1, y: 0, duration: 0.12 }, 0.35 + i * 0.07)
       })
-      tl.to(statsRef.current, { opacity: 0, duration: 0.08 }, 0.84)
-        .to(ref.current, { opacity: 0, duration: 0.12 }, 0.88)
+      tl.to(statsRef.current, { opacity: 0, duration: 0.12 }, 1.05)
+        .to(pillarsRef.current, { opacity: 0.25, duration: 0.15 }, 1.1)
     }, ref)
     return () => ctx.revert()
   }, [])
@@ -147,13 +155,7 @@ function WorldRudraksha() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ref.current,
-          start: pinStart,
-          end: '+=110%',
-          pin: true,
-          scrub: 0.6,
-        },
+        scrollTrigger: worldPin(ref.current),
       })
 
       // Phase 1 — each bead rolls in one by one (0 → 0.55)
@@ -175,10 +177,6 @@ function WorldRudraksha() {
 
       // Phase 2 — copy slides in from right (0.55)
       tl.to(copyRef.current, { opacity: 1, x: 0, duration: 0.3 }, 0.55)
-
-      // Phase 3 — hold (0.85 → 0.88)
-      // Phase 4 — fade out (0.88)
-      tl.to(ref.current, { opacity: 0, duration: 0.12 }, 0.88)
     }, ref)
     return () => ctx.revert()
   }, [])
@@ -237,13 +235,7 @@ function WorldGemstones() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ref.current,
-          start: pinStart,
-          end: '+=110%',
-          pin: true,
-          scrub: 0.6,
-        },
+        scrollTrigger: worldPin(ref.current),
       })
 
       tl.fromTo(gem1Ref.current, { x: 300, opacity: 0, rotateY: 45 }, { x: 0, opacity: 1, rotateY: 0, duration: 0.35 }, 0)
@@ -252,10 +244,7 @@ function WorldGemstones() {
         .to(crystalsRef.current, { opacity: 1, scale: 1, duration: 0.3 }, 0.1)
         .to(copyRef.current, { opacity: 1, y: 0, duration: 0.3 }, 0.35)
         .to([gem1Ref.current, gem2Ref.current, gem3Ref.current], { scale: 1.08, duration: 0.2 }, 0.5)
-        // hold
         .to({}, { duration: 0.3 }, 0.6)
-        // fade out
-        .to(ref.current, { opacity: 0, duration: 0.1 }, 0.9)
     }, ref)
     return () => ctx.revert()
   }, [])
@@ -322,13 +311,7 @@ function WorldYantra() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ref.current,
-          start: pinStart,
-          end: '+=110%',
-          pin: true,
-          scrub: 0.6,
-        },
+        scrollTrigger: worldPin(ref.current),
       })
 
       // Phase 1: yantra appears center, spins in, rings expand
@@ -351,9 +334,6 @@ function WorldYantra() {
 
       // Phase 5: hold
       tl.to({}, { duration: 0.3 }, 0.7)
-
-      // Phase 6: fade out
-      tl.to(ref.current, { opacity: 0, duration: 0.1 }, 0.9)
     }, ref)
     return () => ctx.revert()
   }, [])
@@ -403,23 +383,14 @@ function WorldIdols() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ref.current,
-          start: pinStart,
-          end: '+=110%',
-          pin: true,
-          scrub: 0.6,
-        },
+        scrollTrigger: worldPin(ref.current),
       })
 
       tl.fromTo(pedestalRef.current, { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 0)
         .fromTo(idolRef.current, { y: 200, opacity: 0, scale: 0.7 }, { y: 0, opacity: 1, scale: 1, duration: 0.3 }, 0.08)
         .to(copyRef.current, { opacity: 1, x: 0, duration: 0.25 }, 0.2)
         .to(idolRef.current, { rotateY: 15, duration: 0.2 }, 0.35)
-        // hold — long pause so user can read
         .to({}, { duration: 0.45 }, 0.45)
-        // fade out
-        .to(ref.current, { opacity: 0, duration: 0.1 }, 0.9)
     }, ref)
     return () => ctx.revert()
   }, [])
@@ -477,13 +448,7 @@ function WorldPuja() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ref.current,
-          start: pinStart,
-          end: '+=110%',
-          pin: true,
-          scrub: 0.6,
-        },
+        scrollTrigger: worldPin(ref.current),
       })
 
       gsap.set(thaliRef.current, { xPercent: -50, yPercent: -50 })
@@ -491,14 +456,9 @@ function WorldPuja() {
       tl.fromTo(thaliRef.current, { scale: 0.6, opacity: 0, y: 60 }, { scale: 1, opacity: 1, y: 0, duration: 0.35 }, 0)
         .to(smokeRef.current, { opacity: 0.7, y: -40, duration: 0.35 }, 0.1)
         .to(petalsRef.current, { opacity: 1, duration: 0.25 }, 0.2)
-        // thali drifts right slowly
         .to(thaliRef.current, { x: thaliDrift, y: -20, duration: 0.35, ease: 'power1.inOut' }, 0.38)
-        // copy slides in from left
         .to(copyRef.current, { opacity: 1, x: 0, duration: 0.3, ease: 'power2.out' }, 0.5)
-        // hold
         .to({}, { duration: 0.3 }, 0.6)
-        // fade out
-        .to(ref.current, { opacity: 0, duration: 0.1 }, 0.9)
     }, ref)
     return () => ctx.revert()
   }, [])

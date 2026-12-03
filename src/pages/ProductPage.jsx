@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import BuyNowModal from '../components/BuyNowModal'
 import ShippingDetailsModal from '../components/ShippingDetailsModal'
+import ShareProduct from '../components/ShareProduct'
 import { CURATED_PUJA_BY_SLUG, PUJA_PRICE_OVERRIDES } from '../data/curatedPujas'
 import { getRudrakshaFixedPrice } from '../data/rudrakshaRegular'
 import { getIdolFixedPrice } from '../data/idolFixedPrices'
@@ -69,8 +70,11 @@ export default function ProductPage() {
         setState({ loading: false, error: '', product })
         setActiveImage(0)
         setQty(1)
-        // Leave unset so shoppers can pick Energised on the cart if they skip here
-        setEnergyId(null)
+        const defaultEnergy =
+          product.energization.find((e) => /energized/i.test(String(e.name || '')))
+          || product.energization[0]
+          || null
+        setEnergyId(defaultEnergy?.id ?? null)
         setCertId(product.certification[0]?.id ?? null)
         setVariantId(product.autoSelectVariant ? product.variants[0]?.id ?? null : null)
         setBundleIds([])
@@ -105,7 +109,7 @@ export default function ProductPage() {
   )
 
   const selectedBundles = useMemo(
-    () => (product?.bundles || []).filter(b => bundleIds.includes(b.id)),
+    () => (product?.bundles || []).filter(b => !b.infoOnly && bundleIds.includes(b.id)),
     [product, bundleIds]
   )
 
@@ -292,38 +296,25 @@ export default function ProductPage() {
 
             {galleryImages.length > 1 && (
               <div className="pd-thumbs">
-                <button
-                  type="button"
-                  className="pd-thumb-nav"
-                  disabled={activeImage <= 0}
-                  onClick={() => setActiveImage(i => Math.max(0, i - 1))}
-                  aria-label="Previous image"
-                >
-                  <i className="fa-solid fa-angle-left" />
-                </button>
                 <div className="pd-thumb-track">
-                  <button
-                    type="button"
-                    className="pd-thumb active"
-                    aria-current="true"
-                  >
-                    <img
-                      src={currentImage?.src}
-                      alt={currentImage?.alt || product.name}
-                      loading="lazy"
-                      onError={e => { e.target.src = '/images/gems-and-jewels-logo.png' }}
-                    />
-                  </button>
+                  {galleryImages.map((img, i) => (
+                    <button
+                      type="button"
+                      key={`${img.src}-${i}`}
+                      className={`pd-thumb${activeImage === i ? ' active' : ''}`}
+                      aria-current={activeImage === i ? 'true' : undefined}
+                      aria-label={`Image ${i + 1}`}
+                      onClick={() => setActiveImage(i)}
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.alt || product.name}
+                        loading="lazy"
+                        onError={e => { e.target.src = '/images/gems-and-jewels-logo.png' }}
+                      />
+                    </button>
+                  ))}
                 </div>
-                <button
-                  type="button"
-                  className="pd-thumb-nav"
-                  disabled={activeImage >= galleryImages.length - 1}
-                  onClick={() => setActiveImage(i => Math.min(galleryImages.length - 1, i + 1))}
-                  aria-label="Next image"
-                >
-                  <i className="fa-solid fa-angle-right" />
-                </button>
               </div>
             )}
           </div>
@@ -331,22 +322,25 @@ export default function ProductPage() {
           <div className="pd-info">
             <div className="pd-title-row">
               <h1 className="pd-name">{product.name}</h1>
-              <button
-                type="button"
-                className="pd-wish"
-                aria-label={isWishlisted(product.slug) ? 'Remove from wishlist' : 'Save to wishlist'}
-                onClick={() => {
-                  const saved = toggleWishlist({
-                    slug: product.slug,
-                    name: product.name,
-                    code: hideProductCode ? '' : product.code,
-                    image: galleryImages[0]?.src || product.images[0]?.src || '',
-                  })
-                  showToast(saved ? 'Saved to wishlist' : 'Removed from wishlist')
-                }}
-              >
-                <i className={isWishlisted(product.slug) ? 'fa-solid fa-heart' : 'fa-regular fa-heart'} />
-              </button>
+              <div className="pd-title-actions">
+                <ShareProduct slug={product.slug} title={product.name} variant="icon" />
+                <button
+                  type="button"
+                  className="pd-wish"
+                  aria-label={isWishlisted(product.slug) ? 'Remove from wishlist' : 'Save to wishlist'}
+                  onClick={() => {
+                    const saved = toggleWishlist({
+                      slug: product.slug,
+                      name: product.name,
+                      code: hideProductCode ? '' : product.code,
+                      image: galleryImages[0]?.src || product.images[0]?.src || '',
+                    })
+                    showToast(saved ? 'Saved to wishlist' : 'Removed from wishlist')
+                  }}
+                >
+                  <i className={isWishlisted(product.slug) ? 'fa-solid fa-heart' : 'fa-regular fa-heart'} />
+                </button>
+              </div>
             </div>
 
             {product.onDemand ? <p className="pd-on-demand">On Demand</p> : null}
@@ -424,23 +418,32 @@ export default function ProductPage() {
             )}
 
             {product.bundles.map(bundle => (
-              <div className="pd-block" key={bundle.id}>
-                <p className="pd-selection-heading">Add: {bundle.name}</p>
-                <button
-                  type="button"
-                  className={`pd-bundle${bundle.image ? '' : ' pd-bundle--no-img'}${bundleIds.includes(bundle.id) ? ' active' : ''}`}
-                  onClick={() => toggleBundle(bundle.id)}
-                >
-                  <span className="pd-wear-marker" />
-                  {bundle.image ? (
-                    <img src={bundle.image} alt={bundle.name} loading="lazy" />
+              bundle.infoOnly ? (
+                <div className="pd-block pd-cleaning-info" key={bundle.id}>
+                  <p className="pd-selection-heading">{bundle.name}</p>
+                  {bundle.description ? (
+                    <p className="pd-cleaning-copy">{bundle.description}</p>
                   ) : null}
-                  <div>
-                    <p className="pd-design-name">{bundle.name}</p>
-                    {bundle.description && <p className="pd-bundle-desc">{bundle.description}</p>}
-                  </div>
-                </button>
-              </div>
+                </div>
+              ) : (
+                <div className="pd-block" key={bundle.id}>
+                  <p className="pd-selection-heading">Add: {bundle.name}</p>
+                  <button
+                    type="button"
+                    className={`pd-bundle${bundle.image ? '' : ' pd-bundle--no-img'}${bundleIds.includes(bundle.id) ? ' active' : ''}`}
+                    onClick={() => toggleBundle(bundle.id)}
+                  >
+                    <span className="pd-wear-marker" />
+                    {bundle.image ? (
+                      <img src={bundle.image} alt={bundle.name} loading="lazy" />
+                    ) : null}
+                    <div>
+                      <p className="pd-design-name">{bundle.name}</p>
+                      {bundle.description && <p className="pd-bundle-desc">{bundle.description}</p>}
+                    </div>
+                  </button>
+                </div>
+              )
             ))}
 
             {product.certification.length > 0 && (

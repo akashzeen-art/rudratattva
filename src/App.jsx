@@ -7,9 +7,11 @@ import ScrollToTop from './components/ScrollToTop'
 import LegacyLinkGuard from './components/LegacyLinkGuard'
 import { CartProvider } from './context/CartContext'
 import { WishlistProvider } from './context/WishlistContext'
+import { AuthProvider } from './context/AuthContext'
 import Home from './pages/Home'
 import CartPage from './pages/CartPage'
 import WishlistPage from './pages/WishlistPage'
+import AccountPage from './pages/AccountPage'
 import CatalogPage, { MainCategoryPage } from './pages/CatalogPage'
 import ProductPage from './pages/ProductPage'
 import Consultation from './pages/Consultation'
@@ -21,6 +23,7 @@ export default function App() {
     <BrowserRouter>
       <CartProvider>
       <WishlistProvider>
+      <AuthProvider>
         <ScrollToTop />
         <LegacyLinkGuard />
         <Navbar />
@@ -28,6 +31,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/account" element={<AccountPage />} />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/terms-of-sale" element={<TermsOfSale />} />
           <Route path="/privacy-policy" element={<Navigate to="/terms-of-sale" replace />} />
@@ -57,6 +61,7 @@ export default function App() {
         </Routes>
         <Footer />
         <WhatsAppFab />
+      </AuthProvider>
       </WishlistProvider>
       </CartProvider>
     </BrowserRouter>

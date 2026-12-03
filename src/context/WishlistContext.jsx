@@ -100,6 +100,19 @@ export function WishlistProvider({ children }) {
 
   const clearWishlist = () => setItems([])
 
+  const replaceItems = (nextItems) => {
+    const list = Array.isArray(nextItems) ? nextItems : []
+    const seen = new Set()
+    const out = []
+    for (const entry of list) {
+      const item = normalizeItem(entry)
+      if (!item || seen.has(item.key)) continue
+      seen.add(item.key)
+      out.push(item)
+    }
+    setItems(out)
+  }
+
   const count = useMemo(() => items.length, [items])
 
   const value = {
@@ -110,6 +123,7 @@ export function WishlistProvider({ children }) {
     removeItem,
     toggleItem,
     clearWishlist,
+    replaceItems,
   }
 
   return <WishlistContext.Provider value={value}>{children}</WishlistContext.Provider>
