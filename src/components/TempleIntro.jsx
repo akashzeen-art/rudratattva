@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import { notifyPreloaderComplete } from '../audio/preloaderGate'
 import {
   clearBellDue,
   ensureBellWarm,
@@ -77,12 +78,16 @@ export default function TempleIntro({ onComplete }) {
       // Never leave a pending ring — clicks inside the site must stay silent.
       clearBellDue()
       stopBellAudio({ clearDue: true, dropPrime: false })
+      // Announce preloader done → HomeAmbientAudio starts bed (myastrosutra pattern).
+      notifyPreloaderComplete()
       setVisible(false)
       onComplete?.()
     }, delay)
   }
 
   useEffect(() => {
+    // Fresh intro visit — ambient must wait for this run's notifyPreloaderComplete.
+    if (typeof window !== 'undefined') window.__preloaderComplete = false
     installGestureAudioUnlock()
     resetBellForNextVisit()
     startedAtRef.current = performance.now()
