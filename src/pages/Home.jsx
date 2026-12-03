@@ -9,41 +9,67 @@ import {
 } from '../audio/siteAudio'
 import './Home.css'
 
-const BG_AUDIO_SRC = 'https://vz-14f80ac3-42d.b-cdn.net/3a21d632-f976-422c-b91d-000c3278872e/play_720p.mp4'
+/** Home-page only ambient bed (Bunny CDN). */
+const HOME_BG_AUDIO =
+  'https://vz-14f80ac3-42d.b-cdn.net/3a21d632-f976-422c-b91d-000c3278872e/play_720p.mp4'
+
+const BG_VOLUME = 0.18
 
 export default function Home() {
   const [introDone, setIntroDone] = useState(false)
   const bgRef = useRef(null)
+  const playingRef = useRef(false)
+
+  const isBgAudible = () => {
+    const el = bgRef.current
+    return Boolean(el && !el.paused && !el.muted && el.volume > 0)
+  }
 
   const startHomeSound = async () => {
     const el = bgRef.current
     if (!el) return false
-    try {
-      el.muted = false
-      el.volume = 0.18
-      await el.play()
+    if (isBgAudible()) {
+      playingRef.current = true
       return true
+    }
+    try {
+      if (!el.src.includes('3a21d632-f976-422c-b91d-000c3278872e')) {
+        el.src = HOME_BG_AUDIO
+      }
+      el.loop = true
+      el.muted = false
+      el.volume = BG_VOLUME
+      await el.play()
+      const ok = !el.paused && !el.muted
+      playingRef.current = ok
+      return ok
     } catch {
+      playingRef.current = false
       return false
     }
   }
 
   const stopHomeSound = () => {
     const el = bgRef.current
+    playingRef.current = false
     if (!el) return
     try {
       el.pause()
       el.muted = true
       el.currentTime = 0
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
   }
 
-  // Always mount muted bed on Home (allowed without gesture).
+  // Mount muted bed while on Home (autoplay-safe). Cleanup stops it on leave.
   useEffect(() => {
     const el = bgRef.current
-    if (!el) return
+    if (!el) return undefined
+    el.src = HOME_BG_AUDIO
     el.muted = true
-    el.volume = 0.18
+    el.volume = BG_VOLUME
+    el.loop = true
     el.play().catch(() => {})
     return () => {
       stopHomeSound()
@@ -51,60 +77,77 @@ export default function Home() {
     }
   }, [])
 
-  // Keep silent during preloader; after intro only stop warmer/clips, keep unlock.
+  // Stay muted through preloader; clear any leftover bell when intro ends.
   useEffect(() => {
     if (!introDone) {
       const el = bgRef.current
-      if (!el) return
-      el.muted = true
+      if (el) el.muted = true
       return
     }
     stopBellAudio({ clearDue: true, dropPrime: false })
   }, [introDone])
 
-  // Preloader ends → unmute home bed. Pause when tab hidden / leaving Home.
+  // After intro: unmute home bed once. No per-click restart / blip.
   useEffect(() => {
-    if (!introDone) return
+    if (!introDone) return undefined
     let stopped = false
+    let gestureBound = false
+
+    const detachGesture = () => {
+      if (!gestureBound) return
+      gestureBound = false
+      window.removeEventListener('pointerdown', onGesture, true)
+      window.removeEventListener('keydown', onGesture, true)
+    }
 
     const go = async () => {
-      if (stopped || document.visibilityState === 'hidden') return
-      const ok = await startHomeSound()
-      if (ok || stopped) return
+      if (stopped || document.visibilityState === 'hidden') return false
+      if (playingRef.current && isBgAudible()) {
+        detachGesture()
+        return true
+      }
+      let ok = await startHomeSound()
+      if (ok || stopped) {
+        if (ok) detachGesture()
+        return ok
+      }
       if (!isAudioUnlocked()) await unlockAudioFromGesture()
-      await startHomeSound()
+      ok = await startHomeSound()
+      if (ok) detachGesture()
+      return ok
     }
 
     void go()
     const off = onAudioUnlocked(() => {
       void go()
     })
-    const timers = [0, 120, 400, 900, 1800].map((ms) =>
+    const timers = [0, 150, 400, 900, 1800, 3200].map((ms) =>
       window.setTimeout(() => {
         void go()
       }, ms),
     )
 
-    const onGesture = () => {
-      void unlockAudioFromGesture()
-        .then(() => go())
-        .then((ok) => {
-          if (!ok) return
-          window.removeEventListener('pointerdown', onGesture, { capture: true })
-          window.removeEventListener('keydown', onGesture, { capture: true })
-        })
+    function onGesture() {
+      // Only used if autoplay blocked — unlock silently then start bed once.
+      if (playingRef.current && isBgAudible()) {
+        detachGesture()
+        return
+      }
+      void unlockAudioFromGesture().then(() => go())
     }
+
+    gestureBound = true
+    window.addEventListener('pointerdown', onGesture, true)
+    window.addEventListener('keydown', onGesture, true)
+
     const onVisibility = () => {
       if (document.visibilityState === 'hidden') {
         stopHomeSound()
-        stopBellAudio({ clearDue: false, dropPrime: false })
         return
       }
       void go()
     }
 
-    window.addEventListener('pointerdown', onGesture, { capture: true })
-    window.addEventListener('keydown', onGesture, { capture: true })
     document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pagehide', stopHomeSound)
 
@@ -112,12 +155,10 @@ export default function Home() {
       stopped = true
       off()
       timers.forEach(clearTimeout)
-      window.removeEventListener('pointerdown', onGesture, { capture: true })
-      window.removeEventListener('keydown', onGesture, { capture: true })
+      detachGesture()
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pagehide', stopHomeSound)
       stopHomeSound()
-      stopBellAudio({ clearDue: true, dropPrime: true })
     }
   }, [introDone])
 
@@ -133,14 +174,20 @@ export default function Home() {
       <DivineCinema />
       <video
         ref={bgRef}
-        src={BG_AUDIO_SRC}
+        src={HOME_BG_AUDIO}
         preload="auto"
         loop
         muted
         playsInline
         autoPlay
         aria-hidden="true"
-        style={{ display: 'none', width: 0, height: 0, position: 'absolute', pointerEvents: 'none' }}
+        style={{
+          display: 'none',
+          width: 0,
+          height: 0,
+          position: 'absolute',
+          pointerEvents: 'none',
+        }}
       />
     </main>
   )
