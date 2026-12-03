@@ -39,6 +39,15 @@ export default function Footer() {
               Forte Digital Solutions LLP<br />
               Call:{' '}
               <a href="tel:+918929728030">+91 89297 28030</a>
+              <br />
+              WhatsApp:{' '}
+              <a
+                href="https://api.whatsapp.com/send?phone=918929730856"
+                target="_blank"
+                rel="noreferrer"
+              >
+                +91 89297 30856
+              </a>
             </p>
           </div>
         </div>

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import './App.css'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import WhatsAppFab from './components/WhatsAppFab'
 import ScrollToTop from './components/ScrollToTop'
 import LegacyLinkGuard from './components/LegacyLinkGuard'
 import { CartProvider } from './context/CartContext'
@@ -55,6 +56,7 @@ export default function App() {
           <Route path="/pujas/:rest" element={<Navigate to="/pujas" replace />} />
         </Routes>
         <Footer />
+        <WhatsAppFab />
       </WishlistProvider>
       </CartProvider>
     </BrowserRouter>

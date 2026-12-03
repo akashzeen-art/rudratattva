@@ -54,39 +54,6 @@ export function readCallMobile() {
 }
 
 /**
- * POST /api/astro/save-call?customer=&portalId=&otp=
- * Registers the customer for talk time (query params only, no body).
- * otp=false when starting; otp=true after the user is verified / continues.
- */
-export async function saveCallCustomer({
-  mobile,
-  portalId = DEFAULT_CALL_DATA_PORTAL_ID,
-  otp = true,
-} = {}) {
-  const msisdn = normalizeMobile(mobile)
-  if (!msisdn) throw new Error('Mobile number required')
-  const pid = portalId == null || portalId === '' ? DEFAULT_CALL_DATA_PORTAL_ID : portalId
-
-  const url =
-    `${ASTRO_API_BASE}astro/save-call`
-    + `?customer=${encodeURIComponent(msisdn)}`
-    + `&portalId=${encodeURIComponent(pid)}`
-    + `&otp=${otp ? 'true' : 'false'}`
-
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { Accept: 'application/json' },
-    mode: 'cors',
-    credentials: 'omit',
-  })
-  if (!res.ok) {
-    throw new Error(`Unable to register for talk time (${res.status})`)
-  }
-  const data = await res.json().catch(() => null)
-  return { ok: true, raw: data }
-}
-
-/**
  * GET /api/astro/call-data?msisdn={mobile}
  * 404 → no balance record.
  * subscribed=false with remainingSecs=0 → subscription gate.

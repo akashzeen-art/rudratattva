@@ -24,6 +24,8 @@ export default function BuyNowModal({
   open,
   productName = '',
   productAmount = 0,
+  initialMobile = '',
+  shipping = null,
   onClose,
   onComplete,
 }) {
@@ -59,10 +61,10 @@ export default function BuyNowModal({
   }, [productPlan, apiPlans])
 
   useEffect(() => {
-    if (!open) return
-    setStep('mobile')
-    setMobile('')
-    setLoading(false)
+    if (!open) return undefined
+
+    const seedMobile = normalizeMobile(initialMobile || shipping?.mobile || '')
+    setMobile(seedMobile)
     setError('')
     setPortalId(PAYMENT_PORTAL_ID)
     setClickId('')
@@ -70,7 +72,48 @@ export default function BuyNowModal({
     setCurrency('INR')
     setPgName('')
     setSelectedPlanKey('')
-  }, [open, productAmount])
+
+    if (!isValidMobile(seedMobile)) {
+      setStep('mobile')
+      setLoading(false)
+      return undefined
+    }
+
+    // Shipping already collected the number — go straight to payment plans.
+    let cancelled = false
+    setStep('plans')
+    setLoading(true)
+    ;(async () => {
+      const nextClickId = createClickId()
+      try {
+        const portal = await fetchPaymentPortal({
+          portalId: PAYMENT_PORTAL_ID,
+          clickId: nextClickId,
+        })
+        if (cancelled) return
+        setPortalId(portal.portalId)
+        setClickId(portal.clickId)
+        setApiPlans(portal.plans)
+        setCurrency(portal.currencyCode || 'INR')
+        setPgName(portal.pgName || portal.portalName || '')
+        const merged = []
+        if (productPlan) merged.push(productPlan)
+        merged.push(...portal.plans)
+        setSelectedPlanKey(merged[0]?.key || '')
+        if (!merged.length) {
+          setError('No price points available right now. Please try again.')
+        }
+      } catch (err) {
+        if (cancelled) return
+        setError(err.message || 'Could not load plans. Please try again.')
+        setStep('mobile')
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    })()
+
+    return () => { cancelled = true }
+  }, [open, productAmount, initialMobile, shipping, productPlan])
 
   useEffect(() => {
     if (!open) return undefined
@@ -137,6 +180,7 @@ export default function BuyNowModal({
       currency,
       productName,
       pgName,
+      shipping,
     })
   }
 
@@ -163,6 +207,10 @@ export default function BuyNowModal({
           {step === 'mobile' ? 'Enter mobile number' : 'Choose a price point'}
         </h2>
         {productName ? <p className="bn-modal-sub">{productName}</p> : null}
+
+        {step === 'plans' && loading && !clickId ? (
+          <p className="bn-modal-sub">Loading payment options…</p>
+        ) : null}
 
         {step === 'mobile' && (
           <form className="bn-modal-form" onSubmit={submitMobile}>
@@ -212,6 +260,16 @@ export default function BuyNowModal({
               <p><span>Portal ID</span> {portalId}</p>
               {pgName ? <p><span>Gateway</span> {pgName}</p> : null}
               <p><span>Mobile</span> +91 {mobile}</p>
+              {shipping?.fullName ? <p><span>Ship to</span> {shipping.fullName}</p> : null}
+              {shipping?.address ? (
+                <p>
+                  <span>Address</span>{' '}
+                  {shipping.address}
+                  {shipping.city ? `, ${shipping.city}` : ''}
+                  {shipping.state ? `, ${shipping.state}` : ''}
+                  {shipping.pincode ? ` — ${shipping.pincode}` : ''}
+                </p>
+              ) : null}
             </div>
             {error ? <p className="bn-error">{error}</p> : null}
             <div className="bn-plan-list" role="radiogroup" aria-label="Price points">

@@ -4,11 +4,13 @@ import { blessedAddOnPrice, loadProductPage } from '../api/product'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import BuyNowModal from '../components/BuyNowModal'
+import ShippingDetailsModal from '../components/ShippingDetailsModal'
 import { CURATED_PUJA_BY_SLUG, PUJA_PRICE_OVERRIDES } from '../data/curatedPujas'
 import { getRudrakshaFixedPrice } from '../data/rudrakshaRegular'
 import { getIdolFixedPrice } from '../data/idolFixedPrices'
 import { getYantraFixedPrice } from '../data/yantraFixedPrices'
 import { getGemstoneFixedPrice } from '../data/gemstoneFixedPrices'
+import { OPEN_BOX_DELIVERY_TEXT, showsOpenBoxDelivery } from '../data/openBoxDelivery'
 
 function isBlessedOption(opt) {
   return /blessed|abhimantrit/i.test(String(opt?.name || ''))
@@ -54,7 +56,9 @@ export default function ProductPage() {
   const [bundleIds, setBundleIds] = useState([])
   const [lightbox, setLightbox] = useState(false)
   const [toast, setToast] = useState('')
+  const [shippingOpen, setShippingOpen] = useState(false)
   const [buyNowOpen, setBuyNowOpen] = useState(false)
+  const [shipping, setShipping] = useState(null)
 
   useEffect(() => {
     let cancelled = false
@@ -65,7 +69,8 @@ export default function ProductPage() {
         setState({ loading: false, error: '', product })
         setActiveImage(0)
         setQty(1)
-        setEnergyId(product.energization[0]?.id ?? null)
+        // Leave unset so shoppers can pick Energised on the cart if they skip here
+        setEnergyId(null)
         setCertId(product.certification[0]?.id ?? null)
         setVariantId(product.autoSelectVariant ? product.variants[0]?.id ?? null : null)
         setBundleIds([])
@@ -134,6 +139,17 @@ export default function ProductPage() {
       + selectedBundles.reduce((sum, b) => sum + (Number(b.price) || 0), 0)
   }, [product, productBasePrice, energy, cert, selectedBundles])
 
+  const displayPrice = isPujaProduct ? pujaFixedPrice : productBasePrice
+  const openBoxMeta = useMemo(() => ({
+    slug: slugValue,
+    mainprodtype: product?.mainprodtype,
+    isGemstoneProduct: Boolean(product?.isGemstoneProduct),
+    isIdolProduct: Boolean(product?.isIdolProduct),
+    isYantraProduct: Boolean(product?.isYantraProduct),
+    openBoxEligible: isPujaProduct ? false : null,
+  }), [slugValue, product, isPujaProduct])
+  const showOpenBox = showsOpenBoxDelivery(displayPrice, openBoxMeta)
+
   useEffect(() => {
     setActiveImage(0)
   }, [variantId])
@@ -160,11 +176,17 @@ export default function ProductPage() {
     selectedBundles.forEach(b => options.push(`Add-on: ${b.name}`))
 
     const price = Number(unitPrice)
+    const base = Number(productBasePrice)
+    const allowsEnergization = !isPujaProduct && (product.energization?.length > 0)
+    let energyChoice = null
+    if (energy) {
+      energyChoice = isBlessedOption(energy) ? 'blessed' : 'energized'
+    }
     return {
       lineKey: [
         product.slug,
         variantId || selectedVariant?.id || 'v0',
-        energyId || 'e0',
+        energyChoice || 'e0',
         certId || 'c0',
         [...bundleIds].sort().join('-') || 'b0',
       ].join('|'),
@@ -174,8 +196,13 @@ export default function ProductPage() {
       code: hideProductCode ? '' : product.code,
       image: galleryImages[0]?.src || product.images[0]?.src || '/images/gems-and-jewels-logo.png',
       unitPrice: Number.isFinite(price) ? price : 0,
+      baseUnitPrice: Number.isFinite(base) ? base : 0,
       quantity: qty,
       options,
+      openBoxEligible: !isPujaProduct,
+      mainprodtype: product.mainprodtype ?? null,
+      allowsEnergization,
+      energyChoice,
     }
   }
 
@@ -196,7 +223,7 @@ export default function ProductPage() {
       else showToast('Unable to buy this product')
       return
     }
-    setBuyNowOpen(true)
+    setShippingOpen(true)
   }
 
   const toggleBundle = (id) => {
@@ -324,10 +351,20 @@ export default function ProductPage() {
 
             {product.onDemand ? <p className="pd-on-demand">On Demand</p> : null}
 
-            {(isPujaProduct ? pujaFixedPrice : productBasePrice) > 0 ? (
+            {displayPrice > 0 ? (
               <p className="pd-fixed-price">
-                ₹{(isPujaProduct ? pujaFixedPrice : productBasePrice).toLocaleString('en-IN')}
+                ₹{displayPrice.toLocaleString('en-IN')}
               </p>
+            ) : null}
+
+            {isPujaProduct ? (
+              <p className="pd-puja-delivery-note">
+                Delivery of the pujas will be done through WhatsApp via video.
+              </p>
+            ) : null}
+
+            {showOpenBox ? (
+              <p className="pd-open-box-note">{OPEN_BOX_DELIVERY_TEXT}</p>
             ) : null}
 
             {product.rating > 0 && (
@@ -499,10 +536,24 @@ export default function ProductPage() {
 
       {toast && <div className="pd-toast" role="status">{toast}</div>}
 
+      <ShippingDetailsModal
+        open={shippingOpen}
+        title="Shipping details"
+        subtitle="Pincode fills city & state automatically"
+        onClose={() => setShippingOpen(false)}
+        onContinue={(ship) => {
+          setShipping(ship)
+          setShippingOpen(false)
+          setBuyNowOpen(true)
+        }}
+      />
+
       <BuyNowModal
         open={buyNowOpen}
         productName={product.name}
         productAmount={unitPrice}
+        initialMobile={shipping?.mobile || ''}
+        shipping={shipping}
         onClose={() => setBuyNowOpen(false)}
       />
     </div>

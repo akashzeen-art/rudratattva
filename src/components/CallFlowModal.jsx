@@ -16,7 +16,6 @@ import {
   needsTalkPackGate,
   readCallMobile,
   resolveCallGate,
-  saveCallCustomer,
   saveCallMobile,
 } from '../api/callPaymentApi'
 import {
@@ -186,18 +185,6 @@ export default function CallFlowModal({ open, pandit, onClose }) {
     saveCallMobile(msisdn)
     mobileRef.current = msisdn
     try {
-      // Register customer for talk time (aOTP save-call).
-      try {
-        await saveCallCustomer({
-          mobile: msisdn,
-          portalId: DEFAULT_CALL_DATA_PORTAL_ID,
-          otp: true,
-        })
-      } catch {
-        /* non-blocking — still allow balance / dial */
-      }
-      if (cancelledRef.current) return
-
       const next = await fetchCallBalance(msisdn)
       if (cancelledRef.current) return
       setBalance(next)

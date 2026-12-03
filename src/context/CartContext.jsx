@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { getProductThumb } from '../data/productThumb'
+import { blessedAddOnPrice } from '../api/product'
 
 const CartContext = createContext(null)
 const STORAGE_KEY = 'rudra-tattva-cart'
@@ -9,10 +10,58 @@ function toMoney(value) {
   return Number.isFinite(n) && n >= 0 ? n : 0
 }
 
+function normalizeEnergyChoice(value) {
+  const v = String(value || '').toLowerCase()
+  if (v === 'energized' || v === 'blessed' || v === 'none') return v
+  return null
+}
+
+export function energyAddOnForChoice(baseUnitPrice, choice) {
+  if (choice === 'blessed') return blessedAddOnPrice(baseUnitPrice)
+  return 0
+}
+
+export function energyOptionLabelForChoice(baseUnitPrice, choice) {
+  if (choice === 'blessed') {
+    const add = blessedAddOnPrice(baseUnitPrice)
+    return `Blessed (+₹${add.toLocaleString('en-IN')})`
+  }
+  if (choice === 'energized') return 'Energized (Free)'
+  if (choice === 'none') return 'No energisation'
+  return ''
+}
+
+function stripEnergyOptions(options = []) {
+  return (Array.isArray(options) ? options : []).filter((o) => !/^Energisation:/i.test(String(o)))
+}
+
 function normalizeItem(item) {
   if (!item || typeof item !== 'object') return null
   const quantity = Math.max(1, Number(item.quantity) || 1)
   const slug = item.slug || ''
+  const options = Array.isArray(item.options) ? item.options.filter(Boolean) : []
+  let energyChoice = normalizeEnergyChoice(item.energyChoice)
+  if (!energyChoice) {
+    const energyOpt = options.find((o) => /^Energisation:/i.test(String(o)))
+    if (energyOpt) {
+      if (/blessed/i.test(energyOpt)) energyChoice = 'blessed'
+      else if (/no\s*energisation|none/i.test(energyOpt)) energyChoice = 'none'
+      else energyChoice = 'energized'
+    }
+  }
+  const unitPrice = toMoney(item.unitPrice)
+  let baseUnitPrice = item.baseUnitPrice != null ? toMoney(item.baseUnitPrice) : null
+  if (baseUnitPrice == null) {
+    if (energyChoice === 'blessed') {
+      const as1000 = unitPrice - 1000
+      const as500 = unitPrice - 500
+      if (as1000 >= 0 && blessedAddOnPrice(as1000) === 1000) baseUnitPrice = as1000
+      else if (as500 >= 0 && blessedAddOnPrice(as500) === 500) baseUnitPrice = as500
+      else baseUnitPrice = Math.max(0, unitPrice - 1000)
+    } else {
+      baseUnitPrice = unitPrice
+    }
+  }
   return {
     lineKey: String(item.lineKey || `${slug || 'item'}|${item.productId || 'p'}`),
     productId: item.productId ?? null,
@@ -20,9 +69,14 @@ function normalizeItem(item) {
     name: item.name || 'Product',
     code: item.code || '',
     image: getProductThumb(slug, item.image),
-    unitPrice: toMoney(item.unitPrice),
+    unitPrice,
+    baseUnitPrice,
     quantity,
-    options: Array.isArray(item.options) ? item.options.filter(Boolean) : [],
+    options,
+    openBoxEligible: typeof item.openBoxEligible === 'boolean' ? item.openBoxEligible : null,
+    mainprodtype: item.mainprodtype ?? null,
+    allowsEnergization: typeof item.allowsEnergization === 'boolean' ? item.allowsEnergization : null,
+    energyChoice,
   }
 }
 
@@ -101,6 +155,28 @@ export function CartProvider({ children }) {
 
   const clearCart = () => setItems([])
 
+  const updateEnergization = (lineKey, choice) => {
+    const nextChoice = normalizeEnergyChoice(choice)
+    if (!nextChoice) return
+    setItems((prev) => prev.map((p) => {
+      if (p.lineKey !== lineKey) return p
+      const base = p.baseUnitPrice > 0 ? p.baseUnitPrice : p.unitPrice
+      const add = energyAddOnForChoice(base, nextChoice)
+      const label = energyOptionLabelForChoice(base, nextChoice)
+      const options = stripEnergyOptions(p.options)
+      if (nextChoice !== 'none' && label) {
+        options.unshift(`Energisation: ${label}`)
+      }
+      return {
+        ...p,
+        baseUnitPrice: base,
+        energyChoice: nextChoice,
+        unitPrice: base + add,
+        options,
+      }
+    }))
+  }
+
   const count = useMemo(
     () => items.reduce((sum, item) => sum + (item.quantity || 0), 0),
     [items]
@@ -116,6 +192,7 @@ export function CartProvider({ children }) {
       items,
       addItem,
       updateQuantity,
+      updateEnergization,
       removeItem,
       clearCart,
       count,

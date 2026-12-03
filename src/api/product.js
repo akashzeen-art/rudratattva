@@ -754,8 +754,10 @@ export async function loadProductPage(slugValue) {
       longRaw +=
         '<p><strong>The yantra depicted in the above image will be dispatched to you.</strong></p>'
     } else if (isPujaDesc) {
-      // Pujas: editorial content only — no dispatch / Nepal-vs-Java footer.
+      // Pujas: no physical dispatch / Nepal-vs-Java — delivery is via WhatsApp video.
       longRaw = stripDispatchAndNepal(longRaw)
+      longRaw +=
+        '<p><strong>Delivery of the pujas will be done through WhatsApp via video.</strong></p>'
     } else if (isRudrakshaProduct) {
       longRaw = stripDispatchAndNepal(longRaw)
       longRaw +=

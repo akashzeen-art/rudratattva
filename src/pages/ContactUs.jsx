@@ -65,6 +65,14 @@ export default function ContactUs() {
             <a className="pd-btn pd-btn-solid" href="tel:+918929728030">
               Click to call
             </a>
+            <a
+              className="pd-btn pd-btn-whatsapp"
+              href="https://api.whatsapp.com/send?phone=918929730856&text=Namaste.%20I%20would%20like%20to%20enquire%20with%20Gems%20%26%20Jewels."
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp
+            </a>
             <Link to="/consultation" className="pd-btn pd-btn-solid">
               Speak with Panditji
             </Link>

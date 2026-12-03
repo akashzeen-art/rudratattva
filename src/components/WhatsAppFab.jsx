@@ -1,4 +1,4 @@
-const WA = '918929728030'
+const WA = '918929730856'
 const MSG = encodeURIComponent('Namaste. I would like to enquire with Gems & Jewels.')
 
 export default function WhatsAppFab() {

@@ -28,7 +28,7 @@ export const SUBSCRIPTION_PORTAL_ID = Number(
   import.meta.env.VITE_SUBSCRIPTION_PORTAL_ID || 1031,
 )
 
-/** Default portal for save-call / make-call / subStatus when call-data has none (doc: 1030). */
+/** Default portal for make-call / subStatus when call-data has none (doc: 1030). */
 export const DEFAULT_CALL_DATA_PORTAL_ID = Number(
   import.meta.env.VITE_CALL_DATA_PORTAL_ID || 1030,
 )

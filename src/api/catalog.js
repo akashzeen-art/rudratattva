@@ -601,7 +601,7 @@ export async function loadCatalogPage(slugValue, pageNo = 1, filters = {}) {
       intro: {
         title: 'Online Puja Services',
         description:
-          'Authentic Vedic pujas performed by experienced pandits with complete rituals — choose a puja below to book.',
+          'Authentic Vedic pujas performed by experienced pandits with complete rituals — choose a puja below to book. Delivery of the pujas will be done through WhatsApp via video.',
         descriptionHtml: '',
         tabs: null,
         faqs: [],
