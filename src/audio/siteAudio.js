@@ -1,6 +1,9 @@
 /** Shared unlock so preloader bell + home bg can play after one gesture. */
 
-const BELL_SRC = '/audio/bell-sound.mp3?v=14'
+const BELL_SRC = '/audio/bell-sound.mp3?v=15'
+/** Truly silent WAV — used for unmuted HTMLMedia unlock without a click blip. */
+const SILENT_WAV =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA'
 
 let unlocked = false
 const waiters = new Set()
@@ -14,9 +17,15 @@ let bellPlayed = false
 let bellDue = false
 let stopInstalled = false
 let ringInFlight = null
+/** True after a real pointer/key gesture unlocked HTML media on this origin. */
+let mediaGestureUnlocked = false
 
 export function isAudioUnlocked() {
   return unlocked
+}
+
+export function isMediaGestureUnlocked() {
+  return mediaGestureUnlocked
 }
 
 export function markAudioUnlocked() {
@@ -126,45 +135,73 @@ function ensurePrimedElement() {
 }
 
 /**
- * Silent unlock + muted prime. Never plays an audible bell on click.
- * (Unmuted play at volume 0.001 still sounded like a click.)
+ * MUST run synchronously inside pointerdown/touchstart/keydown.
+ * Domain browsers block unmuted autoplay until the origin gets a real gesture
+ * + HTMLMediaElement play()/load() in that gesture. Localhost is often exempt.
+ *
+ * Uses a silent WAV (not the bell) so unlock makes no audible click.
  */
-export function armBellFromGesture() {
+export function unlockHtmlMediaFromGesture() {
+  mediaGestureUnlocked = true
+  markAudioUnlocked()
+
+  // Web Audio resume (async ok as secondary).
   void unlockAudioFromGesture()
+
+  // 1) Silent unmuted media — counts as media engagement / unlocks autoplay.
   try {
-    const el = ensurePrimedElement()
-    el.muted = true
-    el.volume = 0
-    el.loop = false
-    try {
-      el.currentTime = 0
-    } catch {
-      /* ignore */
-    }
-    const playResult = el.play()
-    const finishPrime = () => {
+    const silent = new Audio(SILENT_WAV)
+    silent.muted = false
+    silent.volume = 1
+    silent.playsInline = true
+    void silent.play().then(() => {
       try {
-        el.pause()
-        el.currentTime = 0
-        el.volume = 1
-        el.muted = false
+        silent.pause()
       } catch {
         /* ignore */
       }
-      markAudioUnlocked()
-    }
-    if (playResult && typeof playResult.then === 'function') {
-      return playResult.then(finishPrime).catch(() => {
-        markAudioUnlocked()
-        return false
-      }).then(() => true)
-    }
-    finishPrime()
-    return Promise.resolve(true)
+    }).catch(() => {})
   } catch {
-    markAudioUnlocked()
-    return Promise.resolve(false)
+    /* ignore */
   }
+
+  // 2) Unlock the specific bell element (Chrome per-element gesture lock).
+  try {
+    const el = ensurePrimedElement()
+    try {
+      el.load()
+    } catch {
+      /* ignore */
+    }
+    el.muted = true
+    el.volume = 0
+    const p = el.play()
+    const tidy = () => {
+      try {
+        el.pause()
+        el.currentTime = 0
+        el.muted = false
+        el.volume = 1
+      } catch {
+        /* ignore */
+      }
+    }
+    if (p && typeof p.then === 'function') {
+      void p.then(tidy).catch(tidy)
+    } else {
+      tidy()
+    }
+  } catch {
+    /* ignore */
+  }
+
+  return true
+}
+
+/** @deprecated alias — prefer unlockHtmlMediaFromGesture for domain. */
+export function armBellFromGesture() {
+  unlockHtmlMediaFromGesture()
+  return Promise.resolve(true)
 }
 
 /** Hard-stop active ring/warm elements. Keeps primed element + bellDue by default. */
@@ -209,9 +246,9 @@ export function stopBellAudio({ clearDue = false, dropPrime = false } = {}) {
 export function installGestureAudioUnlock() {
   if (typeof window === 'undefined' || gestureArmed) return
   gestureArmed = true
-  // Unlock only — never ring the temple bell on in-page clicks after intro.
+  // Silent HTML media unlock — never ring the temple bell on in-page clicks.
   const arm = () => {
-    void unlockAudioFromGesture()
+    unlockHtmlMediaFromGesture()
   }
   window.addEventListener('pointerdown', arm, { capture: true, passive: true })
   window.addEventListener('touchstart', arm, { capture: true, passive: true })
@@ -311,7 +348,7 @@ async function ringTempleBellOnce() {
     }
   }
 
-  // 2) Fresh Audio (localhost / autoplay-friendly browsers).
+  // 2) Fresh Audio (localhost / after domain gesture unlock).
   try {
     const fresh = makeBellAudio()
     if (await tryPlayElement(fresh)) return true
@@ -353,6 +390,8 @@ export function resetBellForNextVisit() {
   stopBellAudio({ clearDue: true, dropPrime: true })
   bellPlayed = false
   bellDue = false
+  // Keep mediaGestureUnlocked for the session — leaving home shouldn't require
+  // another gesture for a later revisit in the same tab after a hard nav.
 }
 
 export async function playOnce(src, { volume = 1 } = {}) {
@@ -383,10 +422,8 @@ export async function canAutoplayUnmuted() {
     /* ignore */
   }
   try {
-    const a = new Audio()
-    a.src =
-      'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA'
-    a.volume = 0.01
+    const a = new Audio(SILENT_WAV)
+    a.volume = 1
     await a.play()
     a.pause()
     markAudioUnlocked()

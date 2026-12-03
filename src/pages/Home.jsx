@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import DivineCinema from '../components/DivineCinema'
 import TempleIntro from '../components/TempleIntro'
 import {
-  isAudioUnlocked,
   onAudioUnlocked,
   stopBellAudio,
-  unlockAudioFromGesture,
+  unlockHtmlMediaFromGesture,
 } from '../audio/siteAudio'
 import './Home.css'
 
@@ -25,6 +24,10 @@ export default function Home() {
     return Boolean(el && !el.paused && !el.muted && el.volume > 0)
   }
 
+  /**
+   * Unmute + play. When called from a gesture handler, do NOT await anything
+   * before el.play() — domain Chrome drops the gesture token after await.
+   */
   const startHomeSound = async () => {
     const el = bgRef.current
     if (!el) return false
@@ -43,6 +46,36 @@ export default function Home() {
       const ok = !el.paused && !el.muted
       playingRef.current = ok
       return ok
+    } catch {
+      playingRef.current = false
+      return false
+    }
+  }
+
+  /** Sync path for pointerdown — keeps user-gesture token. */
+  const startHomeSoundFromGesture = () => {
+    const el = bgRef.current
+    if (!el) return false
+    if (isBgAudible()) {
+      playingRef.current = true
+      return true
+    }
+    try {
+      unlockHtmlMediaFromGesture()
+      el.loop = true
+      el.muted = false
+      el.volume = BG_VOLUME
+      const p = el.play()
+      if (p && typeof p.then === 'function') {
+        void p.then(() => {
+          playingRef.current = !el.paused && !el.muted
+        }).catch(() => {
+          playingRef.current = false
+        })
+      } else {
+        playingRef.current = !el.paused && !el.muted
+      }
+      return true
     } catch {
       playingRef.current = false
       return false
@@ -87,7 +120,7 @@ export default function Home() {
     stopBellAudio({ clearDue: true, dropPrime: false })
   }, [introDone])
 
-  // After intro: unmute home bed once. No per-click restart / blip.
+  // After intro: unmute home bed. Domain needs a gesture if autoplay blocked.
   useEffect(() => {
     if (!introDone) return undefined
     let stopped = false
@@ -97,6 +130,7 @@ export default function Home() {
       if (!gestureBound) return
       gestureBound = false
       window.removeEventListener('pointerdown', onGesture, true)
+      window.removeEventListener('touchstart', onGesture, true)
       window.removeEventListener('keydown', onGesture, true)
     }
 
@@ -106,13 +140,7 @@ export default function Home() {
         detachGesture()
         return true
       }
-      let ok = await startHomeSound()
-      if (ok || stopped) {
-        if (ok) detachGesture()
-        return ok
-      }
-      if (!isAudioUnlocked()) await unlockAudioFromGesture()
-      ok = await startHomeSound()
+      const ok = await startHomeSound()
       if (ok) detachGesture()
       return ok
     }
@@ -128,16 +156,21 @@ export default function Home() {
     )
 
     function onGesture() {
-      // Only used if autoplay blocked — unlock silently then start bed once.
+      if (stopped) return
       if (playingRef.current && isBgAudible()) {
         detachGesture()
         return
       }
-      void unlockAudioFromGesture().then(() => go())
+      // No await before play — required for production domains.
+      startHomeSoundFromGesture()
+      window.setTimeout(() => {
+        if (isBgAudible()) detachGesture()
+      }, 0)
     }
 
     gestureBound = true
     window.addEventListener('pointerdown', onGesture, true)
+    window.addEventListener('touchstart', onGesture, true)
     window.addEventListener('keydown', onGesture, true)
 
     const onVisibility = () => {
@@ -180,6 +213,7 @@ export default function Home() {
         muted
         playsInline
         autoPlay
+        crossOrigin="anonymous"
         aria-hidden="true"
         style={{
           display: 'none',

@@ -4,12 +4,11 @@ import {
   clearBellDue,
   ensureBellWarm,
   installGestureAudioUnlock,
-  markAudioUnlocked,
   preloadBell,
   resetBellForNextVisit,
   ringTempleBell,
   stopBellAudio,
-  unlockAudioFromGesture,
+  unlockHtmlMediaFromGesture,
 } from '../audio/siteAudio'
 import './TempleIntro.css'
 
@@ -36,6 +35,7 @@ export default function TempleIntro({ onComplete }) {
   const finishedRef = useRef(false)
   const bellOkRef = useRef(false)
   const retryRef = useRef(null)
+  const startedAtRef = useRef(0)
   const [visible, setVisible] = useState(true)
 
   const playBell = async () => {
@@ -85,6 +85,7 @@ export default function TempleIntro({ onComplete }) {
   useEffect(() => {
     installGestureAudioUnlock()
     resetBellForNextVisit()
+    startedAtRef.current = performance.now()
     void preloadBell().then(() => ensureBellWarm())
   }, [])
 
@@ -179,9 +180,8 @@ export default function TempleIntro({ onComplete }) {
     event?.stopPropagation?.()
     event?.preventDefault?.()
     tlRef.current?.kill()
-    // Silent unlock only — never ring/prime-audible on click.
-    void unlockAudioFromGesture()
-    markAudioUnlocked()
+    // Sync silent unlock (required on production domains).
+    unlockHtmlMediaFromGesture()
     gsap.to(overlayRef.current, {
       opacity: 0,
       duration: 0.2,
@@ -199,9 +199,13 @@ export default function TempleIntro({ onComplete }) {
       aria-label="Intro"
       role="presentation"
       onPointerDown={() => {
-        // Silent AudioContext unlock only — no bell file on click.
-        void unlockAudioFromGesture()
-        markAudioUnlocked()
+        // Domain: Chrome blocks unmuted sound until a real gesture + HTMLMedia unlock.
+        // Silent WAV unlock — no click blip. Early tap unlocks so 3.9s auto-ring works.
+        unlockHtmlMediaFromGesture()
+        if (finishedRef.current || bellOkRef.current) return
+        const elapsed = performance.now() - startedAtRef.current
+        // Only catch-up ring if autoplay window already passed (intro still open).
+        if (elapsed >= BELL_AT_MS) void playBell()
       }}
     >
       <div ref={glowRef} className="ti-glow" aria-hidden="true" />
