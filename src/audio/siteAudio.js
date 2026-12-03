@@ -17,6 +17,11 @@ let bellPlayed = false
 let bellDue = false
 let stopInstalled = false
 let ringInFlight = null
+let bellSource = null
+let bellBuffer = null
+let bellDecode = null
+/** In-flight play() started synchronously inside a user gesture. */
+let gesturePlay = null
 /** True after a real pointer/key gesture unlocked HTML media on this origin. */
 let mediaGestureUnlocked = false
 
@@ -134,68 +139,81 @@ function ensurePrimedElement() {
   return primedBell
 }
 
+function ensureBellBuffer() {
+  if (bellBuffer) return Promise.resolve(bellBuffer)
+  if (bellDecode) return bellDecode
+  const ctx = getCtx()
+  if (!ctx) return Promise.resolve(null)
+  bellDecode = fetch(BELL_SRC)
+    .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error('bell'))))
+    .then((ab) => ctx.decodeAudioData(ab.slice(0)))
+    .then((buf) => {
+      bellBuffer = buf
+      return buf
+    })
+    .catch(() => null)
+  return bellDecode
+}
+
+function stopBellSource() {
+  try {
+    bellSource?.stop(0)
+  } catch {
+    /* ignore */
+  }
+  bellSource = null
+}
+
 /**
  * MUST run synchronously inside pointerdown/touchstart/keydown.
- * Domain browsers block unmuted autoplay until the origin gets a real gesture
- * + HTMLMediaElement play()/load() in that gesture. Localhost is often exempt.
- *
- * Uses a silent WAV (not the bell) so unlock makes no audible click.
+ * Domain browsers block unmuted autoplay until the origin gets a real gesture.
+ * Runs once: a later silent play()/pause() was cutting off the bell and the bed.
  */
 export function unlockHtmlMediaFromGesture() {
+  const ctx = getCtx()
+  if (ctx?.state === 'suspended') void ctx.resume()
+  void ensureBellBuffer()
+
+  if (mediaGestureUnlocked) return true
   mediaGestureUnlocked = true
   markAudioUnlocked()
-
-  // Web Audio resume (async ok as secondary).
   void unlockAudioFromGesture()
-
-  // 1) Silent unmuted media — counts as media engagement / unlocks autoplay.
-  try {
-    const silent = new Audio(SILENT_WAV)
-    silent.muted = false
-    silent.volume = 1
-    silent.playsInline = true
-    void silent.play().then(() => {
-      try {
-        silent.pause()
-      } catch {
-        /* ignore */
-      }
-    }).catch(() => {})
-  } catch {
-    /* ignore */
-  }
-
-  // 2) Unlock the specific bell element (Chrome per-element gesture lock).
-  try {
-    const el = ensurePrimedElement()
-    try {
-      el.load()
-    } catch {
-      /* ignore */
-    }
-    el.muted = true
-    el.volume = 0
-    const p = el.play()
-    const tidy = () => {
-      try {
-        el.pause()
-        el.currentTime = 0
-        el.muted = false
-        el.volume = 1
-      } catch {
-        /* ignore */
-      }
-    }
-    if (p && typeof p.then === 'function') {
-      void p.then(tidy).catch(tidy)
-    } else {
-      tidy()
-    }
-  } catch {
-    /* ignore */
-  }
-
   return true
+}
+
+/**
+ * Synchronous bell start. Call from a pointer/key handler once the cue time
+ * has passed — Safari drops play() that happens after an await.
+ */
+export function kickBellFromGesture() {
+  if (bellPlayed) return
+  unlockHtmlMediaFromGesture()
+  const el = ensurePrimedElement()
+  el.muted = false
+  el.volume = 1
+  el.loop = false
+  try {
+    el.currentTime = 0
+  } catch {
+    /* ignore */
+  }
+  let started
+  try {
+    started = el.play()
+  } catch {
+    return
+  }
+  const pending = Promise.resolve(started).then(() => {
+    if (!el.paused && !el.muted) {
+      markRingSuccess(el)
+      return true
+    }
+    return false
+  }).catch(() => false)
+  const settled = pending.finally(() => {
+    if (gesturePlay === settled) gesturePlay = null
+  })
+  gesturePlay = settled
 }
 
 /** @deprecated alias — prefer unlockHtmlMediaFromGesture for domain. */
@@ -220,6 +238,7 @@ export function stopBellAudio({ clearDue = false, dropPrime = false } = {}) {
   }
   bellWarm = null
   bellRingEl = null
+  stopBellSource()
   if (clearDue) bellDue = false
   if (dropPrime) {
     silenceEl(primedBell)
@@ -333,13 +352,45 @@ async function tryPlayElement(el) {
   return false
 }
 
+async function playBellWithWebAudio() {
+  const ctx = getCtx()
+  if (!ctx || ctx.state !== 'running' || bellPlayed) return false
+  const buf = await ensureBellBuffer()
+  if (!buf || bellPlayed || (primedBell && !primedBell.paused && !primedBell.muted)) return false
+  const src = ctx.createBufferSource()
+  src.buffer = buf
+  src.connect(ctx.destination)
+  src.start(0)
+  bellSource = src
+  bellPlayed = true
+  bellDue = false
+  markAudioUnlocked()
+  src.onended = () => {
+    if (bellSource === src) bellSource = null
+  }
+  return true
+}
+
 async function ringTempleBellOnce() {
   if (bellPlayed) return true
   bellDue = true
-  await preloadBell()
+
+  // A tap already called play() on the bell element. Don't start a second copy
+  // and don't await a fetch before that in-flight gesture play settles.
+  if (gesturePlay) {
+    const ok = await gesturePlay
+    if (ok || bellPlayed) return true
+  }
+
+  if (primedBell && !primedBell.paused && !primedBell.muted) {
+    markRingSuccess(primedBell)
+    return true
+  }
+
+  void preloadBell()
   void unlockAudioFromGesture()
 
-  // 1) Gesture-primed element (most reliable after any intro tap).
+  // 1) Direct play — works when the browser allows autoplay (no await before play).
   if (primedBell) {
     try {
       if (await tryPlayElement(primedBell)) return true
@@ -348,7 +399,7 @@ async function ringTempleBellOnce() {
     }
   }
 
-  // 2) Fresh Audio (localhost / after domain gesture unlock).
+  // 2) Fresh Audio (localhost / after a prior gesture on this origin).
   try {
     const fresh = makeBellAudio()
     if (await tryPlayElement(fresh)) return true
@@ -356,19 +407,10 @@ async function ringTempleBellOnce() {
     /* fall through */
   }
 
-  // 3) Muted start → unmute (some mobile browsers).
+  // 3) Context resumed by an earlier tap — play at the cue even though this
+  // call is no longer inside the gesture (Safari blocks a late HTMLMedia play).
   try {
-    const a = makeBellAudio()
-    a.muted = true
-    await a.play()
-    a.muted = false
-    a.volume = 1
-    if (a.paused) await a.play()
-    if (!a.paused && !a.muted) {
-      markRingSuccess(a)
-      return true
-    }
-    silenceEl(a)
+    if (await playBellWithWebAudio()) return true
   } catch {
     /* ignore */
   }
@@ -387,6 +429,7 @@ export async function ringTempleBell() {
 
 export function resetBellForNextVisit() {
   ringInFlight = null
+  gesturePlay = null
   stopBellAudio({ clearDue: true, dropPrime: true })
   bellPlayed = false
   bellDue = false

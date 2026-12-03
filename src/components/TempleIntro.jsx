@@ -3,8 +3,8 @@ import gsap from 'gsap'
 import { notifyPreloaderComplete } from '../audio/preloaderGate'
 import {
   clearBellDue,
-  ensureBellWarm,
   installGestureAudioUnlock,
+  kickBellFromGesture,
   preloadBell,
   resetBellForNextVisit,
   ringTempleBell,
@@ -91,7 +91,7 @@ export default function TempleIntro({ onComplete }) {
     installGestureAudioUnlock()
     resetBellForNextVisit()
     startedAtRef.current = performance.now()
-    void preloadBell().then(() => ensureBellWarm())
+    void preloadBell()
   }, [])
 
   // Single scheduled ring at 3.9s (no GSAP duplicate — that raced).
@@ -204,13 +204,19 @@ export default function TempleIntro({ onComplete }) {
       aria-label="Intro"
       role="presentation"
       onPointerDown={() => {
-        // Domain: Chrome blocks unmuted sound until a real gesture + HTMLMedia unlock.
-        // Silent WAV unlock — no click blip. Early tap unlocks so 3.9s auto-ring works.
-        unlockHtmlMediaFromGesture()
-        if (finishedRef.current || bellOkRef.current) return
+        // Browsers block unmuted autoplay. play() has to run inside this tap
+        // (Safari ignores a play() that happens after await).
+        if (finishedRef.current || bellOkRef.current) {
+          unlockHtmlMediaFromGesture()
+          return
+        }
         const elapsed = performance.now() - startedAtRef.current
-        // Only catch-up ring if autoplay window already passed (intro still open).
-        if (elapsed >= BELL_AT_MS) void playBell()
+        if (elapsed >= BELL_AT_MS) {
+          kickBellFromGesture()
+          void playBell()
+          return
+        }
+        unlockHtmlMediaFromGesture()
       }}
     >
       <div ref={glowRef} className="ti-glow" aria-hidden="true" />
