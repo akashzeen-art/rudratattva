@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   PAYMENT_API_ORIGIN,
   PAYMENT_PORTAL_ID,
@@ -20,6 +20,18 @@ function formatAmount(amount, currency = 'INR') {
   return `${currency} ${n.toLocaleString('en-IN')}`
 }
 
+function saveLocalOrder(order) {
+  try {
+    const raw = localStorage.getItem('rudra-tattva-orders')
+    const list = raw ? JSON.parse(raw) : []
+    const next = Array.isArray(list) ? list : []
+    next.unshift(order)
+    localStorage.setItem('rudra-tattva-orders', JSON.stringify(next.slice(0, 50)))
+  } catch {
+    /* ignore */
+  }
+}
+
 export default function BuyNowModal({
   open,
   productName = '',
@@ -29,7 +41,7 @@ export default function BuyNowModal({
   onClose,
   onComplete,
 }) {
-  const [step, setStep] = useState('mobile') // mobile | plans
+  const [step, setStep] = useState('mobile') // mobile | plans | done
   const [mobile, setMobile] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -37,8 +49,9 @@ export default function BuyNowModal({
   const [clickId, setClickId] = useState('')
   const [apiPlans, setApiPlans] = useState([])
   const [currency, setCurrency] = useState('INR')
-  const [pgName, setPgName] = useState('')
   const [selectedPlanKey, setSelectedPlanKey] = useState('')
+  const [savedMobile, setSavedMobile] = useState('')
+  const orderSavedRef = useRef(false)
 
   const productPlan = useMemo(() => {
     const amount = Number(productAmount)
@@ -60,17 +73,43 @@ export default function BuyNowModal({
     return list
   }, [productPlan, apiPlans])
 
+  const loadPlans = async (msisdn) => {
+    const nextClickId = createClickId()
+    const portal = await fetchPaymentPortal({
+      portalId: PAYMENT_PORTAL_ID,
+      clickId: nextClickId,
+    })
+    setPortalId(portal.portalId)
+    setClickId(portal.clickId)
+    setApiPlans(portal.plans)
+    setCurrency(portal.currencyCode || 'INR')
+    setMobile(msisdn)
+    const merged = []
+    if (productPlan) merged.push(productPlan)
+    merged.push(...portal.plans)
+    setSelectedPlanKey(merged[0]?.key || '')
+    if (!merged.length) {
+      setError('No price points available right now. Please try again.')
+    }
+    setStep('plans')
+  }
+
   useEffect(() => {
-    if (!open) return undefined
+    if (!open) {
+      orderSavedRef.current = false
+      return undefined
+    }
+    // Don't reset while thank-you is showing (cart clear changes amount → would wipe popup).
+    if (orderSavedRef.current || step === 'done') return undefined
 
     const seedMobile = normalizeMobile(initialMobile || shipping?.mobile || '')
     setMobile(seedMobile)
+    setSavedMobile('')
     setError('')
     setPortalId(PAYMENT_PORTAL_ID)
     setClickId('')
     setApiPlans([])
     setCurrency('INR')
-    setPgName('')
     setSelectedPlanKey('')
 
     if (!isValidMobile(seedMobile)) {
@@ -79,30 +118,12 @@ export default function BuyNowModal({
       return undefined
     }
 
-    // Shipping already collected the number — go straight to payment plans.
     let cancelled = false
     setStep('plans')
     setLoading(true)
     ;(async () => {
-      const nextClickId = createClickId()
       try {
-        const portal = await fetchPaymentPortal({
-          portalId: PAYMENT_PORTAL_ID,
-          clickId: nextClickId,
-        })
-        if (cancelled) return
-        setPortalId(portal.portalId)
-        setClickId(portal.clickId)
-        setApiPlans(portal.plans)
-        setCurrency(portal.currencyCode || 'INR')
-        setPgName(portal.pgName || portal.portalName || '')
-        const merged = []
-        if (productPlan) merged.push(productPlan)
-        merged.push(...portal.plans)
-        setSelectedPlanKey(merged[0]?.key || '')
-        if (!merged.length) {
-          setError('No price points available right now. Please try again.')
-        }
+        await loadPlans(seedMobile)
       } catch (err) {
         if (cancelled) return
         setError(err.message || 'Could not load plans. Please try again.')
@@ -112,7 +133,10 @@ export default function BuyNowModal({
       }
     })()
 
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, productAmount, initialMobile, shipping, productPlan])
 
   useEffect(() => {
@@ -126,8 +150,9 @@ export default function BuyNowModal({
 
   if (!open) return null
 
-  const selectedPlan = plans.find(p => p.key === selectedPlanKey) || null
-  const canPay = Boolean(selectedPlan && clickId && mobile && portalId)
+  const selectedPlan = plans.find((p) => p.key === selectedPlanKey) || null
+  const isProductTotal = selectedPlan?.key === 'PRODUCT' || selectedPlan?.source === 'product'
+  const canContinue = Boolean(selectedPlan && mobile && (isProductTotal || (clickId && portalId)))
 
   const submitMobile = async (e) => {
     e.preventDefault()
@@ -138,26 +163,8 @@ export default function BuyNowModal({
     }
     setError('')
     setLoading(true)
-    const nextClickId = createClickId()
     try {
-      const portal = await fetchPaymentPortal({
-        portalId: PAYMENT_PORTAL_ID,
-        clickId: nextClickId,
-      })
-      setPortalId(portal.portalId)
-      setClickId(portal.clickId)
-      setApiPlans(portal.plans)
-      setCurrency(portal.currencyCode || 'INR')
-      setPgName(portal.pgName || portal.portalName || '')
-      setMobile(msisdn)
-      const merged = []
-      if (productPlan) merged.push(productPlan)
-      merged.push(...portal.plans)
-      setSelectedPlanKey(merged[0]?.key || '')
-      if (!merged.length) {
-        setError('No price points available right now. Please try again.')
-      }
-      setStep('plans')
+      await loadPlans(msisdn)
     } catch (err) {
       setError(err.message || 'Could not load plans. Please try again.')
     } finally {
@@ -165,12 +172,44 @@ export default function BuyNowModal({
     }
   }
 
+  const saveProductOrder = () => {
+    const msisdn = normalizeMobile(mobile)
+    const order = {
+      id: `ORD-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      mobile: msisdn,
+      productName: productName || 'Order',
+      amount: Number(selectedPlan?.amount) || Number(productAmount) || 0,
+      currency,
+      shipping: shipping || null,
+      status: 'saved',
+    }
+    saveLocalOrder(order)
+    orderSavedRef.current = true
+    setSavedMobile(msisdn)
+    setLoading(false)
+    setStep('done')
+    // Parent must NOT unmount this modal here (e.g. cart clear) — clear on Done/close.
+    onComplete?.(order)
+  }
+
   const onPaySubmit = (e) => {
-    if (!canPay) {
+    if (!canContinue || !selectedPlan) {
       e.preventDefault()
       setError('Please choose a price point')
       return
     }
+
+    // Product total → save locally, never open payment gateway.
+    if (isProductTotal) {
+      e.preventDefault()
+      setLoading(true)
+      setError('')
+      saveProductOrder()
+      return
+    }
+
+    // SabPaisa monthly (and other packs) → normal PG redirect.
     setLoading(true)
     onComplete?.({
       mobile,
@@ -179,13 +218,17 @@ export default function BuyNowModal({
       plan: selectedPlan,
       currency,
       productName,
-      pgName,
       shipping,
+      via: 'sabpaisa',
     })
   }
 
   return (
-    <div className="bn-modal-overlay" role="presentation" onClick={() => !loading && onClose?.()}>
+    <div
+      className="bn-modal-overlay"
+      role="presentation"
+      onClick={() => !loading && step !== 'done' && onClose?.()}
+    >
       <div
         className="bn-modal"
         role="dialog"
@@ -204,11 +247,13 @@ export default function BuyNowModal({
         </button>
 
         <h2 id="bn-modal-title" className="bn-modal-title">
-          {step === 'mobile' ? 'Enter mobile number' : 'Choose a price point'}
+          {step === 'mobile' && 'Enter mobile number'}
+          {step === 'plans' && 'Choose a price point'}
+          {step === 'done' && 'Thank you for purchasing'}
         </h2>
-        {productName ? <p className="bn-modal-sub">{productName}</p> : null}
+        {productName && step !== 'done' ? <p className="bn-modal-sub">{productName}</p> : null}
 
-        {step === 'plans' && loading && !clickId ? (
+        {step === 'plans' && loading && !clickId && !plans.length ? (
           <p className="bn-modal-sub">Loading payment options…</p>
         ) : null}
 
@@ -253,12 +298,14 @@ export default function BuyNowModal({
             <input type="hidden" name="mobile" value={mobile} />
             <input type="hidden" name="email" value="" />
             <input type="hidden" name="clickId" value={clickId} />
-            <input type="hidden" name="servicePack" value={selectedPlan?.key === 'PRODUCT' ? 'DEFAULT' : (selectedPlan?.key || '')} />
+            <input
+              type="hidden"
+              name="servicePack"
+              value={isProductTotal ? 'DEFAULT' : (selectedPlan?.key || '')}
+            />
             <input type="hidden" name="amount" value={selectedPlan?.amount || ''} />
 
             <div className="bn-meta">
-              <p><span>Portal ID</span> {portalId}</p>
-              {pgName ? <p><span>Gateway</span> {pgName}</p> : null}
               <p><span>Mobile</span> +91 {mobile}</p>
               {shipping?.fullName ? <p><span>Ship to</span> {shipping.fullName}</p> : null}
               {shipping?.address ? (
@@ -300,9 +347,11 @@ export default function BuyNowModal({
             <button
               type="submit"
               className="pd-btn pd-btn-solid bn-submit"
-              disabled={loading || !canPay}
+              disabled={loading || !canContinue}
             >
-              {loading ? 'Redirecting…' : 'Continue'}
+              {loading
+                ? (isProductTotal ? 'Saving…' : 'Redirecting…')
+                : (isProductTotal ? 'Place order' : 'Continue')}
             </button>
             <button
               type="button"
@@ -313,6 +362,18 @@ export default function BuyNowModal({
               Change number
             </button>
           </form>
+        )}
+
+        {step === 'done' && (
+          <div className="bn-done">
+            <p className="bn-done-msg">
+              Thank you for purchasing. Your order is saved with us — we will contact you on{' '}
+              <strong>+91 {savedMobile || mobile}</strong> shortly.
+            </p>
+            <button type="button" className="pd-btn pd-btn-solid bn-submit" onClick={onClose}>
+              Done
+            </button>
+          </div>
         )}
       </div>
     </div>
