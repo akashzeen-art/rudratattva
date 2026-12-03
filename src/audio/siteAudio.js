@@ -1,14 +1,16 @@
 /** Shared unlock so preloader bell + home bg can play after one gesture. */
 
-const BELL_SRC = '/audio/bell-sound.mp3?v=11'
+const BELL_SRC = '/audio/bell-sound.mp3?v=12'
 
 let unlocked = false
 const waiters = new Set()
 let sharedCtx = null
 let gestureArmed = false
 let bellWarm = null
+let bellRingEl = null
 let bellPlayed = false
 let bellDue = false
+let stopInstalled = false
 
 export function isAudioUnlocked() {
   return unlocked
@@ -60,6 +62,53 @@ export async function unlockAudioFromGesture() {
   }
 }
 
+function silenceEl(el) {
+  if (!el) return
+  try {
+    el.pause()
+    el.muted = true
+    el.loop = false
+    el.currentTime = 0
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Hard-stop bell warmer + ring clips left on document.body. */
+export function stopBellAudio() {
+  silenceEl(bellWarm)
+  silenceEl(bellRingEl)
+  try {
+    bellWarm?.remove()
+  } catch {
+    /* ignore */
+  }
+  try {
+    bellRingEl?.remove()
+  } catch {
+    /* ignore */
+  }
+  bellWarm = null
+  bellRingEl = null
+  bellDue = false
+
+  // Sweep any leftover hidden bell videos/audio from earlier attempts.
+  try {
+    document.querySelectorAll('video, audio').forEach((el) => {
+      const src = el.currentSrc || el.src || ''
+      if (!src.includes('bell-sound')) return
+      silenceEl(el)
+      try {
+        el.remove()
+      } catch {
+        /* ignore */
+      }
+    })
+  } catch {
+    /* ignore */
+  }
+}
+
 /** Install once: any real user gesture unlocks audio (no UI). */
 export function installGestureAudioUnlock() {
   if (typeof window === 'undefined' || gestureArmed) return
@@ -67,7 +116,6 @@ export function installGestureAudioUnlock() {
   const arm = () => {
     void unlockAudioFromGesture().then(() => {
       markAudioUnlocked()
-      // Only ring if 3.9s cue already tried and browser blocked it.
       if (bellDue && !bellPlayed) void ringTempleBell()
     })
   }
@@ -76,9 +124,21 @@ export function installGestureAudioUnlock() {
   window.addEventListener('keydown', arm, { capture: true, passive: true })
 }
 
+/** Stop orphan media when tab hides / page unloads. */
+export function installAudioLifecycleGuards() {
+  if (typeof window === 'undefined' || stopInstalled) return
+  stopInstalled = true
+
+  const onHide = () => {
+    if (document.visibilityState === 'hidden') stopBellAudio()
+  }
+  window.addEventListener('pagehide', stopBellAudio)
+  window.addEventListener('beforeunload', stopBellAudio)
+  document.addEventListener('visibilitychange', onHide)
+}
+
 /**
- * Persistent muted video on document.body (same pattern as home BG).
- * Survives TempleIntro unmount so 3.9s unmute still has an element.
+ * Short-lived muted warmer only during preloader (removed after ring / stop).
  */
 export function ensureBellWarm() {
   if (typeof document === 'undefined') return null
@@ -96,6 +156,7 @@ export function ensureBellWarm() {
   v.style.cssText = 'display:none;width:0;height:0;position:fixed;pointer-events:none'
   document.body.appendChild(v)
   const kick = () => {
+    if (!bellWarm) return
     v.muted = true
     v.play().catch(() => {})
   }
@@ -111,16 +172,17 @@ export async function ringTempleBell() {
   ensureBellWarm()
   await unlockAudioFromGesture()
 
-  // Always use a fresh element so we are not stuck at end-of-loop on the warmer.
   try {
     const v = document.createElement('video')
     v.src = `${BELL_SRC}&r=${Date.now()}`
     v.playsInline = true
     v.preload = 'auto'
     v.muted = true
+    v.loop = false
     v.volume = 1
     v.style.cssText = 'display:none;width:0;height:0;position:fixed;pointer-events:none'
     document.body.appendChild(v)
+    bellRingEl = v
 
     await new Promise((resolve) => {
       if (v.readyState >= 2) {
@@ -131,7 +193,6 @@ export async function ringTempleBell() {
       window.setTimeout(resolve, 500)
     })
 
-    // Muted start (allowed) → unmute while playing (home BG pattern).
     await v.play()
     await new Promise((r) => setTimeout(r, 40))
     v.muted = false
@@ -143,21 +204,34 @@ export async function ringTempleBell() {
     if (!v.paused && !v.muted) {
       bellPlayed = true
       markAudioUnlocked()
+      // Warmer no longer needed once the real ring is playing.
+      silenceEl(bellWarm)
+      try {
+        bellWarm?.remove()
+      } catch {
+        /* ignore */
+      }
+      bellWarm = null
+
       v.addEventListener('ended', () => {
+        silenceEl(v)
         try {
           v.remove()
         } catch {
           /* ignore */
         }
+        if (bellRingEl === v) bellRingEl = null
       }, { once: true })
       return true
     }
 
+    silenceEl(v)
     try {
       v.remove()
     } catch {
       /* ignore */
     }
+    if (bellRingEl === v) bellRingEl = null
   } catch {
     /* fall through */
   }
@@ -165,10 +239,23 @@ export async function ringTempleBell() {
   try {
     const fresh = new Audio(BELL_SRC)
     fresh.playsInline = true
+    fresh.loop = false
     fresh.volume = 1
     await fresh.play()
     bellPlayed = true
     markAudioUnlocked()
+    bellRingEl = fresh
+    silenceEl(bellWarm)
+    try {
+      bellWarm?.remove()
+    } catch {
+      /* ignore */
+    }
+    bellWarm = null
+    fresh.addEventListener('ended', () => {
+      silenceEl(fresh)
+      if (bellRingEl === fresh) bellRingEl = null
+    }, { once: true })
     return true
   } catch {
     return false
@@ -176,6 +263,7 @@ export async function ringTempleBell() {
 }
 
 export function resetBellForNextVisit() {
+  stopBellAudio()
   bellPlayed = false
   bellDue = false
 }
@@ -184,6 +272,7 @@ export async function playOnce(src, { volume = 1 } = {}) {
   const audio = new Audio(src)
   audio.preload = 'auto'
   audio.playsInline = true
+  audio.loop = false
   audio.muted = false
   audio.volume = volume
   try {

@@ -6,6 +6,7 @@ import {
   markAudioUnlocked,
   resetBellForNextVisit,
   ringTempleBell,
+  stopBellAudio,
   unlockAudioFromGesture,
 } from '../audio/siteAudio'
 import './TempleIntro.css'
@@ -71,6 +72,7 @@ export default function TempleIntro({ onComplete }) {
     }
     const delay = waitForBell && bellOkRef.current ? BELL_TAIL_MS : 0
     window.setTimeout(() => {
+      stopBellAudio()
       setVisible(false)
       onComplete?.()
     }, delay)

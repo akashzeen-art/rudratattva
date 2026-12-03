@@ -4,6 +4,7 @@ import TempleIntro from '../components/TempleIntro'
 import {
   isAudioUnlocked,
   onAudioUnlocked,
+  stopBellAudio,
   unlockAudioFromGesture,
 } from '../audio/siteAudio'
 import './Home.css'
@@ -27,6 +28,16 @@ export default function Home() {
     }
   }
 
+  const stopHomeSound = () => {
+    const el = bgRef.current
+    if (!el) return
+    try {
+      el.pause()
+      el.muted = true
+      el.currentTime = 0
+    } catch { /* ignore */ }
+  }
+
   // Always mount muted bed on Home (allowed without gesture).
   useEffect(() => {
     const el = bgRef.current
@@ -35,29 +46,29 @@ export default function Home() {
     el.volume = 0.18
     el.play().catch(() => {})
     return () => {
-      try {
-        el.pause()
-        el.currentTime = 0
-        el.muted = true
-      } catch { /* ignore */ }
+      stopHomeSound()
+      stopBellAudio()
     }
   }, [])
 
-  // Keep silent during preloader.
+  // Keep silent during preloader; clear any leftover bell warmer when intro ends.
   useEffect(() => {
-    if (introDone) return
-    const el = bgRef.current
-    if (!el) return
-    el.muted = true
+    if (!introDone) {
+      const el = bgRef.current
+      if (!el) return
+      el.muted = true
+      return
+    }
+    stopBellAudio()
   }, [introDone])
 
-  // Preloader ends → unmute home bed immediately (retry until browser allows).
+  // Preloader ends → unmute home bed. Pause when tab hidden / leaving Home.
   useEffect(() => {
     if (!introDone) return
     let stopped = false
 
     const go = async () => {
-      if (stopped) return
+      if (stopped || document.visibilityState === 'hidden') return
       const ok = await startHomeSound()
       if (ok || stopped) return
       if (!isAudioUnlocked()) await unlockAudioFromGesture()
@@ -66,25 +77,36 @@ export default function Home() {
 
     void go()
     const off = onAudioUnlocked(() => {
-      void startHomeSound()
+      void go()
     })
     const timers = [0, 120, 400, 900, 1800].map((ms) =>
       window.setTimeout(() => {
-        void startHomeSound()
+        void go()
       }, ms),
     )
 
     const onGesture = () => {
       void unlockAudioFromGesture()
-        .then(() => startHomeSound())
+        .then(() => go())
         .then((ok) => {
           if (!ok) return
           window.removeEventListener('pointerdown', onGesture, { capture: true })
           window.removeEventListener('keydown', onGesture, { capture: true })
         })
     }
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        stopHomeSound()
+        stopBellAudio()
+        return
+      }
+      void go()
+    }
+
     window.addEventListener('pointerdown', onGesture, { capture: true })
     window.addEventListener('keydown', onGesture, { capture: true })
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('pagehide', stopHomeSound)
 
     return () => {
       stopped = true
@@ -92,13 +114,10 @@ export default function Home() {
       timers.forEach(clearTimeout)
       window.removeEventListener('pointerdown', onGesture, { capture: true })
       window.removeEventListener('keydown', onGesture, { capture: true })
-      const el = bgRef.current
-      if (!el) return
-      try {
-        el.pause()
-        el.muted = true
-        el.currentTime = 0
-      } catch { /* ignore */ }
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('pagehide', stopHomeSound)
+      stopHomeSound()
+      stopBellAudio()
     }
   }, [introDone])
 
