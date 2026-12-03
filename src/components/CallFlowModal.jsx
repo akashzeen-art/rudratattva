@@ -11,6 +11,7 @@ import {
   checkUserStatus,
   fetchCallBalance,
   fetchCallPortalPricing,
+  filterSubscriptionPacks,
   hasRemainingTalkTime,
   initiateCallPayment,
   needsTalkPackGate,
@@ -165,11 +166,14 @@ export default function CallFlowModal({ open, pandit, onClose }) {
   async function openPackCheckout(whichPortal, nextStep) {
     const pricing = await fetchCallPortalPricing({ portalId: whichPortal })
     if (cancelledRef.current) return
+    const packs = nextStep === 'subscribe'
+      ? filterSubscriptionPacks(pricing.packs)
+      : pricing.packs
     setPortalId(pricing.portalId)
     setClickId(pricing.clickId)
     setCurrency(pricing.currencyCode || 'INR')
-    setPacks(pricing.packs)
-    setSelectedPack(pricing.packs[0]?.key || '')
+    setPacks(packs)
+    setSelectedPack(packs[0]?.key || '')
     setStep(nextStep)
   }
 
@@ -422,14 +426,6 @@ export default function CallFlowModal({ open, pandit, onClose }) {
               }}
             >
               {step === 'subscribe' ? 'Subscribe & pay' : 'Add minutes & pay'}
-            </button>
-            <button
-              type="button"
-              className="call-secondary-btn"
-              disabled={loading}
-              onClick={() => void runBalanceCheck(mobileRef.current)}
-            >
-              I already paid — check again
             </button>
           </div>
         )}

@@ -295,6 +295,35 @@ ul { list-style: none; padding: 0; margin: 0; }
   font-family: var(--rt-font-display);
   letter-spacing: 0.06em;
 }
+.mobile-menu-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px;
+  border: none;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+  background: transparent;
+  color: var(--rt-gold);
+  font: inherit;
+  font-family: var(--rt-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  cursor: pointer;
+}
+.mobile-menu-toggle i {
+  font-size: 12px;
+  opacity: 0.85;
+}
+.mobile-menu-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0 10px;
+  background: rgba(0, 0, 0, 0.18);
+}
 
 /* ── Page Banner ── */
 .page-banner {

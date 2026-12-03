@@ -217,6 +217,24 @@ export async function checkUserStatus({
   }
 }
 
+function packLabel(key = '') {
+  const k = String(key).trim().toUpperCase()
+  if (k === 'WEEKLY') return 'Weekly'
+  if (k === 'MONTHLY') return 'Monthly'
+  if (k === 'DAILY') return 'Daily'
+  if (k === 'YEARLY' || k === 'ANNUAL') return 'Yearly'
+  if (/^\d+$/.test(k)) return `${k} min`
+  return String(key)
+}
+
+function packSortRank(key = '') {
+  const k = String(key).trim().toUpperCase()
+  if (k === 'WEEKLY') return 1
+  if (k === 'MONTHLY') return 2
+  if (/^\d+$/.test(k)) return 100 + Number(k)
+  return 500
+}
+
 function parseMinutePacks(data = {}) {
   let packs = data.multiplePackType
   if (!packs && data.multiplePackTypeJson) {
@@ -230,13 +248,20 @@ function parseMinutePacks(data = {}) {
   }
   if (!packs || typeof packs !== 'object') return []
   return Object.entries(packs)
-    .map(([minutes, amount]) => ({
-      key: String(minutes),
-      minutes: Number(minutes) || 0,
+    .map(([key, amount]) => ({
+      key: String(key),
+      minutes: Number(key) || 0,
       amount: String(amount),
-      label: `${minutes} min`,
+      label: packLabel(key),
     }))
-    .sort((a, b) => a.minutes - b.minutes)
+    .sort((a, b) => packSortRank(a.key) - packSortRank(b.key))
+}
+
+/** Portal 1030 subscription: keep only Weekly + Monthly plans. */
+export function filterSubscriptionPacks(packs = []) {
+  return (Array.isArray(packs) ? packs : []).filter((p) =>
+    /^(weekly|monthly)$/i.test(String(p?.key || '')),
+  )
 }
 
 export function hasRemainingTalkTime(balance) {

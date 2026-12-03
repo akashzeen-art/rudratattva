@@ -25,7 +25,7 @@ export const CALL_PORTAL_ID = Number(import.meta.env.VITE_CALL_PORTAL_ID || 1031
 
 /** Subscription payment portal when subStatus is not ACTIVE. */
 export const SUBSCRIPTION_PORTAL_ID = Number(
-  import.meta.env.VITE_SUBSCRIPTION_PORTAL_ID || 1031,
+  import.meta.env.VITE_SUBSCRIPTION_PORTAL_ID || 1030,
 )
 
 /** Default portal for make-call / subStatus when call-data has none (doc: 1030). */

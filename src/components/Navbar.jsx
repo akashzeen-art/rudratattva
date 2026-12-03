@@ -93,6 +93,7 @@ export default function Navbar() {
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState(null)
+  const [mobileOpenCat, setMobileOpenCat] = useState(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
@@ -246,7 +247,17 @@ export default function Navbar() {
             <img src="/images/shared/india.svg" alt="India" />
             <span>INR</span>
           </div>
-          <button type="button" className="hamburger" aria-label="Menu" onClick={() => setMenuOpen(o => !o)}>
+          <button
+            type="button"
+            className="hamburger"
+            aria-label="Menu"
+            onClick={() => {
+              setMenuOpen((o) => {
+                if (o) setMobileOpenCat(null)
+                return !o
+              })
+            }}
+          >
             <i className={`fa-solid ${menuOpen ? 'fa-xmark' : 'fa-bars'}`} />
           </button>
         </div>
@@ -308,39 +319,85 @@ export default function Navbar() {
 
       {menuOpen && (
         <div className="mobile-menu">
-          {navLinks.map(l => (
-            <div key={l.to} className="mobile-menu-group">
-              <NavLink
-                to={l.to}
-                onClick={() => setMenuOpen(false)}
-                className={`mobile-menu-parent${l.blink ? ' nav-blink' : ''}`}
-              >
-                {l.label}
-              </NavLink>
-              {(l.dropdown?.columns || []).flatMap((col, ci) => {
-                const items = [
-                  ...(col.links || []),
-                  ...(col.sections || []).flatMap(s => s.links || []),
-                ]
-                if (col.title && col.to) items.unshift({ label: col.title, to: col.to })
-                return items.slice(0, 6).map(item => (
-                  <Link
-                    key={`${ci}-${item.to}`}
-                    to={item.to}
-                    className="mobile-menu-sub"
-                    onClick={() => setMenuOpen(false)}
+          {navLinks.map((l) => {
+            const cols = l.dropdown?.columns || []
+            const hasDropdown = cols.length > 0
+            const isOpen = mobileOpenCat === l.to
+
+            // Subcategory titles only (not every product link).
+            const subcats = []
+            for (const col of cols) {
+              if (col.sections?.length) {
+                for (const sec of col.sections) {
+                  if (sec.title) subcats.push({ label: sec.title, to: sec.to || l.to })
+                }
+              } else if (col.headerOnly && col.links?.length) {
+                for (const item of col.links) {
+                  if (item.label && item.to) subcats.push({ label: item.label, to: item.to })
+                }
+              } else if (col.title) {
+                subcats.push({ label: col.title, to: col.to || l.to })
+              }
+            }
+
+            if (!hasDropdown) {
+              return (
+                <div key={l.to} className="mobile-menu-group">
+                  <NavLink
+                    to={l.to}
+                    onClick={() => {
+                      setMenuOpen(false)
+                      setMobileOpenCat(null)
+                    }}
+                    className={`mobile-menu-parent${l.blink ? ' nav-blink' : ''}`}
                   >
-                    {item.label}
-                  </Link>
-                ))
-              })}
-              {l.dropdown?.columns?.length > 0 && (
-                <Link to={l.to} className="mobile-menu-sub mobile-menu-viewall" onClick={() => setMenuOpen(false)}>
-                  View all {l.label} →
-                </Link>
-              )}
-            </div>
-          ))}
+                    {l.label}
+                  </NavLink>
+                </div>
+              )
+            }
+
+            return (
+              <div key={l.to} className={`mobile-menu-group${isOpen ? ' is-open' : ''}`}>
+                <button
+                  type="button"
+                  className={`mobile-menu-parent mobile-menu-toggle${l.blink ? ' nav-blink' : ''}`}
+                  aria-expanded={isOpen}
+                  onClick={() => setMobileOpenCat(isOpen ? null : l.to)}
+                >
+                  <span>{l.label}</span>
+                  <i className={`fa-solid fa-angle-${isOpen ? 'up' : 'down'}`} aria-hidden="true" />
+                </button>
+                {isOpen ? (
+                  <div className="mobile-menu-panel">
+                    {subcats.map((item) => (
+                      <Link
+                        key={`${l.to}-${item.to}`}
+                        to={item.to}
+                        className="mobile-menu-sub"
+                        onClick={() => {
+                          setMenuOpen(false)
+                          setMobileOpenCat(null)
+                        }}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                    <Link
+                      to={l.to}
+                      className="mobile-menu-sub mobile-menu-viewall"
+                      onClick={() => {
+                        setMenuOpen(false)
+                        setMobileOpenCat(null)
+                      }}
+                    >
+                      View all {l.label} →
+                    </Link>
+                  </div>
+                ) : null}
+              </div>
+            )
+          })}
         </div>
       )}
     </nav>
