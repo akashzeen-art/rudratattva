@@ -606,16 +606,16 @@ export async function loadProductPage(slugValue) {
     }
   }
 
-  const energization = asArray(d.puja_energization_list)
+  let energization = asArray(d.puja_energization_list)
     .filter(item => !/no\s*energization/i.test(String(item.name || '')))
     .map(item => {
       const rawName = String(item.name || '')
       let name = rawName
       let price = Number(item.price) || 0
-      if (/basic\s*energization/i.test(rawName)) {
+      if (/basic\s*energization|energized/i.test(rawName)) {
         name = 'Energized (Free)'
         price = 0
-      } else if (/pran\s*pratishtha|vedic\s*pran|abhimantrit/i.test(rawName)) {
+      } else if (/pran\s*pratishtha|vedic\s*pran|abhimantrit|blessed/i.test(rawName)) {
         // Blessed add-on: under ₹1000 → +₹500; ₹1000+ → +₹1000
         name = 'Blessed'
         price = blessedAddOnPrice(basePrice)
@@ -626,6 +626,24 @@ export async function loadProductPage(slugValue) {
         price,
       }
     })
+
+  const isPujaForEnergy = Number(d.mainprodtype || info.mainprodtype) === 1
+    || Boolean(pujaLocalImg)
+    || Boolean(CURATED_PUJA_BY_SLUG[productSlug])
+  // Catalogue products often have an empty energisation list — still offer both choices.
+  if (!isPujaForEnergy) {
+    const hasEnergized = energization.some((e) => /energized/i.test(e.name))
+    const hasBlessed = energization.some((e) => /blessed/i.test(e.name))
+    if (!hasEnergized) {
+      energization = [{ id: 'energized-free', name: 'Energized (Free)', price: 0 }, ...energization]
+    }
+    if (!hasBlessed) {
+      energization = [
+        ...energization,
+        { id: 'blessed', name: 'Blessed', price: blessedAddOnPrice(basePrice) },
+      ]
+    }
+  }
 
   const FREE_LAB_CERT = {
     id: 'authorized-lab-tested-free',

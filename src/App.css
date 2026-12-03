@@ -739,11 +739,79 @@ ul { list-style: none; padding: 0; margin: 0; }
 }
 
 /* WhatsApp floating action */
-.wa-fab {
+.wa-dock {
   position: fixed;
   right: 18px;
   bottom: 18px;
   z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.wa-panel {
+  width: min(320px, calc(100vw - 36px));
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  border: 1px solid #e6efe8;
+}
+.wa-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #128c7e, #075e54);
+  color: #fff;
+}
+.wa-panel-head p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+.wa-panel-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  cursor: pointer;
+}
+.wa-panel-hello {
+  margin: 0;
+  padding: 12px 14px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1b1b1b;
+}
+.wa-panel-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 12px 14px;
+  max-height: min(52vh, 360px);
+  overflow: auto;
+}
+.wa-panel-option {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f4fbf6;
+  border: 1px solid #d7efe0;
+  color: #075e54;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.wa-panel-option:hover {
+  background: #e7f7ee;
+}
+.wa-fab {
+  border: none;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;

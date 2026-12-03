@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { whatsAppHref } from './WhatsAppFab'
 import '../App.css'
 
 export default function Footer() {
@@ -42,7 +43,7 @@ export default function Footer() {
               <br />
               WhatsApp:{' '}
               <a
-                href="https://api.whatsapp.com/send?phone=918929730856"
+                href={whatsAppHref()}
                 target="_blank"
                 rel="noreferrer"
               >

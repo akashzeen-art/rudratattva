@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { whatsAppHref } from '../components/WhatsAppFab'
 import '../App.css'
 
 export default function ContactUs() {
@@ -67,7 +68,7 @@ export default function ContactUs() {
             </a>
             <a
               className="pd-btn pd-btn-whatsapp"
-              href="https://api.whatsapp.com/send?phone=918929730856&text=Namaste.%20I%20would%20like%20to%20enquire%20with%20Gems%20%26%20Jewels."
+              href={whatsAppHref('I would like to know more about your products.')}
               target="_blank"
               rel="noreferrer"
             >
