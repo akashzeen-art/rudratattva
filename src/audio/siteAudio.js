@@ -186,7 +186,9 @@ export function unlockHtmlMediaFromGesture() {
  * has passed — Safari drops play() that happens after an await.
  */
 export function kickBellFromGesture() {
+  // Home page / post-intro: never start the temple bell.
   if (bellPlayed) return
+  if (typeof window !== 'undefined' && window.__preloaderComplete) return
   unlockHtmlMediaFromGesture()
   const el = ensurePrimedElement()
   el.muted = false
@@ -420,6 +422,7 @@ async function ringTempleBellOnce() {
 
 export async function ringTempleBell() {
   if (bellPlayed) return true
+  if (typeof window !== 'undefined' && window.__preloaderComplete) return false
   if (ringInFlight) return ringInFlight
   ringInFlight = ringTempleBellOnce().finally(() => {
     ringInFlight = null
@@ -435,6 +438,16 @@ export function resetBellForNextVisit() {
   bellDue = false
   // Keep mediaGestureUnlocked for the session — leaving home shouldn't require
   // another gesture for a later revisit in the same tab after a hard nav.
+}
+
+/** Intro is over — kill every bell source so home never hears it. */
+export function endPreloaderBell() {
+  ringInFlight = null
+  gesturePlay = null
+  bellPlayed = true
+  bellDue = false
+  stopBellAudio({ clearDue: true, dropPrime: true })
+  stopBellSource()
 }
 
 export async function playOnce(src, { volume = 1 } = {}) {

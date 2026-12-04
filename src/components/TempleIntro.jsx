@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { startHomeAmbientLoud } from '../audio/homeAmbient'
 import { notifyPreloaderComplete } from '../audio/preloaderGate'
 import {
   clearBellDue,
+  endPreloaderBell,
   installGestureAudioUnlock,
   kickBellFromGesture,
   preloadBell,
   resetBellForNextVisit,
   ringTempleBell,
-  stopBellAudio,
   unlockHtmlMediaFromGesture,
 } from '../audio/siteAudio'
 import './TempleIntro.css'
@@ -17,7 +16,6 @@ import './TempleIntro.css'
 const PARTICLES = Array.from({ length: 22 }, (_, i) => i)
 const MANTRAS = ['ॐ', 'श्री', 'ॐ नमः शिवाय', 'ॐ', 'श्री']
 const BELL_AT_MS = 3900
-const BELL_TAIL_MS = 2800
 
 export default function TempleIntro({ onComplete }) {
   const overlayRef = useRef(null)
@@ -67,27 +65,22 @@ export default function TempleIntro({ onComplete }) {
     }, 120)
   }
 
-  const finish = ({ waitForBell = true } = {}) => {
+  const finish = ({ waitForBell = false } = {}) => {
     if (finishedRef.current) return
     finishedRef.current = true
     if (retryRef.current) {
       clearInterval(retryRef.current)
       retryRef.current = null
     }
-    notifyPreloaderComplete()
-    startHomeAmbientLoud()
-    window.setTimeout(() => startHomeAmbientLoud(), 120)
-    window.setTimeout(() => startHomeAmbientLoud(), 400)
 
-    const delay = waitForBell && bellOkRef.current ? BELL_TAIL_MS : 0
-    window.setTimeout(() => {
-      clearBellDue()
-      stopBellAudio({ clearDue: true, dropPrime: false })
-      startHomeAmbientLoud()
-      setVisible(false)
-      onComplete?.()
-      window.setTimeout(() => startHomeAmbientLoud(), 200)
-    }, delay)
+    // Stop temple bell completely — must never continue onto the home hero.
+    clearBellDue()
+    endPreloaderBell()
+
+    // Announce done → Home mounts ambient mp3.
+    notifyPreloaderComplete()
+    setVisible(false)
+    onComplete?.()
   }
 
   useEffect(() => {
@@ -176,7 +169,7 @@ export default function TempleIntro({ onComplete }) {
         5.4,
       )
       .to(overlayRef.current, { opacity: 0, duration: 0.35, ease: 'power2.in' }, 5.7)
-      .call(() => finish({ waitForBell: true }))
+      .call(() => finish({ waitForBell: false }))
 
     return () => {
       tl.kill()
@@ -206,9 +199,9 @@ export default function TempleIntro({ onComplete }) {
       aria-label="Intro"
       role="presentation"
       onPointerDown={() => {
-        // Silent unlock only (no Tap for sound UI) — helps domain autoplay after intro.
+        if (finishedRef.current) return
         unlockHtmlMediaFromGesture()
-        if (finishedRef.current || bellOkRef.current) return
+        if (bellOkRef.current) return
         const elapsed = performance.now() - startedAtRef.current
         if (elapsed >= BELL_AT_MS) {
           kickBellFromGesture()

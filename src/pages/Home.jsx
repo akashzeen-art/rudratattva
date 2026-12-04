@@ -16,8 +16,8 @@ export default function Home() {
           }}
         />
       )}
-      {/* Mounted on Home only — plays after preloader fires app-preloader-complete. */}
-      <HomeAmbientAudio />
+      {/* Mount only on hero — plays mp3 as soon as preloader has announced complete. */}
+      {introDone ? <HomeAmbientAudio /> : null}
       <DivineCinema />
     </main>
   )
