@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import { primeHomeAmbientFromGesture, startHomeAmbientLoud } from '../audio/homeAmbient'
 import { notifyPreloaderComplete } from '../audio/preloaderGate'
 import {
   clearBellDue,
@@ -77,8 +78,9 @@ export default function TempleIntro({ onComplete }) {
     clearBellDue()
     endPreloaderBell()
 
-    // Announce done → Home mounts ambient mp3.
+    // Hero mp3 loud immediately after preloader.
     notifyPreloaderComplete()
+    startHomeAmbientLoud()
     setVisible(false)
     onComplete?.()
   }
@@ -182,6 +184,8 @@ export default function TempleIntro({ onComplete }) {
     event?.preventDefault?.()
     tlRef.current?.kill()
     unlockHtmlMediaFromGesture()
+    // Sync unlock of home mp3 inside this click (no Tap-for-sound UI).
+    primeHomeAmbientFromGesture()
     gsap.to(overlayRef.current, {
       opacity: 0,
       duration: 0.2,
@@ -201,6 +205,8 @@ export default function TempleIntro({ onComplete }) {
       onPointerDown={() => {
         if (finishedRef.current) return
         unlockHtmlMediaFromGesture()
+        // Any touch on preloader unlocks home mp3 for after-intro autoplay (no button).
+        primeHomeAmbientFromGesture()
         if (bellOkRef.current) return
         const elapsed = performance.now() - startedAtRef.current
         if (elapsed >= BELL_AT_MS) {

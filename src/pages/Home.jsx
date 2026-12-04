@@ -9,6 +9,8 @@ export default function Home() {
 
   return (
     <main className="home-page">
+      {/* Ambient mounts during preloader too — needed so domain can unlock on any intro touch. */}
+      <HomeAmbientAudio />
       {!introDone && (
         <TempleIntro
           onComplete={() => {
@@ -16,8 +18,6 @@ export default function Home() {
           }}
         />
       )}
-      {/* Mount only on hero — plays mp3 as soon as preloader has announced complete. */}
-      {introDone ? <HomeAmbientAudio /> : null}
       <DivineCinema />
     </main>
   )
