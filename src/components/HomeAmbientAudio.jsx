@@ -1,38 +1,55 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { whenPreloaderReady } from '../audio/preloaderGate'
-import {
-  destroyHomeAmbient,
-  startHomeAmbientLoud,
-  stopHomeAmbient,
-  warmHomeAmbient,
-} from '../audio/homeAmbient'
+import { BG_VOLUME, HOME_BG_AUDIO } from '../audio/homeAmbient'
 
 /**
- * Home-only ambient. Mirrors myastrosutra:
- * warm (muted) on mount → preloader complete → loud by itself.
+ * Exact myastrosutra pattern:
+ * create Audio on mount → when preloader ready → play()
+ * if browser blocks → unlock on next pointerdown/click
  */
 export default function HomeAmbientAudio() {
+  const audioRef = useRef(null)
+
   useEffect(() => {
-    warmHomeAmbient()
+    const audio = new Audio(HOME_BG_AUDIO)
+    audio.volume = BG_VOLUME
+    audio.loop = true
+    audio.preload = 'auto'
+    audioRef.current = audio
+
+    const playAmbient = async () => {
+      const el = audioRef.current
+      if (!el) return
+      el.muted = false
+      el.volume = BG_VOLUME
+      try {
+        await el.play()
+      } catch {
+        const unlock = () => {
+          el.muted = false
+          el.volume = BG_VOLUME
+          el.play().catch(() => {})
+        }
+        document.addEventListener('pointerdown', unlock, { once: true, capture: true })
+        document.addEventListener('click', unlock, { once: true, capture: true })
+      }
+    }
 
     const removeListener = whenPreloaderReady(() => {
-      startHomeAmbientLoud()
+      void playAmbient()
     })
-
-    const onVis = () => {
-      if (document.visibilityState === 'hidden') {
-        stopHomeAmbient()
-        return
-      }
-      warmHomeAmbient()
-      startHomeAmbientLoud()
-    }
-    document.addEventListener('visibilitychange', onVis)
 
     return () => {
       removeListener()
-      document.removeEventListener('visibilitychange', onVis)
-      destroyHomeAmbient()
+      const el = audioRef.current
+      audioRef.current = null
+      if (!el) return
+      try {
+        el.pause()
+        el.src = ''
+      } catch {
+        /* ignore */
+      }
     }
   }, [])
 

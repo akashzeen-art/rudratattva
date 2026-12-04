@@ -76,16 +76,21 @@ export default function TempleIntro({ onComplete }) {
       clearInterval(retryRef.current)
       retryRef.current = null
     }
-    // Preloader ending → home ambient loud NOW (don't wait for bell tail).
+    // Preloader ending → hero ambient loud NOW (don't wait for bell tail).
     notifyPreloaderComplete()
     startHomeAmbientLoud()
+    window.setTimeout(() => startHomeAmbientLoud(), 120)
+    window.setTimeout(() => startHomeAmbientLoud(), 400)
 
     const delay = waitForBell && bellOkRef.current ? BELL_TAIL_MS : 0
     window.setTimeout(() => {
       clearBellDue()
       stopBellAudio({ clearDue: true, dropPrime: false })
+      // One more kick after overlay unmounts into the hero.
+      startHomeAmbientLoud()
       setVisible(false)
       onComplete?.()
+      window.setTimeout(() => startHomeAmbientLoud(), 200)
     }, delay)
   }
 
@@ -331,7 +336,7 @@ export default function TempleIntro({ onComplete }) {
         type="button"
         className={`ti-enter${soundOn ? ' is-on' : ''}`}
         onClick={enableSound}
-        aria-label={soundOn ? 'Sound enabled' : 'Tap for sound'}
+        aria-label={soundOn ? 'Sound enabled' : 'Tap for sound (optional)'}
       >
         {soundOn ? 'Sound on' : 'Tap for sound'}
       </button>
