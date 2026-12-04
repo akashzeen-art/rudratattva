@@ -1,28 +1,27 @@
 import { useEffect } from 'react'
 import { whenPreloaderReady } from '../audio/preloaderGate'
 import {
-  releaseHomeAmbient,
-  startHomeAmbientLoud,
-  warmHomeAmbient,
+  beginPreloaderSoundtrack,
+  destroyHomeAmbient,
+  playHomeAmbient,
 } from '../audio/homeAmbient'
 
 /**
- * Mounted for the whole Home visit (including preloader).
- * Muted/near-silent warm during intro → loud right after preloader completes.
+ * myastrosutra pattern:
+ * - Start media immediately while preloader is up (their video T())
+ * - On preloader-complete → play() again (their HomeAmbientAudio + Qh)
  */
 export default function HomeAmbientAudio() {
   useEffect(() => {
-    warmHomeAmbient()
+    beginPreloaderSoundtrack()
 
     const remove = whenPreloaderReady(() => {
-      startHomeAmbientLoud()
-      window.setTimeout(() => startHomeAmbientLoud(), 200)
-      window.setTimeout(() => startHomeAmbientLoud(), 800)
+      void playHomeAmbient()
     })
 
     return () => {
       remove()
-      releaseHomeAmbient()
+      destroyHomeAmbient()
     }
   }, [])
 

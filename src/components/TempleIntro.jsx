@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { primeHomeAmbientFromGesture, startHomeAmbientLoud } from '../audio/homeAmbient'
+import {
+  duckHomeAmbient,
+  playHomeAmbient,
+  primeHomeAmbientFromGesture,
+} from '../audio/homeAmbient'
 import { notifyPreloaderComplete } from '../audio/preloaderGate'
 import {
   clearBellDue,
@@ -41,6 +45,7 @@ export default function TempleIntro({ onComplete }) {
 
   const playBell = async () => {
     if (bellOkRef.current || finishedRef.current) return true
+    duckHomeAmbient(true)
     const ok = await ringTempleBell()
     if (ok) {
       bellOkRef.current = true
@@ -77,10 +82,11 @@ export default function TempleIntro({ onComplete }) {
     // Stop temple bell completely — must never continue onto the home hero.
     clearBellDue()
     endPreloaderBell()
+    duckHomeAmbient(false)
 
-    // Hero mp3 loud immediately after preloader.
+    // Same as myastrosutra: fire preloader-complete → ambient play().
     notifyPreloaderComplete()
-    startHomeAmbientLoud()
+    void playHomeAmbient()
     setVisible(false)
     onComplete?.()
   }
