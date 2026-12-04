@@ -1,29 +1,12 @@
 import { useEffect } from 'react'
-import { whenPreloaderReady } from '../audio/preloaderGate'
-import {
-  beginPreloaderSoundtrack,
-  destroyHomeAmbient,
-  playHomeAmbient,
-} from '../audio/homeAmbient'
+import { startHomeSound } from '../audio/siteSounds'
 
-/**
- * myastrosutra pattern:
- * - Start media immediately while preloader is up (their video T())
- * - On preloader-complete → play() again (their HomeAmbientAudio + Qh)
- */
-export default function HomeAmbientAudio() {
+/** Plays home background after the temple intro finishes. */
+export default function HomeAmbientAudio({ active }) {
   useEffect(() => {
-    beginPreloaderSoundtrack()
-
-    const remove = whenPreloaderReady(() => {
-      void playHomeAmbient()
-    })
-
-    return () => {
-      remove()
-      destroyHomeAmbient()
-    }
-  }, [])
+    if (!active) return
+    startHomeSound()
+  }, [active])
 
   return null
 }

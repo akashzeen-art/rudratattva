@@ -1,26 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import {
-  duckHomeAmbient,
-  playHomeAmbient,
-  primeHomeAmbientFromGesture,
-} from '../audio/homeAmbient'
-import { notifyPreloaderComplete } from '../audio/preloaderGate'
-import {
-  clearBellDue,
-  endPreloaderBell,
-  installGestureAudioUnlock,
-  kickBellFromGesture,
-  preloadBell,
-  resetBellForNextVisit,
-  ringTempleBell,
-  unlockHtmlMediaFromGesture,
-} from '../audio/siteAudio'
+import { startPreloaderSound, stopPreloaderSound } from '../audio/siteSounds'
 import './TempleIntro.css'
 
 const PARTICLES = Array.from({ length: 22 }, (_, i) => i)
 const MANTRAS = ['ॐ', 'श्री', 'ॐ नमः शिवाय', 'ॐ', 'श्री']
-const BELL_AT_MS = 3900
 
 export default function TempleIntro({ onComplete }) {
   const overlayRef = useRef(null)
@@ -38,77 +22,20 @@ export default function TempleIntro({ onComplete }) {
   const shubhRef = useRef(null)
   const tlRef = useRef(null)
   const finishedRef = useRef(false)
-  const bellOkRef = useRef(false)
-  const retryRef = useRef(null)
-  const startedAtRef = useRef(0)
   const [visible, setVisible] = useState(true)
 
-  const playBell = async () => {
-    if (bellOkRef.current || finishedRef.current) return true
-    duckHomeAmbient(true)
-    const ok = await ringTempleBell()
-    if (ok) {
-      bellOkRef.current = true
-      if (retryRef.current) {
-        clearInterval(retryRef.current)
-        retryRef.current = null
-      }
-    }
-    return ok
-  }
-
-  const startRetries = () => {
-    if (retryRef.current || bellOkRef.current || finishedRef.current) return
-    let n = 0
-    retryRef.current = window.setInterval(() => {
-      n += 1
-      void playBell().then((ok) => {
-        if (ok || n >= 50 || finishedRef.current) {
-          clearInterval(retryRef.current)
-          retryRef.current = null
-        }
-      })
-    }, 120)
-  }
-
-  const finish = ({ waitForBell = false } = {}) => {
+  const finish = () => {
     if (finishedRef.current) return
     finishedRef.current = true
-    if (retryRef.current) {
-      clearInterval(retryRef.current)
-      retryRef.current = null
-    }
-
-    // Stop temple bell completely — must never continue onto the home hero.
-    clearBellDue()
-    endPreloaderBell()
-    duckHomeAmbient(false)
-
-    // Same as myastrosutra: fire preloader-complete → ambient play().
-    notifyPreloaderComplete()
-    void playHomeAmbient()
+    stopPreloaderSound()
     setVisible(false)
     onComplete?.()
   }
 
+  // Preloader background: bell.mp3 — don't stop on StrictMode remount
   useEffect(() => {
-    if (typeof window !== 'undefined') window.__preloaderComplete = false
-    installGestureAudioUnlock()
-    resetBellForNextVisit()
-    startedAtRef.current = performance.now()
-    void preloadBell()
+    startPreloaderSound()
   }, [])
-
-  useEffect(() => {
-    if (!visible) return undefined
-    const timer = window.setTimeout(() => {
-      void playBell().then((ok) => {
-        if (!ok) startRetries()
-      })
-    }, BELL_AT_MS)
-    return () => clearTimeout(timer)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible])
 
   useEffect(() => {
     if (!visible) return
@@ -177,7 +104,7 @@ export default function TempleIntro({ onComplete }) {
         5.4,
       )
       .to(overlayRef.current, { opacity: 0, duration: 0.35, ease: 'power2.in' }, 5.7)
-      .call(() => finish({ waitForBell: false }))
+      .call(() => finish())
 
     return () => {
       tl.kill()
@@ -189,38 +116,18 @@ export default function TempleIntro({ onComplete }) {
     event?.stopPropagation?.()
     event?.preventDefault?.()
     tlRef.current?.kill()
-    unlockHtmlMediaFromGesture()
-    // Sync unlock of home mp3 inside this click (no Tap-for-sound UI).
-    primeHomeAmbientFromGesture()
     gsap.to(overlayRef.current, {
       opacity: 0,
       duration: 0.2,
       ease: 'power2.in',
-      onComplete: () => finish({ waitForBell: false }),
+      onComplete: () => finish(),
     })
   }
 
   if (!visible) return null
 
   return (
-    <div
-      ref={overlayRef}
-      className="ti-overlay"
-      aria-label="Intro"
-      role="presentation"
-      onPointerDown={() => {
-        if (finishedRef.current) return
-        unlockHtmlMediaFromGesture()
-        // Any touch on preloader unlocks home mp3 for after-intro autoplay (no button).
-        primeHomeAmbientFromGesture()
-        if (bellOkRef.current) return
-        const elapsed = performance.now() - startedAtRef.current
-        if (elapsed >= BELL_AT_MS) {
-          kickBellFromGesture()
-          void playBell()
-        }
-      }}
-    >
+    <div ref={overlayRef} className="ti-overlay" aria-label="Intro" role="presentation">
       <div ref={glowRef} className="ti-glow" aria-hidden="true" />
 
       <div ref={raysRef} className="ti-rays" aria-hidden="true">

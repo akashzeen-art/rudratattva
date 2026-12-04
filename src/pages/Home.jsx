@@ -9,15 +9,8 @@ export default function Home() {
 
   return (
     <main className="home-page">
-      {/* Ambient mounts during preloader too — needed so domain can unlock on any intro touch. */}
-      <HomeAmbientAudio />
-      {!introDone && (
-        <TempleIntro
-          onComplete={() => {
-            setIntroDone(true)
-          }}
-        />
-      )}
+      <HomeAmbientAudio active={introDone} />
+      {!introDone && <TempleIntro onComplete={() => setIntroDone(true)} />}
       <DivineCinema />
     </main>
   )
