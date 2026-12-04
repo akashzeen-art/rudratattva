@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { startHomeAmbientLoud } from '../audio/homeAmbient'
+import { primeHomeAmbientFromGesture, startHomeAmbientLoud } from '../audio/homeAmbient'
 import { notifyPreloaderComplete } from '../audio/preloaderGate'
 import {
   clearBellDue,
@@ -27,6 +27,7 @@ export default function TempleIntro({ onComplete }) {
   const taglineRef = useRef(null)
   const raysRef = useRef(null)
   const skipRef = useRef(null)
+  const tapRef = useRef(null)
   const progressRef = useRef(null)
   const mantrasRef = useRef(null)
   const particlesRef = useRef(null)
@@ -39,6 +40,7 @@ export default function TempleIntro({ onComplete }) {
   const retryRef = useRef(null)
   const startedAtRef = useRef(0)
   const [visible, setVisible] = useState(true)
+  const [soundOn, setSoundOn] = useState(false)
 
   const playBell = async () => {
     if (bellOkRef.current || finishedRef.current) return true
@@ -125,6 +127,7 @@ export default function TempleIntro({ onComplete }) {
       { opacity: 0 },
     )
     gsap.set(skipRef.current, { opacity: 0 })
+    gsap.set(tapRef.current, { opacity: 0 })
     gsap.set(progressRef.current, { scaleX: 0, transformOrigin: 'left center' })
 
     const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' } })
@@ -142,6 +145,7 @@ export default function TempleIntro({ onComplete }) {
         repeatRefresh: true,
       }, 0.2)
       .to(skipRef.current, { opacity: 1, duration: 0.3 }, 0.35)
+      .to(tapRef.current, { opacity: 1, duration: 0.35 }, 0.45)
       .to(progressRef.current, { scaleX: 1, duration: 5.4, ease: 'none' }, 0)
 
       .to(doorLRef.current, { rotateY: -108, duration: 0.9, ease: 'power2.inOut' }, 3.0)
@@ -183,12 +187,27 @@ export default function TempleIntro({ onComplete }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible])
 
+  const enableSound = (event) => {
+    event?.stopPropagation?.()
+    event?.preventDefault?.()
+    // Sync unlock inside the tap — required so hero ambient autoplays after intro.
+    unlockHtmlMediaFromGesture()
+    primeHomeAmbientFromGesture()
+    setSoundOn(true)
+    const elapsed = performance.now() - startedAtRef.current
+    if (!bellOkRef.current && elapsed >= BELL_AT_MS) {
+      kickBellFromGesture()
+      void playBell()
+    }
+  }
+
   const skip = (event) => {
     event?.stopPropagation?.()
     event?.preventDefault?.()
     tlRef.current?.kill()
-    // Sync silent unlock (required on production domains).
     unlockHtmlMediaFromGesture()
+    primeHomeAmbientFromGesture()
+    setSoundOn(true)
     gsap.to(overlayRef.current, {
       opacity: 0,
       duration: 0.2,
@@ -205,20 +224,10 @@ export default function TempleIntro({ onComplete }) {
       className="ti-overlay"
       aria-label="Intro"
       role="presentation"
-      onPointerDown={() => {
-        // Browsers block unmuted autoplay. play() has to run inside this tap
-        // (Safari ignores a play() that happens after await).
-        if (finishedRef.current || bellOkRef.current) {
-          unlockHtmlMediaFromGesture()
-          return
-        }
-        const elapsed = performance.now() - startedAtRef.current
-        if (elapsed >= BELL_AT_MS) {
-          kickBellFromGesture()
-          void playBell()
-          return
-        }
-        unlockHtmlMediaFromGesture()
+      onPointerDown={(e) => {
+        // Any tap on the preloader unlocks sound for the hero bed.
+        if (e.target.closest?.('.ti-skip')) return
+        enableSound(e)
       }}
     >
       <div ref={glowRef} className="ti-glow" aria-hidden="true" />
@@ -316,6 +325,16 @@ export default function TempleIntro({ onComplete }) {
       <div className="ti-progress-track" aria-hidden="true">
         <div ref={progressRef} className="ti-progress-bar" />
       </div>
+
+      <button
+        ref={tapRef}
+        type="button"
+        className={`ti-enter${soundOn ? ' is-on' : ''}`}
+        onClick={enableSound}
+        aria-label={soundOn ? 'Sound enabled' : 'Tap for sound'}
+      >
+        {soundOn ? 'Sound on' : 'Tap for sound'}
+      </button>
 
       <button
         ref={skipRef}

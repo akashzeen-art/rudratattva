@@ -81,6 +81,36 @@ export function warmHomeAmbient() {
 }
 
 /**
+ * MUST run inside pointerdown/click (preloader "Tap for sound").
+ * Unlocks this element so hero ambient can start loud after intro with no extra tap.
+ */
+export function primeHomeAmbientFromGesture() {
+  const a = ensureEl()
+  if (!a) return false
+  try {
+    a.loop = true
+    // Stay near-silent during intro; loud kick happens on preloader complete.
+    a.muted = false
+    a.volume = 0.001
+    const p = a.play()
+    if (p && typeof p.catch === 'function') {
+      void p.catch(() => {
+        try {
+          a.muted = true
+          a.volume = BG_VOLUME
+          void a.play()
+        } catch {
+          /* ignore */
+        }
+      })
+    }
+    return true
+  } catch {
+    return false
+  }
+}
+
+/**
  * Preloader just finished — raise to audible NOW.
  * Tries: unmute playing element → unmuted play → muted play then unmute → gesture fallback.
  */
