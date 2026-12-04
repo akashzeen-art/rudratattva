@@ -1,11 +1,8 @@
 /**
- * Home ambient — same idea as myastrosutra HomeAmbientAudio:
- * new Audio(src) → when preloader done → play(); if blocked → next click.
- *
- * Prefer a real .mp3 URL (friend's site). .mp4 play_720p is less reliable in Audio().
+ * Home ambient — myastrosutra pattern with a real .mp3 bed.
+ * new Audio(src) → preloader done → play(); if blocked → next click.
  */
-export const HOME_BG_AUDIO =
-  'https://vz-14f80ac3-42d.b-cdn.net/3a21d632-f976-422c-b91d-000c3278872e/play_720p.mp4'
+export const HOME_BG_AUDIO = 'https://bgaudios.b-cdn.net/play_720p.mp3'
 
 export const BG_VOLUME = 0.18
 
@@ -20,21 +17,6 @@ export function getHomeAmbientAudio() {
   audio.volume = BG_VOLUME
   shared = audio
   return audio
-}
-
-/** Optional Tap for sound — primes play() inside a user gesture. */
-export function primeHomeAmbientFromGesture() {
-  const audio = getHomeAmbientAudio()
-  if (!audio) return false
-  try {
-    audio.muted = false
-    audio.volume = 0.001
-    const p = audio.play()
-    if (p && typeof p.catch === 'function') p.catch(() => {})
-    return true
-  } catch {
-    return false
-  }
 }
 
 export function startHomeAmbientLoud() {
@@ -57,7 +39,6 @@ export function startHomeAmbientLoud() {
 }
 
 export function warmHomeAmbient() {
-  // Prefetch only — loud start waits for preloader (friend pattern).
   getHomeAmbientAudio()
 }
 
