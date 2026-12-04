@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { startPreloaderSound, stopPreloaderSound } from '../audio/siteSounds'
+import {
+  isSoundUnlocked,
+  onSoundUnlocked,
+  startPreloaderSound,
+  stopPreloaderSound,
+  unlockSoundFromTap,
+} from '../audio/siteSounds'
 import './TempleIntro.css'
 
 const PARTICLES = Array.from({ length: 22 }, (_, i) => i)
@@ -23,6 +29,7 @@ export default function TempleIntro({ onComplete }) {
   const tlRef = useRef(null)
   const finishedRef = useRef(false)
   const [visible, setVisible] = useState(true)
+  const [showTapSound, setShowTapSound] = useState(() => !isSoundUnlocked())
 
   const finish = () => {
     if (finishedRef.current) return
@@ -35,7 +42,15 @@ export default function TempleIntro({ onComplete }) {
   // Preloader background: bell.mp3 — don't stop on StrictMode remount
   useEffect(() => {
     startPreloaderSound()
+    return onSoundUnlocked(() => setShowTapSound(false))
   }, [])
+
+  const tapForSound = (event) => {
+    event?.stopPropagation?.()
+    event?.preventDefault?.()
+    unlockSoundFromTap()
+    setShowTapSound(false)
+  }
 
   useEffect(() => {
     if (!visible) return
@@ -223,6 +238,18 @@ export default function TempleIntro({ onComplete }) {
       <div className="ti-progress-track" aria-hidden="true">
         <div ref={progressRef} className="ti-progress-bar" />
       </div>
+
+      {showTapSound && (
+        <button
+          type="button"
+          className="ti-tap-sound"
+          onClick={tapForSound}
+          onPointerDown={tapForSound}
+          aria-label="Tap for sound"
+        >
+          Tap for sound
+        </button>
+      )}
 
       <button
         ref={skipRef}
