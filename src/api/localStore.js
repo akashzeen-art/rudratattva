@@ -19,7 +19,33 @@ import { mapJavaRudrakshaChildImages } from '../data/javaRudrakshaImages'
 import { mapIdolsHomeSectionImages } from '../data/idolsHomeImages'
 import { getCategoryBannerOverride } from '../data/categoryBannerImages'
 import { CURATED_PUJA_BY_SLUG, PUJA_PRICE_OVERRIDES } from '../data/curatedPujas'
-import { DEMO_UNIT_PRICE, applyDemoPriceToList } from '../data/demoCommerce'
+import { getRudrakshaFixedPrice } from '../data/rudrakshaRegular'
+import { getIdolFixedPrice } from '../data/idolFixedPrices'
+import { getYantraFixedPrice } from '../data/yantraFixedPrices'
+import { getGemstoneFixedPrice } from '../data/gemstoneFixedPrices'
+
+/** Overlay the catalogue prices you supplied (Rudraksha / Idol / Yantra / Gemstone / Puja). */
+function applyFixedCataloguePrices(list = []) {
+  return (list || []).map((item) => {
+    if (!item) return item
+    const slug = String(item.slug || item.to || '').replace(/^\//, '')
+    const fixed =
+      getRudrakshaFixedPrice(slug) ??
+      getIdolFixedPrice(slug) ??
+      getYantraFixedPrice(slug) ??
+      getGemstoneFixedPrice(slug) ??
+      PUJA_PRICE_OVERRIDES[slug] ??
+      null
+    if (fixed == null) return item
+    return {
+      ...item,
+      price: fixed,
+      priceLabel: fixed.toLocaleString('en-IN'),
+      priceMin: fixed,
+      priceMax: fixed,
+    }
+  })
+}
 
 function safeSlug(slug = '') {
   return String(slug || '').replace(/^\//, '').replace(/[\\/]+/g, '__')
@@ -103,10 +129,10 @@ async function fetchStaticPageBundle(slugValue = '', pageNo = 1, filters = {}) {
   children = mapBrassIdolSectionImages(children, slug)
   children = mapIdolsHomeSectionImages(children, slug)
   children = mapJavaRudrakshaChildImages(children, slug)
-  let products = applyDemoPriceToList(
+  let products = applyFixedCataloguePrices(
     filterCatalogProducts(bundle.page?.products || [], slug, mainprodtype),
   )
-  children = applyDemoPriceToList(children)
+  children = applyFixedCataloguePrices(children)
   // Brass Idols etc.: prefer pre-flattened products on the shard; hide sub-category cards.
   if (FLATTEN_IDOL_TO_PRODUCTS_SLUGS.has(slug)) {
     children = []

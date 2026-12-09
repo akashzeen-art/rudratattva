@@ -42,16 +42,32 @@ export default function CartPage() {
   const [shippingOpen, setShippingOpen] = useState(false)
   const [payOpen, setPayOpen] = useState(false)
   const [shipping, setShipping] = useState(null)
+  const [savedOrderAmount, setSavedOrderAmount] = useState(0)
+  const [savedOrderLabel, setSavedOrderLabel] = useState('')
+  const [clearAfterClose, setClearAfterClose] = useState(false)
 
   const orderLabel = items.length === 1
     ? items[0].name
     : items.length > 1
       ? `Cart order (${items.length} items)`
-      : 'Your order'
+      : (savedOrderLabel || 'Your order')
+
+  // Keep amount/label for thank-you after cart is marked to clear.
+  const payAmount = payOpen && clearAfterClose
+    ? (savedOrderAmount || subtotal)
+    : subtotal
 
   const closePayModal = () => {
     setPayOpen(false)
-    setShipping(null)
+    if (clearAfterClose) {
+      clearCart()
+      setClearAfterClose(false)
+      setSavedOrderAmount(0)
+      setSavedOrderLabel('')
+      setShipping(null)
+    } else {
+      setShipping(null)
+    }
   }
 
   if (!items.length && !payOpen) {
@@ -185,9 +201,7 @@ export default function CartPage() {
                       Subtotal: ₹{subtotal.toLocaleString('en-IN')}
                     </p>
                   ) : null}
-                  <p className="pd-cart-summary-note">
-                    One product · one unit
-                  </p>
+                  <p className="pd-cart-summary-note">Enter shipping details to place your order</p>
                   <button
                     type="button"
                     className={`pd-btn pd-btn-solid${!(subtotal > 0) ? ' is-disabled' : ''}`}
@@ -219,13 +233,15 @@ export default function CartPage() {
       <BuyNowModal
         open={payOpen}
         productName={orderLabel}
-        productAmount={subtotal}
+        productAmount={payAmount}
         initialMobile={shipping?.mobile || ''}
         shipping={shipping}
         onClose={closePayModal}
-        onComplete={() => {
-          clearCart()
-          setShipping(null)
+        onComplete={(order) => {
+          // Local order thank-you: keep modal open, clear cart on Done/close.
+          setSavedOrderAmount(Number(order?.amount) || subtotal)
+          setSavedOrderLabel(orderLabel)
+          setClearAfterClose(true)
         }}
       />
     </section>

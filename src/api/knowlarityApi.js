@@ -15,8 +15,9 @@ const LIVE_STATUSES = new Set([
   'IN_CALL',
   'IN CALL',
   'CALL STARTED',
+  // Knowlarity make-call success payload: { status: "success", message: "Call placed successfully" }
+  'SUCCESS',
 ])
-const SUCCESS_STATUSES = new Set(['SUCCESS', 'OK', ''])
 const ENDED_STATUSES = new Set([
   'CALL ENDED',
   'ENDED',
@@ -30,7 +31,7 @@ export function classifyCallStatus(status = '') {
   if (QUEUE_STATUSES.has(key)) return 'queued'
   if (LIVE_STATUSES.has(key)) return 'live'
   if (ENDED_STATUSES.has(key)) return 'ended'
-  if (SUCCESS_STATUSES.has(key)) return 'placed'
+  if (key === 'OK' || key === '') return 'placed'
   return 'unknown'
 }
 
@@ -80,7 +81,9 @@ function friendlyMakeCallError(res, bodyText = '') {
 }
 
 /**
- * POST /api/knowlarity/make-call
+ * POST https://myastrosutra.live/api/knowlarity/make-call
+ * Body format (same as talk.myastrosutra.live Click to call):
+ *   { "agent":"10digit", "customer":"10digit", "configId":1, "portalId":1030 }
  * Only call after markPendingMakeCall() for this attempt.
  */
 export async function makeKnowlarityCall({
@@ -100,6 +103,17 @@ export async function makeKnowlarityCall({
   if (!agentMobile || !customerMobile) {
     throw new Error('Pandit and customer mobile numbers are required')
   }
+  if (!/^[6-9]\d{9}$/.test(agentMobile) || !/^[6-9]\d{9}$/.test(customerMobile)) {
+    throw new Error('Valid 10-digit agent and customer mobiles are required')
+  }
+
+  // Match talk.myastrosutra.live curl: configId 1, portalId 1030.
+  const payload = {
+    agent: agentMobile,
+    customer: customerMobile,
+    configId: Number(configId) || 1,
+    portalId: Number(portalId) || DEFAULT_CALL_DATA_PORTAL_ID,
+  }
 
   const res = await fetch(`${ASTRO_API_BASE}knowlarity/make-call`, {
     method: 'POST',
@@ -109,12 +123,7 @@ export async function makeKnowlarityCall({
     },
     mode: 'cors',
     credentials: 'omit',
-    body: JSON.stringify({
-      agent: agentMobile,
-      customer: customerMobile,
-      configId: Number(configId) || 1,
-      portalId: Number(portalId) || DEFAULT_CALL_DATA_PORTAL_ID,
-    }),
+    body: JSON.stringify(payload),
   })
 
   const bodyText = await res.text().catch(() => '')
@@ -133,7 +142,10 @@ export async function makeKnowlarityCall({
   }
 
   const status = String(data?.status || data?.callStatus || '').trim()
-  const phase = classifyCallStatus(status)
+  const message = String(data?.message || '').trim()
+  const placedOk = /call\s*placed\s*successfully/i.test(message)
+    || /^success$/i.test(status)
+  const phase = placedOk ? 'live' : classifyCallStatus(status)
   const ok = res.status >= 200 && res.status < 300
     && (phase === 'queued' || phase === 'live' || phase === 'placed' || phase === 'unknown')
 
@@ -144,9 +156,17 @@ export async function makeKnowlarityCall({
     throw err
   }
 
+  // status:"success" / "Call placed successfully" → connected (live).
+  // Only real QUEUED statuses map to 'queued'.
+  let nextPhase = phase
+  if (phase === 'unknown' || phase === 'placed') nextPhase = 'dialing'
   return {
-    status,
-    phase: phase === 'unknown' || phase === 'placed' ? 'queued' : phase,
+    status: placedOk || nextPhase === 'live'
+      ? 'CONNECTED'
+      : (status || (nextPhase === 'dialing' ? 'CALLING' : status)),
+    phase: nextPhase,
+    uuid: data?.uuid || '',
+    message: message || '',
     raw: data,
   }
 }

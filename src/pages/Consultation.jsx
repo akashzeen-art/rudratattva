@@ -89,7 +89,7 @@ export default function Consultation() {
                       src={p.image}
                       alt={p.name}
                       loading="lazy"
-                      onError={e => { e.target.src = '/images/gems-and-jewels-logo.png' }}
+                      onError={e => { e.target.src = 'https://gems.b-cdn.net/gems-and-jewels-logo.png' }}
                     />
                     <span className={`consult-status-pill${p.available ? ' available' : ''}`}>
                       {p.available ? 'Available' : (p.status === 'BUSY' ? 'Busy' : p.status === 'BREAK' ? 'On break' : 'Offline')}

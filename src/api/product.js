@@ -20,7 +20,6 @@ import { getIdolProductImage } from '../data/idolProductImages'
 import { getIdolFixedPrice } from '../data/idolFixedPrices'
 import { getYantraFixedPrice } from '../data/yantraFixedPrices'
 import { getGemstoneFixedPrice } from '../data/gemstoneFixedPrices'
-import { DEMO_UNIT_PRICE, DEMO_PRICE_LABEL } from '../data/demoCommerce'
 
 const MAIN_NAV = {
   1: { label: 'Pujas', to: '/pujas' },
@@ -66,10 +65,17 @@ function sanitizeProductHtml(html = '') {
   const blockLabels = [
     'Dimension\\s+of\\s+Box',
     'Dimensions\\s+of\\s+Box',
+    'Base\\s*Dimension',
+    'Base\\s*Dimensions',
     'Weight\\s+of\\s+Set',
     'Weight\\s+of\\s+the\\s+Set',
     'Dimension',
     'Dimensions',
+    'Height',
+    'Width',
+    'Depth',
+    'Breadth',
+    'Base',
     'Weight',
     'Bead Size',
     'Nepal Bead Size',
@@ -143,8 +149,14 @@ function sanitizeProductHtml(html = '') {
     'Price\\s+Per\\s+Carats?',
     'Price\\s+per\\s+Carats?',
     'Dimension\\s+of\\s+Box',
+    'Base\\s*Dimensions?',
     'Weight\\s+of\\s+Set',
     'Dimensions?',
+    'Height',
+    'Width',
+    'Depth',
+    'Breadth',
+    'Base',
     'Weight',
   ]
   for (const label of headingLabels) {
@@ -157,6 +169,16 @@ function sanitizeProductHtml(html = '') {
     )
   }
   out = out.replace(/\bDimension(?:s)?(?:\s+of\s+Box)?\s*:?\s*[^\n<]*/gi, '')
+  out = out.replace(/\bBase\s*Dimensions?\s*:?\s*[^\n<]*/gi, '')
+  out = out.replace(/\bHeight\s*:?\s*[^\n<]*/gi, '')
+  out = out.replace(/\bWidth\s*:?\s*[^\n<]*/gi, '')
+  out = out.replace(/\bDepth\s*:?\s*[^\n<]*/gi, '')
+  out = out.replace(/\bBreadth\s*:?\s*[^\n<]*/gi, '')
+  // "Base 1.3 (W) inches" / "Base: 2.4 (L) x 1.3 (W) inches"
+  out = out.replace(
+    /\bBase\s*:?\s*(?:approx\.?\s*)?\d+(?:\.\d+)?(?:\s*\(\s*[LWBHDlwbhd]\s*\))?(?:\s*[x×]\s*\d+(?:\.\d+)?(?:\s*\(\s*[LWBHDlwbhd]\s*\))?)*\s*(?:inches?|inch|cm|mm)?\.?/gi,
+    '',
+  )
   out = out.replace(/\bWeight(?:\s+of\s+(?:the\s+)?Set)?\s*:?\s*[^\n<]*/gi, '')
   out = out.replace(/\bAvailable\s*Quantity\s*:?\s*[^\n<]*/gi, '')
   out = out.replace(/\bAvailability\s*:?\s*[^\n<]*/gi, '')
@@ -200,14 +222,17 @@ function sanitizeProductHtml(html = '') {
     '',
   )
   out = out.replace(/<(?:strong|b)[^>]*>\s*\.\s*<\/(?:strong|b)>/gi, '')
-  // Bare leftover box-dimension fragments like "6.4 (H) x"
-  out = out.replace(/\b\d+(?:\.\d+)?\s*\(\s*[HWDLhwdl]\s*\)\s*[x×]\s*/gi, '')
-  out = out.replace(/\b\d+(?:\.\d+)?\s*\(\s*[HWDLhwdl]\s*\)\b/gi, '')
+  // Bare leftover box-dimension fragments like "6.4 (H) x" / "1.3 (W) inches"
+  out = out.replace(/\b\d+(?:\.\d+)?\s*\(\s*[HWDLhwdlBb]\s*\)\s*[x×]\s*/gi, '')
+  out = out.replace(
+    /\b\d+(?:\.\d+)?\s*\(\s*[HWDLhwdlBb]\s*\)\s*(?:inches?|inch|cm|mm)?\.?/gi,
+    '',
+  )
   // Bare currency amounts left after labels were stripped (e.g. "Rs.135000", "₹ 1,35,000")
   out = out.replace(/(?:Rs\.?|INR|₹)\s*[\d,]+(?:\.\d+)?/gi, '')
-  out = out.replace(/\b\d+(?:\.\d+)?\s*(?:gm|gms|grams?|kg)\b/gi, '')
+  out = out.replace(/\b\d+(?:\.\d+)?\s*(?:gm|gms|grams?|kg|kgs)\b/gi, '')
   out = out.replace(
-    /\b\d+(?:\.\d+)?\s*\(\s*[LWlw]\s*\)\s*[x×]\s*\d+(?:\.\d+)?\s*\(\s*[LWlw]\s*\)\s*(?:Inches?|inch|cm|mm)?/gi,
+    /\b\d+(?:\.\d+)?\s*\(\s*[LWlwBb]\s*\)\s*[x×]\s*\d+(?:\.\d+)?\s*\(\s*[LWlwBb]\s*\)\s*(?:Inches?|inch|cm|mm)?\.?/gi,
     '',
   )
   // Dead "Read more" article links from legacy catalogue HTML
@@ -822,28 +847,16 @@ export async function loadProductPage(slugValue) {
     }
   }
 
-  // Demo commerce: flat ₹251, no paid add-ons that change the total.
-  basePrice = DEMO_UNIT_PRICE
-  range = { min: DEMO_UNIT_PRICE, max: DEMO_UNIT_PRICE, label: DEMO_PRICE_LABEL }
-  if (variants.length) {
-    variants = variants.map((v) => ({ ...v, price: DEMO_UNIT_PRICE }))
-  }
-  energization = (energization || [])
-    .filter((e) => /energized/i.test(String(e.name || '')))
-    .map((e) => ({ ...e, price: 0 }))
-  certification = (certification || []).map((c) => ({ ...c, price: 0 }))
-  const demoBundles = (bundles || []).map((b) => ({ ...b, price: 0 }))
-
   return {
     id: d.id || d.product_id,
     slug: slugValue,
     name: productName,
     code: d.product_code || '',
-    price: DEMO_UNIT_PRICE,
-    priceLabel: DEMO_PRICE_LABEL,
-    priceMin: DEMO_UNIT_PRICE,
-    priceMax: DEMO_UNIT_PRICE,
-    hasPriceRange: false,
+    price: basePrice,
+    priceLabel: range.label,
+    priceMin: range.min,
+    priceMax: range.max,
+    hasPriceRange: range.min !== range.max,
     shortDescription: brandify(shortRaw),
     longDescription: brandify(longRaw),
     beadSize: '',
@@ -867,7 +880,7 @@ export async function loadProductPage(slugValue) {
     reviewCount: Number(d.review_count) || 0,
     energization,
     certification,
-    bundles: demoBundles,
+    bundles,
     wearOptions,
     necklaceDesigns,
     braceletDesigns,

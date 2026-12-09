@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
-import { DEMO_UNIT_PRICE } from '../data/demoCommerce'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 function normalizeMobile(value = '') {
   return String(value).replace(/\D/g, '').slice(0, 10)
@@ -15,6 +14,21 @@ function formatAmount(amount) {
   return `₹${n.toLocaleString('en-IN')}`
 }
 
+function saveLocalOrder(order) {
+  try {
+    const raw = localStorage.getItem('rudra-tattva-orders')
+    const list = raw ? JSON.parse(raw) : []
+    const next = Array.isArray(list) ? list : []
+    next.unshift(order)
+    localStorage.setItem('rudra-tattva-orders', JSON.stringify(next.slice(0, 50)))
+  } catch {
+    /* ignore */
+  }
+}
+
+/**
+ * Local order only — save product total + thank-you. No payment gateway / Easebuzz.
+ */
 export default function BuyNowModal({
   open,
   productName = '',
@@ -24,31 +38,44 @@ export default function BuyNowModal({
   onClose,
   onComplete,
 }) {
-  const [step, setStep] = useState('mobile') // mobile | confirm
+  const [step, setStep] = useState('mobile') // mobile | confirm | done
   const [mobile, setMobile] = useState('')
+  const [savedMobile, setSavedMobile] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const orderSavedRef = useRef(false)
 
-  const amount = useMemo(() => DEMO_UNIT_PRICE, [productAmount])
+  const amount = useMemo(() => {
+    const n = Number(productAmount)
+    return Number.isFinite(n) && n > 0 ? n : 0
+  }, [productAmount])
 
   useEffect(() => {
-    if (!open) return undefined
+    if (!open) {
+      orderSavedRef.current = false
+      return undefined
+    }
+    // Keep thank-you visible even if parent clears cart / amount.
+    if (orderSavedRef.current || step === 'done') return undefined
+
     const seedMobile = normalizeMobile(initialMobile || shipping?.mobile || '')
     setMobile(seedMobile)
+    setSavedMobile('')
     setError('')
     setLoading(false)
     setStep(isValidMobile(seedMobile) ? 'confirm' : 'mobile')
     return undefined
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- don't reset while thank-you is showing
   }, [open, productAmount, initialMobile, shipping])
 
   useEffect(() => {
     if (!open) return undefined
     const onKey = (e) => {
-      if (e.key === 'Escape' && !loading) onClose?.()
+      if (e.key === 'Escape' && !loading && step !== 'done') onClose?.()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [open, loading, onClose])
+  }, [open, loading, step, onClose])
 
   if (!open) return null
 
@@ -75,22 +102,30 @@ export default function BuyNowModal({
     setLoading(true)
     setError('')
     const msisdn = normalizeMobile(mobile)
-    onComplete?.({
+    const order = {
+      id: `ORD-${Date.now()}`,
+      createdAt: new Date().toISOString(),
       mobile: msisdn,
+      productName: productName || 'Order',
       amount,
-      productName,
-      shipping,
-      status: 'done',
-    })
+      currency: 'INR',
+      shipping: shipping || null,
+      status: 'saved',
+    }
+    saveLocalOrder(order)
+    orderSavedRef.current = true
+    setSavedMobile(msisdn)
     setLoading(false)
-    onClose?.()
+    setStep('done')
+    // Parent must keep this modal mounted for thank-you (clear cart on Done/close).
+    onComplete?.(order)
   }
 
   return (
     <div
       className="bn-modal-overlay"
       role="presentation"
-      onClick={() => !loading && onClose?.()}
+      onClick={() => !loading && step !== 'done' && onClose?.()}
     >
       <div
         className="bn-modal"
@@ -110,9 +145,11 @@ export default function BuyNowModal({
         </button>
 
         <h2 id="bn-modal-title" className="bn-modal-title">
-          {step === 'mobile' ? 'Enter mobile number' : 'Confirm order'}
+          {step === 'mobile' && 'Enter mobile number'}
+          {step === 'confirm' && 'Confirm order'}
+          {step === 'done' && 'Thank you for purchasing'}
         </h2>
-        {productName ? <p className="bn-modal-sub">{productName}</p> : null}
+        {productName && step !== 'done' ? <p className="bn-modal-sub">{productName}</p> : null}
 
         {step === 'mobile' && (
           <form className="bn-modal-form" onSubmit={submitMobile}>
@@ -178,6 +215,21 @@ export default function BuyNowModal({
               Change number
             </button>
           </form>
+        )}
+
+        {step === 'done' && (
+          <div className="bn-done">
+            <p className="bn-done-msg">
+              Thank you for purchasing. Your order is saved with us — we will contact you on{' '}
+              <strong>+91 {savedMobile || mobile}</strong> shortly.
+            </p>
+            {amount > 0 ? (
+              <p className="bn-modal-sub">Order total: {formatAmount(amount)}</p>
+            ) : null}
+            <button type="button" className="pd-btn pd-btn-solid bn-submit" onClick={onClose}>
+              Done
+            </button>
+          </div>
         )}
       </div>
     </div>

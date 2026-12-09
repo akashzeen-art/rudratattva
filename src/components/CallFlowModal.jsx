@@ -51,6 +51,7 @@ export default function CallFlowModal({ open, pandit, onClose }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [callStatus, setCallStatus] = useState('')
+  const [callMessage, setCallMessage] = useState('')
   const [showQr, setShowQr] = useState(false)
 
   const phaseRef = useRef('idle')
@@ -68,6 +69,7 @@ export default function CallFlowModal({ open, pandit, onClose }) {
     setError('')
     setShowQr(false)
     setCallStatus('')
+    setCallMessage('')
     setPacks([])
     setSelectedPack('')
     setClickId('')
@@ -105,12 +107,13 @@ export default function CallFlowModal({ open, pandit, onClose }) {
     if (!open || !inCallSession) return undefined
 
     const stop = startPanditStatusSocket({
-      onCallStatus: ({ mobile: cust, agent, status }) => {
+      onCallStatus: ({ mobile: cust, agent, status, message }) => {
         const me = mobileRef.current
         if (me && cust && cust !== me) return
         if (panditPhoneRef.current && agent && agent !== panditPhoneRef.current) return
         const phase = classifyCallStatus(status)
-        setCallStatus(status)
+        setCallStatus(status || '')
+        if (message) setCallMessage(String(message))
         if (phase === 'queued') {
           phaseRef.current = 'queued'
           setStep('queued')
@@ -196,7 +199,7 @@ export default function CallFlowModal({ open, pandit, onClose }) {
       // Enough talk time → dial immediately.
       if (hasRemainingTalkTime(next)) {
         setSubscribed(true)
-        await placeCall(msisdn, next)
+        await placeCall(msisdn)
         return
       }
 
@@ -233,7 +236,7 @@ export default function CallFlowModal({ open, pandit, onClose }) {
     }
   }
 
-  async function placeCall(msisdn, bal) {
+  async function placeCall(msisdn) {
     if (!panditPhone) {
       setError('This Pandit Ji has no phone number on file.')
       setStep('error')
@@ -244,35 +247,36 @@ export default function CallFlowModal({ open, pandit, onClose }) {
     phaseRef.current = 'dialing'
     markPendingMakeCall(`${msisdn}-${panditPhone}-${Date.now()}`)
 
-    // Best-effort: mark pandit busy while we bridge the call.
     try {
-      await updatePanditStatus({ mobile: panditPhone, status: 'BUSY' })
-    } catch {
-      /* non-blocking */
-    }
-
-    try {
+      // Same payload as talk.myastrosutra.live Click to call:
+      // { agent, customer, configId: 1, portalId: 1030 }
+      // Do NOT mark pandit BUSY before make-call — that forced queue.
       const result = await makeKnowlarityCall({
         agent: panditPhone,
         customer: msisdn,
-        portalId: bal?.portalId || DEFAULT_CALL_DATA_PORTAL_ID,
+        configId: 1,
+        portalId: DEFAULT_CALL_DATA_PORTAL_ID,
       })
       if (cancelledRef.current) return
-      setCallStatus(result.status || result.phase)
+      // Map make-call response onto UI:
+      // { status:"success", message:"Call placed successfully", uuid } → live / CONNECTED
+      // real QUEUED → queue; otherwise stay on dialing until socket updates
+      setCallMessage(result.message || '')
       if (result.phase === 'live') {
         phaseRef.current = 'live'
+        setCallStatus(result.status || 'CONNECTED')
         setStep('live')
-      } else {
+      } else if (result.phase === 'queued') {
         phaseRef.current = 'queued'
+        setCallStatus(result.status || 'QUEUED')
         setStep('queued')
+      } else {
+        phaseRef.current = 'dialing'
+        setCallStatus(result.status || 'CALLING')
+        setStep('dialing')
       }
     } catch (err) {
       if (cancelledRef.current) return
-      try {
-        await updatePanditStatus({ mobile: panditPhone, status: 'AVAILABLE' })
-      } catch {
-        /* ignore */
-      }
       setError(err.message || 'Unable to place the call')
       setStep('error')
     }
@@ -334,9 +338,9 @@ export default function CallFlowModal({ open, pandit, onClose }) {
 
         <div className="call-modal-head">
           <img
-            src={pandit.image || '/images/gems-and-jewels-logo.png'}
+            src={pandit.image || 'https://gems.b-cdn.net/gems-and-jewels-logo.png'}
             alt=""
-            onError={e => { e.target.src = '/images/gems-and-jewels-logo.png' }}
+            onError={e => { e.target.src = 'https://gems.b-cdn.net/gems-and-jewels-logo.png' }}
           />
           <div>
             <p className="call-modal-kicker">Talk to Panditji</p>
@@ -436,17 +440,19 @@ export default function CallFlowModal({ open, pandit, onClose }) {
             <p className="call-live-title">
               {step === 'dialing' && 'Connecting your call…'}
               {step === 'queued' && 'You are in the queue'}
-              {step === 'live' && 'Call in progress'}
+              {step === 'live' && 'Call connected'}
             </p>
             <p className="call-live-sub">
               {step === 'queued'
                 ? 'Please stay on this screen. We will connect you when Pandit Ji is free.'
                 : step === 'live'
-                  ? 'Please answer your phone if it rings. Do not close this window.'
+                  ? (callMessage || 'Call placed successfully. Please answer your phone if it rings.')
                   : 'Placing the call through our secure bridge…'}
             </p>
             {callStatus && (
-              <p className="call-status-chip">{String(callStatus).replace(/_/g, ' ')}</p>
+              <p className="call-status-chip">
+                Status: {String(callStatus).replace(/_/g, ' ')}
+              </p>
             )}
             {showQr && (
               <p className="call-qr-note">

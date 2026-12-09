@@ -7,6 +7,7 @@ import {
 } from '../data/catalogFilters'
 import {
   getRegularRedirect,
+  getRudrakshaFixedPrice,
   mapRudrakshaChildrenToRegular,
   mapRudrakshaSectionImages,
 } from '../data/rudrakshaRegular'
@@ -23,11 +24,40 @@ import { getYantraProductImage } from '../data/yantraProductImages'
 import { getGemstoneProductImage } from '../data/gemstoneProductImages'
 import { isGemstoneOnDemand, markHighestCaratOnDemand } from '../data/gemstoneOnDemand'
 import { getIdolProductImage } from '../data/idolProductImages'
+import { getIdolFixedPrice } from '../data/idolFixedPrices'
+import { getYantraFixedPrice } from '../data/yantraFixedPrices'
+import { getGemstoneFixedPrice } from '../data/gemstoneFixedPrices'
 import {
   getGemstoneBuyRedirect,
   mapGemstoneChildrenToBuy,
 } from '../data/gemstoneBuy'
 import { BRAND_LOGO } from '../data/brand'
+
+/** User-supplied catalogue prices — never invent or use demo flats. */
+function fixedCataloguePriceForSlug(slug = '') {
+  const s = String(slug || '').replace(/^\//, '')
+  return (
+    getRudrakshaFixedPrice(s) ??
+    getIdolFixedPrice(s) ??
+    getYantraFixedPrice(s) ??
+    getGemstoneFixedPrice(s) ??
+    null
+  )
+}
+
+function withFixedCataloguePrice(item, slug = '') {
+  if (!item) return item
+  const fixed = fixedCataloguePriceForSlug(slug)
+  if (fixed == null) return item
+  const label = fixed.toLocaleString('en-IN')
+  return {
+    ...item,
+    price: fixed,
+    priceLabel: label,
+    priceMin: fixed,
+    priceMax: fixed,
+  }
+}
 
 const MAIN_TYPE = {
   1: 'puja',
@@ -561,14 +591,17 @@ function normalizeLocalProduct(item) {
       getPujaProductImage(slug) ||
       getIdolProductImage(slug)
     const to = item.to?.startsWith('/') ? item.to : item.slug ? `/${item.slug}` : item.to || '#'
-    return {
-      ...item,
-      name: brandify(item.name || 'Product'),
-      to,
-      img: localImg || item.img || item.image || BRAND_LOGO,
-      image: localImg || item.image || item.img || BRAND_LOGO,
-      onDemand: item.onDemand === true || isGemstoneOnDemand(slug || to),
-    }
+    return withFixedCataloguePrice(
+      {
+        ...item,
+        name: brandify(item.name || 'Product'),
+        to,
+        img: localImg || item.img || item.image || BRAND_LOGO,
+        image: localImg || item.image || item.img || BRAND_LOGO,
+        onDemand: item.onDemand === true || isGemstoneOnDemand(slug || to),
+      },
+      slug,
+    )
   }
   const mapped = mapProduct(item)
   const slug = String(mapped.to || '').replace(/^\//, '')
@@ -582,7 +615,7 @@ function normalizeLocalProduct(item) {
     mapped.image = localImg
   }
   mapped.onDemand = mapped.onDemand === true || isGemstoneOnDemand(slug)
-  return mapped
+  return withFixedCataloguePrice(mapped, slug)
 }
 
 /**
