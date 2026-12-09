@@ -4,6 +4,10 @@ import { BRASS_IDOL_CATEGORY_IMAGES } from './brassIdolImages.js'
 const YANTRA_OUTER = 'https://gems.b-cdn.net/yantra%20outer/'
 
 export const CATEGORY_BANNER_OVERRIDES = {
+  'c/rudraksha': 'https://gems.b-cdn.net/01-nepal-rudraksha.jpg',
+  'p/rudraksha-1-mukhi---21-mukhi': 'https://gems.b-cdn.net/01-nepal-rudraksha.jpg',
+  'p/rudraksha-1-mukhi-21-mukhi-java-indonesia': 'https://gems.b-cdn.net/02-java-indonesian-rudraksha.jpg',
+  'p/rudraksha-bracelets': 'https://gems.b-cdn.net/03-rudraksha-bracelets.jpg',
   'p/rudraksha-kantha-rudraksha-mala': 'https://gems.b-cdn.net/Malasndkanthas.png',
   'c/god-and-goddess-idols': 'https://gems.b-cdn.net/brassidolsnew/01_Shiva_Idol.jpg',
   'c/yantras-and-mahayantras': `${YANTRA_OUTER}yantra-sheets-banner.png`,
