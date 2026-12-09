@@ -356,7 +356,7 @@ function WorldYantra() {
       {/* Yantra image */}
       <div ref={yantraRef} className="dc-yantra-display">
         <div className="dc-yantra-glow" />
-        <img src="/image/yantra/Golden Sri Yantra on Red Velvet-1.png" alt="Sri Yantra" />
+        <img src="https://gems.b-cdn.net/yantra%20outer/Golden%20Sri%20Yantra%20on%20Red%20Velvet-1.png" alt="Sri Yantra" />
         <div className="dc-yantra-ring" />
       </div>
 
@@ -509,9 +509,9 @@ function WorldPuja() {
 
 /* ── World 07 – Final Collection Universe ── */
 const FINAL_WORLDS = [
-  { label: 'Rudraksha', sub: 'Nepal & Java beads', img: '/image/rudraksh/01-nepal-rudraksha.jpg', to: '/rudraksha', color: '#8b4513' },
+  { label: 'Rudraksha', sub: 'Nepal & Java beads', img: 'https://gems.b-cdn.net/01-nepal-rudraksha.jpg', to: '/rudraksha', color: '#8b4513' },
   { label: 'Gemstones', sub: 'Jyotish certified', img: 'https://gems.b-cdn.net/gemstones/Purple%20Sapphire%20(Khooni%20Neelam).jpg', to: '/p/natural-jyotish-gemstones', color: '#1a6bff' },
-  { label: 'Yantras', sub: 'Sacred geometry', img: '/image/yantra/Golden Sri Yantra on Red Velvet-1.png', to: '/yantra', color: '#d4af37' },
+  { label: 'Yantras', sub: 'Sacred geometry', img: 'https://gems.b-cdn.net/yantra%20outer/Golden%20Sri%20Yantra%20on%20Red%20Velvet-1.png', to: '/yantra', color: '#d4af37' },
   { label: 'Idols', sub: 'Brass & bronze', img: 'https://gems.b-cdn.net/idols/03_Silver_Idols.jpg', to: '/idols', color: '#b8860b' },
   { label: 'Pujas', sub: 'Vedic rituals', img: 'https://gems.b-cdn.net/pujas/06_Navagraha_Shanti_Puja.jpg', to: '/pujas', color: '#ff6b35' },
 ]

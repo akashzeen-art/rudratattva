@@ -6,6 +6,7 @@ import { useWishlist } from '../context/WishlistContext'
 import { useAuth } from '../context/AuthContext'
 import { searchProductsByName } from '../api/productSearch'
 import { getProductThumb } from '../data/productThumb'
+import { BRAND_LOGO, INDIA_FLAG, onBrandLogoFallback } from '../data/brand'
 import '../App.css'
 
 const PREVIEW_COUNT = 8
@@ -176,8 +177,8 @@ export default function Navbar() {
     <nav className="navbar">
       <div className="nav-middle">
         <NavLink to="/" className="nav-logo" onClick={() => setMenuOpen(false)}>
-          <img src="/images/gems-and-jewels-logo.png" alt="Gems & Jewels" className="logo-desk" />
-          <img src="/images/gems-and-jewels-logo.png" alt="Gems & Jewels" className="logo-mob" />
+          <img src={BRAND_LOGO} alt="Gems & Jewels" className="logo-desk" onError={onBrandLogoFallback} />
+          <img src={BRAND_LOGO} alt="Gems & Jewels" className="logo-mob" onError={onBrandLogoFallback} />
         </NavLink>
 
         <div className={`nav-search-wrap${searchOpen ? ' open' : ''}`} ref={searchWrapRef}>
@@ -219,7 +220,7 @@ export default function Navbar() {
                   <img
                     src={getProductThumb(item.slug)}
                     alt=""
-                    onError={(e) => { e.target.src = '/images/gems-and-jewels-logo.png' }}
+                    onError={onBrandLogoFallback}
                   />
                   <span>{item.name}</span>
                 </button>
@@ -254,7 +255,7 @@ export default function Navbar() {
             <i className={`fa-${isLoggedIn ? 'solid' : 'regular'} fa-user`} />
           </Link>
           <div className="currency-btn currency-india" aria-label="India">
-            <img src="/images/shared/india.svg" alt="India" />
+            <img src={INDIA_FLAG} alt="India" />
             <span>INR</span>
           </div>
           <button

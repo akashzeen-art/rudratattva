@@ -17,6 +17,7 @@ import ProductPage from './pages/ProductPage'
 import Consultation from './pages/Consultation'
 import ContactUs from './pages/ContactUs'
 import TermsOfSale from './pages/TermsOfSale'
+import CheckoutReturn from './pages/CheckoutReturn'
 
 export default function App() {
   return (
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/account" element={<AccountPage />} />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/terms-of-sale" element={<TermsOfSale />} />
+          <Route path="/checkout-return" element={<CheckoutReturn />} />
           <Route path="/privacy-policy" element={<Navigate to="/terms-of-sale" replace />} />
 
           <Route path="/rudraksha" element={<MainCategoryPage type="rudraksha" />} />

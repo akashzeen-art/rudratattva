@@ -11,6 +11,7 @@ import { CURATED_PUJA_BY_SLUG } from '../data/curatedPujas'
 import ShippingDetailsModal from '../components/ShippingDetailsModal'
 import BuyNowModal from '../components/BuyNowModal'
 import ShareProduct from '../components/ShareProduct'
+import { onBrandLogoFallback } from '../data/brand'
 
 function canOfferEnergization(item) {
   if (CURATED_PUJA_BY_SLUG[item.slug]) return false
@@ -32,7 +33,6 @@ function displayOptions(item) {
 export default function CartPage() {
   const {
     items,
-    updateQuantity,
     updateEnergization,
     removeItem,
     clearCart,
@@ -109,7 +109,7 @@ export default function CartPage() {
                   <img
                     src={getProductThumb(item.slug, item.image)}
                     alt={item.name}
-                    onError={e => { e.target.src = '/images/gems-and-jewels-logo.png' }}
+                    onError={onBrandLogoFallback}
                   />
                 </Link>
                 <div className="pd-cart-info">
@@ -142,33 +142,11 @@ export default function CartPage() {
                     </div>
                   ) : null}
 
-                  {Number(item.unitPrice) > 0 && Number(item.quantity) > 1 ? (
-                    <p className="pd-cart-unit">
-                      ₹{Number(item.unitPrice).toLocaleString('en-IN')} each
-                    </p>
-                  ) : null}
-
                   {showOpenBox ? (
                     <p className="pd-open-box-note pd-open-box-note--cart">{OPEN_BOX_DELIVERY_TEXT}</p>
                   ) : null}
 
-                  <div className="pd-cart-qty">
-                    <button
-                      type="button"
-                      onClick={() => updateQuantity(item.lineKey, item.quantity - 1)}
-                      aria-label="Decrease"
-                    >
-                      −
-                    </button>
-                    <span>{item.quantity}</span>
-                    <button
-                      type="button"
-                      onClick={() => updateQuantity(item.lineKey, item.quantity + 1)}
-                      aria-label="Increase"
-                    >
-                      +
-                    </button>
-                  </div>
+                  <p className="pd-cart-unit">Qty: 1 · ₹251 one-time (one product only)</p>
                 </div>
                 <div className="pd-cart-side">
                   {lineTotal > 0 ? (
@@ -220,7 +198,9 @@ export default function CartPage() {
                       Subtotal: ₹{subtotal.toLocaleString('en-IN')}
                     </p>
                   ) : null}
-                  <p className="pd-cart-summary-note">Enter shipping details to place your order</p>
+                  <p className="pd-cart-summary-note">
+                    One product · one unit · ₹251 via Easebuzz (one-time)
+                  </p>
                   <button
                     type="button"
                     className={`pd-btn pd-btn-solid${!(subtotal > 0) ? ' is-disabled' : ''}`}

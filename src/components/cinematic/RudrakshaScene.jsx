@@ -13,9 +13,9 @@ function RudrakshaWorld({ progressRef, mobile }) {
   const satellites = useMemo(() => {
     const imgs = [
       CINEMATIC_ASSETS.rudraksha,
-      '/image/nepal_rudraksh/03-3-mukhi-nepali-rudraksha.jpg',
-      '/image/nepal_rudraksh/04-4-mukhi-nepali-rudraksha.jpg',
-      '/image/nepal_rudraksh/01-ek-mukhi-half-moon-rudraksha.jpg',
+      'https://gems.b-cdn.net/nepal_rudraksh/03_3_Mukhi_Nepal_Rudraksha.jpg',
+      'https://gems.b-cdn.net/nepal_rudraksh/04_4_Mukhi_Nepal_Rudraksha.jpg',
+      'https://gems.b-cdn.net/nepal_rudraksh/01_1_Mukhi_Half_Moon.jpg',
     ]
     return Array.from({ length: mobile ? 3 : 4 }, (_, i) => ({
       src: imgs[i % imgs.length],

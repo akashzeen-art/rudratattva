@@ -7,6 +7,7 @@ import {
   stopPreloaderSound,
   unlockSoundFromTap,
 } from '../audio/siteSounds'
+import { PRELOADER_LOGO, onBrandLogoFallback } from '../data/brand'
 import './TempleIntro.css'
 
 const PARTICLES = Array.from({ length: 22 }, (_, i) => i)
@@ -166,7 +167,7 @@ export default function TempleIntro({ onComplete }) {
       </div>
 
       <div ref={logoRef} className="ti-logo">
-        <img src="/images/gems-and-jewels-logo.png" alt="Rudra Centre" />
+        <img src={PRELOADER_LOGO} alt="Gems & Jewels" onError={onBrandLogoFallback} />
       </div>
 
       <div ref={dividerRef} className="ti-divider" aria-hidden="true">

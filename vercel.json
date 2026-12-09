@@ -7,10 +7,7 @@
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/data/(.*)", "destination": "/data/$1" },
-    { "source": "/image/(.*)", "destination": "/image/$1" },
-    { "source": "/images/(.*)", "destination": "/images/$1" },
     { "source": "/assets/(.*)", "destination": "/assets/$1" },
-    { "source": "/audio/(.*)", "destination": "/audio/$1" },
-    { "source": "/((?!api/|data/|image/|images/|assets/|audio/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|data/|assets/).*)", "destination": "/index.html" }
   ]
 }

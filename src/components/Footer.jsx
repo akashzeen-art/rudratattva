@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { whatsAppHref } from './WhatsAppFab'
+import { BRAND_LOGO, onBrandLogoFallback } from '../data/brand'
 import '../App.css'
 
 export default function Footer() {
@@ -7,7 +8,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <img src="/images/gems-and-jewels-logo.png" alt="Gems & Jewels" />
+          <img src={BRAND_LOGO} alt="Gems & Jewels" onError={onBrandLogoFallback} />
           <p>
             Authentic Rudraksha, gemstones, yantras, idols and Vedic puja services —
             guided by tradition and care.

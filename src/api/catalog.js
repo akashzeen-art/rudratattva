@@ -27,6 +27,7 @@ import {
   getGemstoneBuyRedirect,
   mapGemstoneChildrenToBuy,
 } from '../data/gemstoneBuy'
+import { BRAND_LOGO } from '../data/brand'
 
 const MAIN_TYPE = {
   1: 'puja',
@@ -402,7 +403,7 @@ function mapProduct(item) {
     id: item.product_id || item.id,
     name: brandify(item.product_name || item.name || 'Product'),
     sku: item.product_code || '',
-    img: item.image || '/images/shared/logo.jpg',
+    img: item.image || BRAND_LOGO,
     price,
     priceLabel: formatListingPrice(priceRaw),
     beadSize: '',
@@ -418,7 +419,7 @@ function mapCategory(item) {
   return {
     label: item.name || 'Category',
     to: slug.startsWith('/') ? slug : `/${slug}`,
-    img: item.image || '/images/shared/logo.jpg',
+    img: item.image || BRAND_LOGO,
   }
 }
 
@@ -564,8 +565,8 @@ function normalizeLocalProduct(item) {
       ...item,
       name: brandify(item.name || 'Product'),
       to,
-      img: localImg || item.img || item.image || '/images/shared/logo.jpg',
-      image: localImg || item.image || item.img || '/images/shared/logo.jpg',
+      img: localImg || item.img || item.image || BRAND_LOGO,
+      image: localImg || item.image || item.img || BRAND_LOGO,
       onDemand: item.onDemand === true || isGemstoneOnDemand(slug || to),
     }
   }
@@ -711,7 +712,7 @@ export async function loadCatalogPage(slugValue, pageNo = 1, filters = {}) {
     ? (page?.children || cat?.children || []).map(c => ({
         label: brandify(c.label || c.name || 'Category'),
         to: c.to?.startsWith('/') ? c.to : `/${String(c.slug || c.to || '').replace(/^\//, '')}`,
-        img: c.img || c.image || '/images/shared/logo.jpg',
+        img: c.img || c.image || BRAND_LOGO,
         slug: String(c.slug || c.to || '').replace(/^\//, ''),
       }))
     : []

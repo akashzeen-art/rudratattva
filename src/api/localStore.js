@@ -19,6 +19,7 @@ import { mapJavaRudrakshaChildImages } from '../data/javaRudrakshaImages'
 import { mapIdolsHomeSectionImages } from '../data/idolsHomeImages'
 import { getCategoryBannerOverride } from '../data/categoryBannerImages'
 import { CURATED_PUJA_BY_SLUG, PUJA_PRICE_OVERRIDES } from '../data/curatedPujas'
+import { DEMO_UNIT_PRICE, applyDemoPriceToList } from '../data/demoCommerce'
 
 function safeSlug(slug = '') {
   return String(slug || '').replace(/^\//, '').replace(/[\\/]+/g, '__')
@@ -102,7 +103,10 @@ async function fetchStaticPageBundle(slugValue = '', pageNo = 1, filters = {}) {
   children = mapBrassIdolSectionImages(children, slug)
   children = mapIdolsHomeSectionImages(children, slug)
   children = mapJavaRudrakshaChildImages(children, slug)
-  let products = filterCatalogProducts(bundle.page?.products || [], slug, mainprodtype)
+  let products = applyDemoPriceToList(
+    filterCatalogProducts(bundle.page?.products || [], slug, mainprodtype),
+  )
+  children = applyDemoPriceToList(children)
   // Brass Idols etc.: prefer pre-flattened products on the shard; hide sub-category cards.
   if (FLATTEN_IDOL_TO_PRODUCTS_SLUGS.has(slug)) {
     children = []

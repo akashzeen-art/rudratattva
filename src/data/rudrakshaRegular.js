@@ -173,17 +173,17 @@ export function isKeptRudrakshaProduct(slug = '') {
 
 /** Top-level Rudraksha section cards (Nepal / Java / Bracelets / Malas). */
 export const RUDRAKSHA_SECTION_IMAGES = {
-  'c/rudraksha': '/image/rudraksh/01-nepal-rudraksha.jpg',
-  'p/rudraksha-1-mukhi---21-mukhi': '/image/rudraksh/01-nepal-rudraksha.jpg',
-  'p/rudraksha-1-mukhi-21-mukhi-java-indonesia': '/image/rudraksh/02-java-indonesian-rudraksha.jpg',
-  'p/rudraksha-bracelets': '/image/rudraksh/03-rudraksha-bracelets.jpg',
-  'p/rudraksha-kantha-rudraksha-mala': '/image/Malasndkanthas.png',
+  'c/rudraksha': 'https://gems.b-cdn.net/01-nepal-rudraksha.jpg',
+  'p/rudraksha-1-mukhi---21-mukhi': 'https://gems.b-cdn.net/01-nepal-rudraksha.jpg',
+  'p/rudraksha-1-mukhi-21-mukhi-java-indonesia': 'https://gems.b-cdn.net/02-java-indonesian-rudraksha.jpg',
+  'p/rudraksha-bracelets': 'https://gems.b-cdn.net/03-rudraksha-bracelets.jpg',
+  'p/rudraksha-kantha-rudraksha-mala': 'https://gems.b-cdn.net/Malasndkanthas.png',
 }
 
-/** Catalogue-owned image: bundled /image/* or our Bunny CDN (gems.b-cdn.net). */
+/** Catalogue-owned image: our Bunny CDN (gems.b-cdn.net). */
 export function isCatalogImageSrc(src = '') {
   const s = String(src || '')
-  return s.startsWith('/image/') || /^https:\/\/gems\.b-cdn\.net\//i.test(s)
+  return /^https:\/\/gems\.b-cdn\.net\//i.test(s)
 }
 
 export function isRudrakshaRegularParent(slug = '') {

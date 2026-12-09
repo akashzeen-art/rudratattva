@@ -20,6 +20,7 @@ import { getIdolProductImage } from '../data/idolProductImages'
 import { getIdolFixedPrice } from '../data/idolFixedPrices'
 import { getYantraFixedPrice } from '../data/yantraFixedPrices'
 import { getGemstoneFixedPrice } from '../data/gemstoneFixedPrices'
+import { DEMO_UNIT_PRICE, DEMO_PRICE_LABEL } from '../data/demoCommerce'
 
 const MAIN_NAV = {
   1: { label: 'Pujas', to: '/pujas' },
@@ -512,7 +513,7 @@ export async function loadProductPage(slugValue) {
   }
   if (javaCdnImg) images = [{ src: javaCdnImg, alt: productName }]
   if (!images.length) {
-    images = [{ src: '/images/gems-and-jewels-logo.png', alt: 'Gems & Jewels' }]
+    images = [{ src: 'https://gems.b-cdn.net/gems-and-jewels-logo.png', alt: 'Gems & Jewels' }]
   }
 
   const collapsedVariants = collapseFinishVariants(
@@ -821,16 +822,28 @@ export async function loadProductPage(slugValue) {
     }
   }
 
+  // Demo commerce: flat ₹251, no paid add-ons that change the total.
+  basePrice = DEMO_UNIT_PRICE
+  range = { min: DEMO_UNIT_PRICE, max: DEMO_UNIT_PRICE, label: DEMO_PRICE_LABEL }
+  if (variants.length) {
+    variants = variants.map((v) => ({ ...v, price: DEMO_UNIT_PRICE }))
+  }
+  energization = (energization || [])
+    .filter((e) => /energized/i.test(String(e.name || '')))
+    .map((e) => ({ ...e, price: 0 }))
+  certification = (certification || []).map((c) => ({ ...c, price: 0 }))
+  const demoBundles = (bundles || []).map((b) => ({ ...b, price: 0 }))
+
   return {
     id: d.id || d.product_id,
     slug: slugValue,
     name: productName,
     code: d.product_code || '',
-    price: basePrice,
-    priceLabel: range.label,
-    priceMin: range.min,
-    priceMax: range.max,
-    hasPriceRange: range.min !== range.max,
+    price: DEMO_UNIT_PRICE,
+    priceLabel: DEMO_PRICE_LABEL,
+    priceMin: DEMO_UNIT_PRICE,
+    priceMax: DEMO_UNIT_PRICE,
+    hasPriceRange: false,
     shortDescription: brandify(shortRaw),
     longDescription: brandify(longRaw),
     beadSize: '',
@@ -854,7 +867,7 @@ export async function loadProductPage(slugValue) {
     reviewCount: Number(d.review_count) || 0,
     energization,
     certification,
-    bundles,
+    bundles: demoBundles,
     wearOptions,
     necklaceDesigns,
     braceletDesigns,

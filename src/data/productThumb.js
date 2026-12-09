@@ -6,7 +6,9 @@ import { getGemstoneProductImage } from './gemstoneProductImages'
 import { getIdolProductImage } from './idolProductImages'
 import { JAVA_RUDRAKSHA_CHILD_IMAGES } from './javaRudrakshaImages'
 
-const LOGO = '/images/gems-and-jewels-logo.png'
+import { BRAND_LOGO } from './brand'
+
+const LOGO = BRAND_LOGO
 
 /** Reject legacy CloudFront / admin / live-site thumbs. */
 export function isLegacyRemoteImage(src = '') {
@@ -15,7 +17,7 @@ export function isLegacyRemoteImage(src = '') {
 
 /**
  * Resolve a cart/wishlist/product thumb: prefer our product CDN maps,
- * then local `/image/` or gems.b-cdn.net, never old remote catalog thumbs.
+ * then gems.b-cdn.net maps, never old remote catalog thumbs.
  */
 export function getProductThumb(slug = '', fallback = '') {
   const s = String(slug || '').replace(/^\//, '').trim()

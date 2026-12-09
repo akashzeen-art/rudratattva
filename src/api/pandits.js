@@ -44,7 +44,7 @@ function mapPandit(item) {
       .replace(/\bRRCT\b/gi, 'Gems & Jewels')
       || 'Panditji',
     specialty: item.specialty || '',
-    image: item.imageUrl || '/images/gems-and-jewels-logo.png',
+    image: item.imageUrl || 'https://gems.b-cdn.net/gems-and-jewels-logo.png',
     languages: splitList(item.languages),
     sessionModes: modes,
     sessionFee: fee,

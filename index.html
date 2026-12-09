@@ -2,8 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/images/gems-and-jewels-logo.png" />
-    <link rel="apple-touch-icon" href="/images/gems-and-jewels-logo.png" />
+    <link rel="icon" type="image/png" href="https://gems.b-cdn.net/gems-and-jewels-logo.png" />
+    <link rel="apple-touch-icon" href="https://gems.b-cdn.net/gems-and-jewels-logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#d4af37" />
     <meta name="description" content="Buy Online Rudraksha, Gemstones, Yantras, Pooja Services | Gems & Jewels" />
@@ -12,36 +12,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="preload" href="/audio/preloader-bell.mp3" as="audio" type="audio/mpeg" />
-    <link rel="preload" href="/audio/home-ambient.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preconnect" href="https://bgaudios.b-cdn.net" crossorigin />
+    <link rel="preload" href="https://bgaudios.b-cdn.net/bell.mp3" as="audio" type="audio/mpeg" crossorigin />
+    <link rel="preload" href="https://bgaudios.b-cdn.net/play_720p.mp3" as="audio" type="audio/mpeg" crossorigin />
   </head>
   <body>
     <div id="root"></div>
-    <!-- Early same-origin kick — runs before the React module graph loads. -->
-    <script>
-      (function () {
-        try {
-          var path = location.pathname || '/'
-          if (path !== '/' && path !== '') return
-          var v = document.createElement('video')
-          v.src = '/audio/preloader-bell.mp3'
-          v.preload = 'auto'
-          v.loop = true
-          v.playsInline = true
-          v.setAttribute('playsinline', '')
-          v.autoplay = true
-          v.muted = false
-          v.volume = 0.8
-          v.width = 220
-          v.height = 160
-          v.style.cssText = 'position:fixed;left:0;bottom:0;width:220px;height:160px;opacity:0.001;pointer-events:none;z-index:-1'
-          document.body.appendChild(v)
-          window.__rudraEarlyPreloader = v
-          var p = v.play()
-          if (p && p.catch) p.catch(function () {})
-        } catch (e) {}
-      })()
-    </script>
+    <!-- No unmuted autoplay — browsers block it and it burns mobile data.
+         Audio starts only after a user gesture (see siteSounds / TempleIntro). -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

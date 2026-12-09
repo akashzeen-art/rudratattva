@@ -1,10 +1,11 @@
 /**
  * Site audio — preloader bell + home bed.
- * Autoplay is attempted; Tap for sound unlocks reliably on domain.
+ * No unmuted autoplay on load (browsers block it; burns mobile data).
+ * Audio starts only after unlockSoundFromTap (user gesture).
  */
 
-export const PRELOADER_AUDIO = '/audio/preloader-bell.mp3'
-export const HOME_AUDIO = '/audio/home-ambient.mp3'
+export const PRELOADER_AUDIO = 'https://bgaudios.b-cdn.net/bell.mp3'
+export const HOME_AUDIO = 'https://bgaudios.b-cdn.net/play_720p.mp3'
 
 const PRELOADER_VOLUME = 0.8
 const HOME_VOLUME = 0.2
@@ -120,6 +121,7 @@ export function unlockSoundFromTap() {
 }
 
 export function startPreloaderSound() {
+  // Prepare element only — do not play until user taps (unlockSoundFromTap).
   if (typeof document === 'undefined' || !document.body) return
   if (home) {
     try {
@@ -136,9 +138,10 @@ export function startPreloaderSound() {
   }
   if (!preloader) {
     preloader = makePlayer(PRELOADER_AUDIO, PRELOADER_VOLUME)
+    preloader.muted = true
+    preloader.autoplay = false
     if (typeof window !== 'undefined') window.__rudraAudio.preloader = preloader
   }
-  kick(preloader, PRELOADER_VOLUME)
 }
 
 export function stopPreloaderSound() {
@@ -160,10 +163,11 @@ export function startHomeSound() {
   stopPreloaderSound()
   if (!home) {
     home = makePlayer(HOME_AUDIO, HOME_VOLUME)
+    home.muted = true
+    home.autoplay = false
     if (typeof window !== 'undefined') window.__rudraAudio.home = home
   }
-  kick(home, HOME_VOLUME)
-  // If user already tapped during preloader, start home loud inside that unlock state.
+  // Play only after a prior user gesture unlock.
   if (soundUnlocked) {
     home.muted = false
     home.volume = HOME_VOLUME

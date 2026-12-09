@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useWishlist } from '../context/WishlistContext'
 import { isGemstoneContext } from '../data/catalogFilters'
+import { BRAND_LOGO, onBrandLogoFallback } from '../data/brand'
 import '../App.css'
 
 function formatBound(n) {
@@ -303,17 +304,9 @@ export default function CategoryListingPage({
           <div className="rc-cat-banner">
             <img
               key={bannerImage || 'default-banner'}
-              src={bannerImage || '/images/gems-and-jewels-logo.png'}
+              src={bannerImage || BRAND_LOGO}
               alt=""
-              onError={e => {
-                // Never fall back to the legacy category-banner.png placeholder.
-                if (e.target.dataset.fallbackApplied === '1') {
-                  e.target.style.display = 'none'
-                  return
-                }
-                e.target.dataset.fallbackApplied = '1'
-                e.target.src = '/images/gems-and-jewels-logo.png'
-              }}
+              onError={onBrandLogoFallback}
             />
           </div>
         </div>
@@ -398,7 +391,7 @@ export default function CategoryListingPage({
                           alt={p.name}
                           className="rc-product-img"
                           loading="lazy"
-                          onError={e => { e.target.src = '/images/shared/logo.jpg' }}
+                          onError={onBrandLogoFallback}
                         />
                       </ProductTag>
                       <button
@@ -450,11 +443,11 @@ export default function CategoryListingPage({
               <Link to={c.to} className="rc-product" key={c.to}>
                 <span className="rc-product-img-wrap">
                   <img
-                    src={c.img || '/images/shared/logo.jpg'}
+                    src={c.img || BRAND_LOGO}
                     alt={c.label}
                     className="rc-product-img"
                     loading="lazy"
-                    onError={e => { e.target.src = '/images/shared/logo.jpg' }}
+                    onError={onBrandLogoFallback}
                   />
                 </span>
                 {!hideChildNames && (
@@ -474,7 +467,7 @@ export default function CategoryListingPage({
           <div className="rc-products-grid">
             <div className="rc-product">
               <div className="rc-product-img-wrap">
-                <img src="/images/shared/logo.jpg" alt={title} className="rc-product-img" />
+                <img src={BRAND_LOGO} alt={title} className="rc-product-img" onError={onBrandLogoFallback} />
               </div>
               <p className="rc-product-name">{title}</p>
               <div className="rc-product-details">

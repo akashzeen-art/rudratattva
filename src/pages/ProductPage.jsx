@@ -12,6 +12,8 @@ import { getIdolFixedPrice } from '../data/idolFixedPrices'
 import { getYantraFixedPrice } from '../data/yantraFixedPrices'
 import { getGemstoneFixedPrice } from '../data/gemstoneFixedPrices'
 import { OPEN_BOX_DELIVERY_TEXT, showsOpenBoxDelivery } from '../data/openBoxDelivery'
+import { DEMO_UNIT_PRICE } from '../data/demoCommerce'
+import { BRAND_LOGO, onBrandLogoFallback } from '../data/brand'
 
 function isBlessedOption(opt) {
   return /blessed|abhimantrit/i.test(String(opt?.name || ''))
@@ -117,33 +119,10 @@ export default function ProductPage() {
     ? selectedVariant.images
     : (product?.images || [])
 
-  const productBasePrice = useMemo(() => {
-    if (!product) return 0
-    if (isPujaProduct) return pujaFixedPrice
-    // Fixed catalogue prices (Rudraksha / Idols / Yantras / Gemstones) — product page only
-    const fixedRudraksha = getRudrakshaFixedPrice(slugValue)
-    if (fixedRudraksha != null) return fixedRudraksha
-    const fixedIdol = getIdolFixedPrice(slugValue)
-    if (fixedIdol != null) return fixedIdol
-    const fixedYantra = getYantraFixedPrice(slugValue)
-    if (fixedYantra != null) return fixedYantra
-    const fixedGemstone = getGemstoneFixedPrice(slugValue)
-    if (fixedGemstone != null) return fixedGemstone
-    const base = selectedVariant
-      ? Number(selectedVariant.price)
-      : Number(product.price)
-    return Number.isFinite(base) ? base : 0
-  }, [product, selectedVariant, isPujaProduct, pujaFixedPrice, slugValue])
-
-  const unitPrice = useMemo(() => {
-    if (!product) return 0
-    return productBasePrice
-      + energyOptionPrice(energy, productBasePrice)
-      + (Number(cert?.price) || 0)
-      + selectedBundles.reduce((sum, b) => sum + (Number(b.price) || 0), 0)
-  }, [product, productBasePrice, energy, cert, selectedBundles])
-
-  const displayPrice = isPujaProduct ? pujaFixedPrice : productBasePrice
+  // Demo: every product is a flat ₹251 one-time purchase.
+  const productBasePrice = DEMO_UNIT_PRICE
+  const unitPrice = DEMO_UNIT_PRICE
+  const displayPrice = DEMO_UNIT_PRICE
   const openBoxMeta = useMemo(() => ({
     slug: slugValue,
     mainprodtype: product?.mainprodtype,
@@ -198,10 +177,10 @@ export default function ProductPage() {
       slug: product.slug,
       name: showVariantLabel ? `${product.name} (${selectedVariant.label})` : product.name,
       code: hideProductCode ? '' : product.code,
-      image: galleryImages[0]?.src || product.images[0]?.src || '/images/gems-and-jewels-logo.png',
-      unitPrice: Number.isFinite(price) ? price : 0,
-      baseUnitPrice: Number.isFinite(base) ? base : 0,
-      quantity: qty,
+      image: galleryImages[0]?.src || product.images[0]?.src || BRAND_LOGO,
+      unitPrice: DEMO_UNIT_PRICE,
+      baseUnitPrice: DEMO_UNIT_PRICE,
+      quantity: 1,
       options,
       openBoxEligible: !isPujaProduct,
       mainprodtype: product.mainprodtype ?? null,
@@ -289,7 +268,7 @@ export default function ProductPage() {
               <img
                 src={currentImage?.src}
                 alt={currentImage?.alt || product.name}
-                onError={e => { e.target.src = '/images/gems-and-jewels-logo.png' }}
+                onError={onBrandLogoFallback}
               />
               <span className="pd-expand-hint">Click to expand</span>
             </button>
@@ -310,7 +289,7 @@ export default function ProductPage() {
                         src={img.src}
                         alt={img.alt || product.name}
                         loading="lazy"
-                        onError={e => { e.target.src = '/images/gems-and-jewels-logo.png' }}
+                        onError={onBrandLogoFallback}
                       />
                     </button>
                   ))}
@@ -465,18 +444,7 @@ export default function ProductPage() {
             )}
 
             <div className="pd-actions">
-                <div className="pd-qty-wrap">
-                  <p className="pd-selection-heading">Quantity:</p>
-                  <div className="pd-qty">
-                    <button type="button" className="pd-qty-btn" onClick={() => setQty(q => Math.max(1, q - 1))} aria-label="Decrease quantity">
-                      <i className="fa-solid fa-minus" />
-                    </button>
-                    <input type="text" readOnly value={qty} aria-label="Quantity" />
-                    <button type="button" className="pd-qty-btn" onClick={() => setQty(q => q + 1)} aria-label="Increase quantity">
-                      <i className="fa-solid fa-plus" />
-                    </button>
-                  </div>
-                </div>
+                <p className="pd-selection-heading">Quantity: 1 (one unit only · ₹{DEMO_UNIT_PRICE})</p>
 
                 <div className="pd-cta-row">
                   <button
@@ -491,7 +459,7 @@ export default function ProductPage() {
                     className="pd-btn pd-btn-buy"
                     onClick={handleBuyNow}
                   >
-                    Buy Now
+                    Buy Now · ₹{DEMO_UNIT_PRICE}
                   </button>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useWishlist } from '../context/WishlistContext'
 import { getProductThumb } from '../data/productThumb'
+import { onBrandLogoFallback } from '../data/brand'
 
 export default function WishlistPage() {
   const { items, removeItem, clearWishlist, count } = useWishlist()
@@ -32,7 +33,7 @@ export default function WishlistPage() {
               <img
                 src={getProductThumb(item.slug, item.image)}
                 alt={item.name}
-                onError={e => { e.target.src = '/images/gems-and-jewels-logo.png' }}
+                onError={onBrandLogoFallback}
               />
             </Link>
             <div className="pd-cart-info">
