@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import { submitEasebuzzCheckout } from '../api/easebuzzCheckout'
 import { DEMO_UNIT_PRICE } from '../data/demoCommerce'
 
 function normalizeMobile(value = '') {
@@ -30,7 +29,6 @@ export default function BuyNowModal({
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  // Fixed ₹251 one-time — ignore cart/product catalogue totals that differ.
   const amount = useMemo(() => DEMO_UNIT_PRICE, [productAmount])
 
   useEffect(() => {
@@ -54,7 +52,7 @@ export default function BuyNowModal({
 
   if (!open) return null
 
-  const canPay = isValidMobile(mobile) && amount >= 1
+  const canConfirm = isValidMobile(mobile) && amount >= 1
 
   const submitMobile = (e) => {
     e.preventDefault()
@@ -68,33 +66,24 @@ export default function BuyNowModal({
     setStep('confirm')
   }
 
-  const payWithEasebuzz = (e) => {
+  const confirmOrder = (e) => {
     e.preventDefault()
-    if (!canPay) {
+    if (!canConfirm) {
       setError('Enter a valid mobile and amount')
       return
     }
     setLoading(true)
     setError('')
-    try {
-      const msisdn = normalizeMobile(mobile)
-      onComplete?.({
-        mobile: msisdn,
-        amount,
-        productName,
-        shipping,
-        via: 'easebuzz',
-        status: 'redirecting',
-      })
-      submitEasebuzzCheckout({
-        mobile: msisdn,
-        productName: productName || 'Order',
-        shipping,
-      })
-    } catch (err) {
-      setError(err.message || 'Could not start Easebuzz payment')
-      setLoading(false)
-    }
+    const msisdn = normalizeMobile(mobile)
+    onComplete?.({
+      mobile: msisdn,
+      amount,
+      productName,
+      shipping,
+      status: 'done',
+    })
+    setLoading(false)
+    onClose?.()
   }
 
   return (
@@ -121,7 +110,7 @@ export default function BuyNowModal({
         </button>
 
         <h2 id="bn-modal-title" className="bn-modal-title">
-          {step === 'mobile' ? 'Enter mobile number' : 'Pay securely'}
+          {step === 'mobile' ? 'Enter mobile number' : 'Confirm order'}
         </h2>
         {productName ? <p className="bn-modal-sub">{productName}</p> : null}
 
@@ -155,7 +144,7 @@ export default function BuyNowModal({
         )}
 
         {step === 'confirm' && (
-          <form className="bn-plans" onSubmit={payWithEasebuzz}>
+          <form className="bn-plans" onSubmit={confirmOrder}>
             <div className="bn-meta">
               <p><span>Mobile</span> +91 {mobile}</p>
               <p><span>Amount</span> {formatAmount(amount)}</p>
@@ -169,7 +158,6 @@ export default function BuyNowModal({
                   {shipping.pincode ? ` — ${shipping.pincode}` : ''}
                 </p>
               ) : null}
-              <p><span>Gateway</span> Easebuzz (one-time · ₹251)</p>
             </div>
 
             {error ? <p className="bn-error">{error}</p> : null}
@@ -177,9 +165,9 @@ export default function BuyNowModal({
             <button
               type="submit"
               className="pd-btn pd-btn-solid bn-submit"
-              disabled={loading || !canPay}
+              disabled={loading || !canConfirm}
             >
-              {loading ? 'Redirecting to Easebuzz…' : `Pay ${formatAmount(amount)}`}
+              {loading ? 'Saving…' : `Confirm ${formatAmount(amount)}`}
             </button>
             <button
               type="button"

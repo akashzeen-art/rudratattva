@@ -42,29 +42,16 @@ export default function CartPage() {
   const [shippingOpen, setShippingOpen] = useState(false)
   const [payOpen, setPayOpen] = useState(false)
   const [shipping, setShipping] = useState(null)
-  const [savedOrderAmount, setSavedOrderAmount] = useState(0)
-  const [savedOrderLabel, setSavedOrderLabel] = useState('')
-  const [clearAfterClose, setClearAfterClose] = useState(false)
 
   const orderLabel = items.length === 1
     ? items[0].name
     : items.length > 1
       ? `Cart order (${items.length} items)`
-      : (savedOrderLabel || 'Your order')
-
-  const payAmount = payOpen && clearAfterClose
-    ? (savedOrderAmount || subtotal)
-    : subtotal
+      : 'Your order'
 
   const closePayModal = () => {
     setPayOpen(false)
-    if (clearAfterClose) {
-      clearCart()
-      setClearAfterClose(false)
-      setSavedOrderAmount(0)
-      setSavedOrderLabel('')
-      setShipping(null)
-    }
+    setShipping(null)
   }
 
   if (!items.length && !payOpen) {
@@ -146,7 +133,7 @@ export default function CartPage() {
                     <p className="pd-open-box-note pd-open-box-note--cart">{OPEN_BOX_DELIVERY_TEXT}</p>
                   ) : null}
 
-                  <p className="pd-cart-unit">Qty: 1 · ₹251 one-time (one product only)</p>
+                  <p className="pd-cart-unit">Qty: 1 · one product only</p>
                 </div>
                 <div className="pd-cart-side">
                   {lineTotal > 0 ? (
@@ -199,7 +186,7 @@ export default function CartPage() {
                     </p>
                   ) : null}
                   <p className="pd-cart-summary-note">
-                    One product · one unit · ₹251 via Easebuzz (one-time)
+                    One product · one unit
                   </p>
                   <button
                     type="button"
@@ -232,20 +219,13 @@ export default function CartPage() {
       <BuyNowModal
         open={payOpen}
         productName={orderLabel}
-        productAmount={payAmount}
+        productAmount={subtotal}
         initialMobile={shipping?.mobile || ''}
         shipping={shipping}
         onClose={closePayModal}
-        onComplete={(order) => {
-          // SabPaisa redirects to PG — cart can clear immediately.
-          if (order?.via === 'sabpaisa') {
-            clearCart()
-            return
-          }
-          // Product total: keep modal mounted for thank-you, clear cart on Done.
-          setSavedOrderAmount(Number(order?.amount) || subtotal)
-          setSavedOrderLabel(orderLabel)
-          setClearAfterClose(true)
+        onComplete={() => {
+          clearCart()
+          setShipping(null)
         }}
       />
     </section>
